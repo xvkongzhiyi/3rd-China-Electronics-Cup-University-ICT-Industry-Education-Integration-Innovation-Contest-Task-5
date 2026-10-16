@@ -1,0 +1,13 @@
+{
+  "kind": "independent Decimal source-value to XLSX fidelity check, not extraction accuracy",
+  "rows": 6853,
+  "numeric_prices_checked": 9620,
+  "prices_requiring_more_than_cent_precision": 28,
+  "nonzero_prices_below_one_cent": 0,
+  "maximum_source_significant_digits": 10,
+  "relative_numeric_tolerance": "1e-14",
+  "absolute_numeric_tolerance_wan": "1e-28",
+  "passed": true,
+  "errors": [],
+  "official_score": null
+}

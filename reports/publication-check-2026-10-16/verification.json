@@ -1,0 +1,43 @@
+{
+  "archive_sha256": "0239ea9dfca3b32e56034e9e1d818af6145b172ea2d939e727ade43d38b4079c",
+  "clean_source_directory": "/root/ict-plan01/backend/artifacts/github-publication-check-0239ea9d/project/backend",
+  "real_model_calls": 0,
+  "commands": [
+    {
+      "command": [
+        "-c",
+        "import app; print(\"Tested package:\", app.__file__)"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "-m",
+        "compileall",
+        "-q",
+        "app",
+        "tools",
+        "tests"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "-m",
+        "alembic",
+        "upgrade",
+        "head"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "-m",
+        "pytest",
+        "--junitxml=/root/ict-plan01/backend/artifacts/github-publication-check-0239ea9d/tests.xml"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "passed": true
+}

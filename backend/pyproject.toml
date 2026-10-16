@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ict-entity-mining-backend"
+version = "0.1.0"
+description = "赛题五：行业数据实体挖掘与关系建模后端"
+requires-python = ">=3.10"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "sqlalchemy>=2.0,<3",
+  "pydantic-settings>=2.7,<3",
+  "python-multipart>=0.0.20,<1",
+  "uvicorn[standard]>=0.34,<1",
+  "alembic>=1.14,<2",
+  "httpx>=0.28,<1",
+  "lxml>=5,<7",
+  "pymupdf>=1.25,<2",
+  "pypdf>=5,<7",
+  "python-docx>=1.1,<2",
+  "openpyxl>=3.1,<4",
+  "Pillow>=11,<13",
+  "rapidocr-onnxruntime>=1.4,<2",
+  "xlrd>=2,<3",
+  "libarchive-c>=5.3,<6",
+  "filelock>=3,<4",
+  "olefile>=0.47,<1",
+]
+
+[project.optional-dependencies]
+ssh = ["paramiko>=3,<5"]
+parsers = [
+  "lxml>=5,<7",
+  "openpyxl>=3.1,<4",
+  "pymupdf>=1.25,<2",
+  "python-docx>=1.1,<2",
+]
+dev = [
+  "httpx>=0.28,<1",
+  "pytest>=8,<9",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
+
+[tool.setuptools.package-data]
+app = ["static/*", "static/vendor/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+

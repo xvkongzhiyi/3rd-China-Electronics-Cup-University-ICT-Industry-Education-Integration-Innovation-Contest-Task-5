@@ -1,0 +1,900 @@
+{
+  "evaluation_kind": "published_official_protocol_rehearsal",
+  "is_official_evaluation": false,
+  "deepseek_performance_estimate": false,
+  "source_pages": {
+    "rubric": "original PDF pp.6-11",
+    "standard_output": "supplement pp.1-2 and FAQ"
+  },
+  "actual_models": [
+    [
+      "gpt-5.6-luna",
+      "xhigh",
+      "gpt-5.6-luna-alias"
+    ]
+  ],
+  "official_points": null,
+  "official_source_sha256": "2a388fe1ddebf84c62dfd0e6cbdb77203a8d6ff2284c5aab9696a2877c4be069",
+  "rubric_maximum": {
+    "school_reference": {
+      "coverage": 10,
+      "field_capability": 10,
+      "extraction_accuracy": 15,
+      "processing_speed": 5,
+      "scenarios": 25,
+      "platform": 15,
+      "stack": 5,
+      "query_efficiency": 5,
+      "materials_demo": 10
+    },
+    "final_group": {
+      "coverage": 10,
+      "field_capability": 10,
+      "extraction_accuracy": 10,
+      "processing_speed": 10,
+      "scenarios": 20,
+      "platform": 5,
+      "stack": 5,
+      "query_efficiency": 10,
+      "materials_demo": 20
+    }
+  },
+  "input": {
+    "announcements": 100,
+    "scoring_dataset_about_100": true,
+    "hidden_official_data_used": false
+  },
+  "processing_speed": {
+    "elapsed_seconds": 493.68336,
+    "seconds_per_announcement": 4.936834,
+    "includes_archive_inspection_and_queue": true,
+    "includes_attachments": true,
+    "includes_file_transfer": false,
+    "measurement_environment": "team_server_not_organizer_platform",
+    "all_announcements_succeeded": true
+  },
+  "output_contract": {
+    "passed": true,
+    "problems": [],
+    "rows": {
+      "总表": 164,
+      "标的表": 575,
+      "投标人表": 588
+    },
+    "blue_fields": {
+      "总表": [
+        "UUID",
+        "标段/合同包",
+        "项目名称",
+        "采购单位",
+        "中标供应商",
+        "中标金额"
+      ],
+      "标的表": [
+        "UUID",
+        "标段/合同包",
+        "产品服务名称",
+        "品目",
+        "品牌",
+        "规格型号",
+        "数量",
+        "单价",
+        "总价"
+      ],
+      "投标人表": [
+        "UUID",
+        "标段/合同包",
+        "名称",
+        "类别",
+        "通过审查",
+        "报价（万元）"
+      ]
+    },
+    "official_accuracy_score": null
+  },
+  "source_coverage": {
+    "observed_source_counts": {
+      "html_archive": 1,
+      "attachment_archive": 1,
+      "html": 111,
+      "pdf": 379,
+      "doc": 170,
+      "image": 20,
+      "docx": 422,
+      "xlsx": 1
+    },
+    "points": null,
+    "note": "Source presence does not prove reference extraction correctness."
+  },
+  "field_capability": {
+    "required_item_fields": [
+      "产品服务名称",
+      "品目",
+      "品牌",
+      "规格型号",
+      "数量",
+      "单价",
+      "总价"
+    ],
+    "points": null,
+    "note": "Null frequency is not the published field-capability score."
+  },
+  "extraction_accuracy": {
+    "weighted_value": null,
+    "metrics_origin": null,
+    "ranking_points": null,
+    "missing": [
+      "official reference answers and field matching specification",
+      "other teams ranking"
+    ]
+  },
+  "business_scenarios": {
+    "reference_match_points": null,
+    "reason": "official baseline not supplied"
+  },
+  "query_efficiency": {
+    "mean_seconds": null,
+    "reason": "frontend request-to-render traces not supplied"
+  },
+  "processing_result": {
+    "processed": 100,
+    "failed": 0,
+    "actual_items": 575,
+    "parse_status": {
+      "pending": 2,
+      "parsed": 1103
+    },
+    "review_issues": {
+      "OCR_LOW_CONFIDENCE": 111,
+      "CANDIDATES_CROPPED": 86,
+      "UNGROUNDED_SUPPLIER": 58,
+      "MODEL_WARNING": 57,
+      "AMOUNT_NOT_CALCULABLE": 4,
+      "LEGACY_DOC_TRAILING_SECTOR_PADDING": 16,
+      "LEGACY_DOC_FAST_SAVE_REVIEW": 13,
+      "QUOTATION_FIELD_RECOVERED": 41,
+      "UNNAMED_ITEM_WITHHELD": 4,
+      "RESULT_TABLE_NAME_COLUMN_CORRECTED": 4,
+      "AGGREGATE_ITEM_SEPARATED": 5,
+      "RESULT_TABLE_FIELD_RECOVERED": 13,
+      "RESULT_TABLE_ROW_RECOVERED": 9,
+      "OCR_EMPTY": 2,
+      "UNGROUNDED_CATEGORY": 2,
+      "LITERAL_NAME_CITATION_RECOVERED": 4,
+      "UNGROUNDED_MANUFACTURER": 2,
+      "UNGROUNDED_MODEL": 3,
+      "NON_TOTAL_PRICING_UNIT_PRICE": 1,
+      "DISCLOSED_ACTUAL_ITEM_CLASSIFICATION_RECOVERED": 2,
+      "LOW_CONFIDENCE": 1,
+      "PACKAGE_MAPPING_UNKNOWN": 3,
+      "PUBLISHED_QUANTITY_CONFLICT_RESOLVED": 1,
+      "VISUAL_EVIDENCE_USED": 2,
+      "NON_TOTAL_PRICING_DISCOUNT": 3,
+      "UNGROUNDED_BRAND": 1,
+      "UNGROUNDED_AMOUNT_RAW": 2,
+      "RESULT_TABLE_LITERAL_NAME_RECOVERED": 1,
+      "UNGROUNDED_TOTAL_PRICE_RAW": 1,
+      "UNGROUNDED_UNIT_PRICE_RAW": 1
+    }
+  },
+  "not_claimed": [
+    "overall extraction accuracy",
+    "official ranking",
+    "DeepSeek equivalence",
+    "frontend rendering performance"
+  ],
+  "batch_id": 1,
+  "run_metadata": {
+    "actual_model": "gpt-5.6-luna",
+    "provider": "codex_cli",
+    "reasoning_effort": "xhigh",
+    "evaluation_proxy_for": "deepseek-v4-flash",
+    "deepseek_equivalence_claimed": false,
+    "manifest_sha256": "e0e24bcd3180a0f17c8017a91203463033913020243d70d250b937e8e7992d9e",
+    "git_commit": "fa5e7740398358ce295a1b349d1bcf2d3bd19e42",
+    "working_tree_dirty": false,
+    "matches_recorded_extractions": true
+  },
+  "job": {
+    "id": 1,
+    "batch_id": 1,
+    "status": "completed",
+    "total": 100,
+    "processed": 100,
+    "failed": 0,
+    "error": null,
+    "import_completed_at": "2026-10-15T21:34:24.830379Z",
+    "started_at": "2026-10-15T21:34:26.640953Z",
+    "finished_at": "2026-10-15T21:42:38.513739Z",
+    "current_stage": "completed"
+  },
+  "quality": {
+    "batch_id": 1,
+    "announcements": {
+      "completed": 100
+    },
+    "sources": {
+      "html_archive": 1,
+      "attachment_archive": 1,
+      "html": 111,
+      "pdf": 379,
+      "doc": 170,
+      "image": 20,
+      "docx": 422,
+      "xlsx": 1
+    },
+    "parse_status": {
+      "pending": 2,
+      "parsed": 1103
+    },
+    "projects": 100,
+    "line_items": 646,
+    "actual_items": 575,
+    "field_missing": {
+      "raw_name": 0,
+      "category": 139,
+      "brand_raw": 225,
+      "model_raw": 246,
+      "quantity_raw": 78,
+      "unit_price_fen": 133,
+      "total_price_fen": 208
+    },
+    "review_issues": {
+      "OCR_LOW_CONFIDENCE": 111,
+      "CANDIDATES_CROPPED": 86,
+      "UNGROUNDED_SUPPLIER": 58,
+      "MODEL_WARNING": 57,
+      "AMOUNT_NOT_CALCULABLE": 4,
+      "LEGACY_DOC_TRAILING_SECTOR_PADDING": 16,
+      "LEGACY_DOC_FAST_SAVE_REVIEW": 13,
+      "QUOTATION_FIELD_RECOVERED": 41,
+      "UNNAMED_ITEM_WITHHELD": 4,
+      "RESULT_TABLE_NAME_COLUMN_CORRECTED": 4,
+      "AGGREGATE_ITEM_SEPARATED": 5,
+      "RESULT_TABLE_FIELD_RECOVERED": 13,
+      "RESULT_TABLE_ROW_RECOVERED": 9,
+      "OCR_EMPTY": 2,
+      "UNGROUNDED_CATEGORY": 2,
+      "LITERAL_NAME_CITATION_RECOVERED": 4,
+      "UNGROUNDED_MANUFACTURER": 2,
+      "UNGROUNDED_MODEL": 3,
+      "NON_TOTAL_PRICING_UNIT_PRICE": 1,
+      "DISCLOSED_ACTUAL_ITEM_CLASSIFICATION_RECOVERED": 2,
+      "LOW_CONFIDENCE": 1,
+      "PACKAGE_MAPPING_UNKNOWN": 3,
+      "PUBLISHED_QUANTITY_CONFLICT_RESOLVED": 1,
+      "VISUAL_EVIDENCE_USED": 2,
+      "NON_TOTAL_PRICING_DISCOUNT": 3,
+      "UNGROUNDED_BRAND": 1,
+      "UNGROUNDED_AMOUNT_RAW": 2,
+      "RESULT_TABLE_LITERAL_NAME_RECOVERED": 1,
+      "UNGROUNDED_TOTAL_PRICE_RAW": 1,
+      "UNGROUNDED_UNIT_PRICE_RAW": 1
+    },
+    "ocr_pages": 816,
+    "model_calls": 100,
+    "vision_images": 25,
+    "cache_hits": 951,
+    "models": [
+      [
+        "gpt-5.6-luna",
+        "xhigh",
+        "gpt-5.6-luna-alias"
+      ]
+    ],
+    "structured_notices": 0,
+    "competition_model_compliant": false,
+    "processing_ms": {
+      "mean": 45070.55,
+      "p95": 97959
+    },
+    "results": [
+      {
+        "uuid": "t20260204_26150301",
+        "status": "completed",
+        "duration_ms": 216040,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260311_26256690",
+        "status": "completed",
+        "duration_ms": 38571,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260309_26247645",
+        "status": "completed",
+        "duration_ms": 38920,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260302_26210096",
+        "status": "completed",
+        "duration_ms": 212953,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260202_26140146",
+        "status": "completed",
+        "duration_ms": 220579,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260303_26212143",
+        "status": "completed",
+        "duration_ms": 213145,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260304_26215901",
+        "status": "completed",
+        "duration_ms": 45959,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260304_26217439",
+        "status": "completed",
+        "duration_ms": 45639,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260304_26218525",
+        "status": "completed",
+        "duration_ms": 41744,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260401_26350526",
+        "status": "completed",
+        "duration_ms": 33107,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260401_26347946",
+        "status": "completed",
+        "duration_ms": 37249,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260401_26346106",
+        "status": "completed",
+        "duration_ms": 53123,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260306_26235246",
+        "status": "completed",
+        "duration_ms": 55127,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260402_26350924",
+        "status": "completed",
+        "duration_ms": 43395,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260409_26383053",
+        "status": "completed",
+        "duration_ms": 28361,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260506_26510888",
+        "status": "completed",
+        "duration_ms": 24508,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260509_26538075",
+        "status": "completed",
+        "duration_ms": 22349,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260506_26515417",
+        "status": "completed",
+        "duration_ms": 30479,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260509_26533049",
+        "status": "completed",
+        "duration_ms": 27504,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260509_26538074",
+        "status": "completed",
+        "duration_ms": 28181,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260507_26515915",
+        "status": "completed",
+        "duration_ms": 36866,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260512_26554970",
+        "status": "completed",
+        "duration_ms": 29037,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260410_26386932",
+        "status": "completed",
+        "duration_ms": 41851,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260509_26536921",
+        "status": "completed",
+        "duration_ms": 35488,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260602_26667991",
+        "status": "completed",
+        "duration_ms": 32285,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260604_26690736",
+        "status": "completed",
+        "duration_ms": 25928,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260601_26666286",
+        "status": "completed",
+        "duration_ms": 43869,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260608_26707055",
+        "status": "completed",
+        "duration_ms": 30460,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260604_26690702",
+        "status": "completed",
+        "duration_ms": 40940,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260610_26722407",
+        "status": "completed",
+        "duration_ms": 25712,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260612_26740585",
+        "status": "completed",
+        "duration_ms": 20193,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260608_26703395",
+        "status": "completed",
+        "duration_ms": 36630,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260609_26715435",
+        "status": "completed",
+        "duration_ms": 32860,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260608_26711059",
+        "status": "completed",
+        "duration_ms": 38529,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260612_26743966",
+        "status": "completed",
+        "duration_ms": 25335,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260509_26539468",
+        "status": "completed",
+        "duration_ms": 67899,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260601_26667066",
+        "status": "completed",
+        "duration_ms": 66435,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260609_26716825",
+        "status": "completed",
+        "duration_ms": 39224,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260610_26727829",
+        "status": "completed",
+        "duration_ms": 35971,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260608_26707482",
+        "status": "completed",
+        "duration_ms": 49345,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260701_26854892",
+        "status": "completed",
+        "duration_ms": 29711,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260702_26862138",
+        "status": "completed",
+        "duration_ms": 21841,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260603_26681728",
+        "status": "completed",
+        "duration_ms": 66885,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260602_26673202",
+        "status": "completed",
+        "duration_ms": 79231,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260701_26854918",
+        "status": "completed",
+        "duration_ms": 40039,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260708_26890983",
+        "status": "completed",
+        "duration_ms": 19395,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260702_26859651",
+        "status": "completed",
+        "duration_ms": 38285,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260703_26871027",
+        "status": "completed",
+        "duration_ms": 34659,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260706_26881676",
+        "status": "completed",
+        "duration_ms": 30674,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260703_26870933",
+        "status": "completed",
+        "duration_ms": 42510,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260708_26897363",
+        "status": "completed",
+        "duration_ms": 26506,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260708_26897949",
+        "status": "completed",
+        "duration_ms": 28026,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260703_26863739",
+        "status": "completed",
+        "duration_ms": 47312,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260703_26872112",
+        "status": "completed",
+        "duration_ms": 41666,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260707_26888707",
+        "status": "completed",
+        "duration_ms": 46669,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260706_26881757",
+        "status": "completed",
+        "duration_ms": 47486,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260708_26899175",
+        "status": "completed",
+        "duration_ms": 38129,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260709_26900658",
+        "status": "completed",
+        "duration_ms": 38007,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260710_26914124",
+        "status": "completed",
+        "duration_ms": 24779,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260709_26906630",
+        "status": "completed",
+        "duration_ms": 29899,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260710_26912558",
+        "status": "completed",
+        "duration_ms": 30536,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260804_27064645",
+        "status": "completed",
+        "duration_ms": 28909,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260805_27077663",
+        "status": "completed",
+        "duration_ms": 20495,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260804_27068150",
+        "status": "completed",
+        "duration_ms": 35189,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260805_27076812",
+        "status": "completed",
+        "duration_ms": 22703,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260707_26890688",
+        "status": "completed",
+        "duration_ms": 69902,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260804_27071703",
+        "status": "completed",
+        "duration_ms": 35080,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260709_26905803",
+        "status": "completed",
+        "duration_ms": 59061,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260710_26916365",
+        "status": "completed",
+        "duration_ms": 46227,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260804_27071783",
+        "status": "completed",
+        "duration_ms": 36118,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260806_27081382",
+        "status": "completed",
+        "duration_ms": 23755,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260805_27080455",
+        "status": "completed",
+        "duration_ms": 29255,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260807_27097772",
+        "status": "completed",
+        "duration_ms": 23023,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260807_27093354",
+        "status": "completed",
+        "duration_ms": 23634,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260805_27078626",
+        "status": "completed",
+        "duration_ms": 45631,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260803_27056405",
+        "status": "completed",
+        "duration_ms": 64276,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260804_27072052",
+        "status": "completed",
+        "duration_ms": 50603,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260806_27082104",
+        "status": "completed",
+        "duration_ms": 43129,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260810_27107230",
+        "status": "completed",
+        "duration_ms": 25268,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260806_27088921",
+        "status": "completed",
+        "duration_ms": 32656,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260810_27107360",
+        "status": "completed",
+        "duration_ms": 22653,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260810_27102844",
+        "status": "completed",
+        "duration_ms": 27249,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260811_27111059",
+        "status": "completed",
+        "duration_ms": 22036,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260806_27088818",
+        "status": "completed",
+        "duration_ms": 47009,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260807_27097780",
+        "status": "completed",
+        "duration_ms": 42029,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260812_27123452",
+        "status": "completed",
+        "duration_ms": 18303,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260810_27103490",
+        "status": "completed",
+        "duration_ms": 45375,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260812_27121007",
+        "status": "completed",
+        "duration_ms": 22846,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260811_27115405",
+        "status": "completed",
+        "duration_ms": 27689,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260811_27113160",
+        "status": "completed",
+        "duration_ms": 31890,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260811_27115386",
+        "status": "completed",
+        "duration_ms": 30678,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260812_27118277",
+        "status": "completed",
+        "duration_ms": 25355,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260710_26916838",
+        "status": "completed",
+        "duration_ms": 97959,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260812_27123466",
+        "status": "completed",
+        "duration_ms": 27154,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260811_27115639",
+        "status": "completed",
+        "duration_ms": 34192,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260811_27115470",
+        "status": "completed",
+        "duration_ms": 35778,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260812_27122342",
+        "status": "completed",
+        "duration_ms": 32612,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260812_27123508",
+        "status": "completed",
+        "duration_ms": 28335,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260811_27115250",
+        "status": "completed",
+        "duration_ms": 44176,
+        "error_code": null
+      },
+      {
+        "uuid": "t20260810_27107304",
+        "status": "completed",
+        "duration_ms": 114788,
+        "error_code": null
+      }
+    ],
+    "accuracy": null,
+    "accuracy_note": "运行成功率不等于准确率；尚无完整人工金标准，不报告虚构精确率/召回率。"
+  },
+  "sample_purpose": "public_100_rehearsal",
+  "availability_verified_at": "2026-10-15T21:42:41.673752+00:00",
+  "query_and_export_available": true,
+  "frontend_render_verified": false
+}

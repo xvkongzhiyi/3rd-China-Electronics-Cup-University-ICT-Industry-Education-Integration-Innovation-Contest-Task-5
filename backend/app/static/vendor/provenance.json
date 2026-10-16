@@ -1,0 +1,15 @@
+{
+  "package": "vue",
+  "version": "3.5.44",
+  "license": "MIT",
+  "files": {
+    "vue.global.prod.js": {
+      "url": "https://unpkg.com/vue@3.5.44/dist/vue.global.prod.js",
+      "sha256": "e0a2a0866a8de8887542e24f3c218aad3d907b88f30966068792ba992296dc9f"
+    },
+    "VUE-LICENSE.txt": {
+      "url": "https://unpkg.com/vue@3.5.44/LICENSE",
+      "sha256": "1bb85cc9b13b81ef41c81c51866172fc345e0503c86726a6755b796590b70175"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+# Private configuration and authentication
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.*.example
+**/.private/
+**/.codex/
+**/auth.json
+**/*.pem
+**/id_rsa*
+**/id_ed25519*
+
+# Runtime and generated state
+**/.venv/
+**/.runtime/
+**/.tools/
+**/node_modules/
+**/__pycache__/
+**/.pytest_cache/
+**/*.egg-info/
+**/*.py[cod]
+**/.coverage
+**/htmlcov/
+**/data/
+**/artifacts/
+**/*.db
+**/*.db-*
+**/*.sqlite
+**/*.sqlite-*
+**/*.sqlite3
+**/*.log
+
+# Original large/source materials; small test fixtures remain tracked
+/datasets/*
+!/datasets/README.md
+/*.zip
+/*.pdf
+/*.docx
+/*.xlsx
+/tmp/
+/research/_artifacts/
+/.publish/
+/.DS_Store
+Thumbs.db

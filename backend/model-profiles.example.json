@@ -1,0 +1,32 @@
+{
+  "luna-xhigh": {
+    "MODEL_PROVIDER": "codex_cli",
+    "MODEL_FAMILY": "openai_codex",
+    "MODEL_NAME": "gpt-5.6-luna",
+    "MODEL_VERSION": "gpt-5.6-luna-alias",
+    "MODEL_PARAMETER_SCALE": "closed-weight-not-disclosed",
+    "MODEL_BASE_URL": "codex://cli",
+    "CODEX_BINARY": "codex",
+    "MODEL_REASONING_EFFORT": "xhigh",
+    "MODEL_RESPONSE_FORMAT": "json_schema",
+    "MODEL_THINKING_ENABLED": false,
+    "VISION_ENABLED": true,
+    "MODEL_EVALUATION_PROXY_FOR": "deepseek-v4-flash",
+    "MODEL_COMPLIANCE_VERIFIED": false
+  },
+  "deepseek-v4-flash": {
+    "MODEL_PROVIDER": "openai_compatible",
+    "MODEL_FAMILY": "deepseek",
+    "MODEL_NAME": "deepseek-v4-flash",
+    "MODEL_VERSION": "gateway-alias-unverified",
+    "MODEL_PARAMETER_SCALE": "unverified",
+    "MODEL_BASE_URL": "https://cc.zhihuiapi.com/v1",
+    "MODEL_API_KEY": "",
+    "MODEL_REASONING_EFFORT": "high",
+    "MODEL_RESPONSE_FORMAT": "json_object",
+    "MODEL_THINKING_ENABLED": true,
+    "VISION_ENABLED": false,
+    "MODEL_EVALUATION_PROXY_FOR": "",
+    "MODEL_COMPLIANCE_VERIFIED": false
+  }
+}

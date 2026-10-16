@@ -1,0 +1,14 @@
+.runtime/
+.venv/
+.env
+.env.*
+!.env.example
+.private/
+data/
+artifacts/
+*.egg-info/
+__pycache__/
+.pytest_cache/
+node_modules/
+.tools/
+*.pyc

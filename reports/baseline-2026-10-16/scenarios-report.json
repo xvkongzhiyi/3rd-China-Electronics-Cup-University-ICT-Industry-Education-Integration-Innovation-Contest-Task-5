@@ -1,0 +1,31 @@
+{
+  "kind": "independent graph arithmetic check on real persisted data",
+  "batch_id": 10,
+  "official_score": null,
+  "extraction_accuracy_verified": false,
+  "database": "/root/ict-plan01/backend/artifacts/full-legacy-all/app.db",
+  "scenarios": {
+    "S1": {
+      "cases": 766,
+      "passed": 766
+    },
+    "S2": {
+      "cases": 766,
+      "passed": 766
+    },
+    "S3": {
+      "cases": 4077,
+      "passed": 4077
+    },
+    "S4": {
+      "cases": 272,
+      "passed": 272
+    },
+    "S5": {
+      "cases": 272,
+      "passed": 272
+    }
+  },
+  "all_passed": true,
+  "cases": 6153
+}

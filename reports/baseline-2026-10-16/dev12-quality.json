@@ -1,0 +1,445 @@
+{
+  "created_utc": "2026-10-15T21:38:36.192496+00:00",
+  "model": "gpt-5.6-luna",
+  "reasoning_effort": "xhigh",
+  "reference_sha256": "c0c2e06d0288c9ccf93b0a6d3c1fc67437e1991b3e903aa73db3759581eb2e03",
+  "prediction_sha256": "52de1489f0b0740a265e16efbe8c162bc15625f5eddf250ee172ec1f5278854f",
+  "reference_corrections": {
+    "reason": "The assistant reference builder incorrectly split three comma-grouped quantities; raw HTML proves 1200/2000/1000. No selection, scoring rule or other annotation changes. Original v1 retained.",
+    "changes": [
+      {
+        "uuid": "t20260603_26681728",
+        "name": "铆管",
+        "source": "t20260603_26681728.html table[3] row[6]",
+        "raw_quantity": "1,200.0000(条)",
+        "old_quantity": "1",
+        "old_unit": ",200.0000(条",
+        "corrected_quantity": "1.2E+3",
+        "corrected_unit": "条"
+      },
+      {
+        "uuid": "t20260603_26681728",
+        "name": "网络线",
+        "source": "t20260603_26681728.html table[3] row[29]",
+        "raw_quantity": "2,000.0000(米)",
+        "old_quantity": "2",
+        "old_unit": ",000.0000(米",
+        "corrected_quantity": "2E+3",
+        "corrected_unit": "米"
+      },
+      {
+        "uuid": "t20260603_26681728",
+        "name": "电源线",
+        "source": "t20260603_26681728.html table[3] row[36]",
+        "raw_quantity": "1,000.0000(米)",
+        "old_quantity": "1",
+        "old_unit": ",000.0000(米",
+        "corrected_quantity": "1E+3",
+        "corrected_unit": "米"
+      }
+    ],
+    "known_effect": "No effect on v1/batch4 or first repaired/batch6 TP/FP/FN, because these three quantity values were missing in those predictions."
+  },
+  "official_score": null,
+  "evaluation_type": "development regression; not independent validation",
+  "scope": {
+    "version": "quality-v1.1",
+    "reference_author": "assistant source review, not official or third-party human gold",
+    "population": "frozen 12 of first-pass 100; 2 failed notices naturally sampled; not representative population accuracy",
+    "prediction_batch_id": 10,
+    "prediction_policy": "read-only persisted batch 10; development regression after source-based code improvement, not independent validation",
+    "primary_fields": [
+      "name",
+      "category",
+      "brand",
+      "model",
+      "quantity",
+      "unit_price_fen",
+      "total_price_fen"
+    ],
+    "primary_scope": "all 124 unambiguous actual-award rows in 9 notices; 3 special notices retain project/award/bid evaluation and separate scope checks",
+    "string_equality": "NFKC + remove physical whitespace only; retain punctuation, case and wording; no fuzzy matching",
+    "row_identity": "uuid + source-grounded package number + exact normalized item name; duplicate groups matched one-to-one by maximal exact field agreement",
+    "quantity_equality": "Decimal numeric equality; two published curtain quantities accepted; unit missing or disagreement is also reported separately",
+    "money_equality": "integer fen using Decimal half-up; exact, no percentage tolerance; final quote supersedes earlier quote",
+    "counting": "nonnull source facts only; correct nulls excluded; wrong values count FP and FN; unsupported nonempty predicted values count FP unless field explicitly excluded; failed notice has all facts FN",
+    "bid_scope": "disclosed package-bidder participation only; no prediction of hidden losing bids; names from reviewed result tables",
+    "unknown_bid_scope": "Beijing has no disclosed full bidder list; list unscorable, not treated as empty negative",
+    "official_score": null,
+    "limitations": [
+      "small sample",
+      "reference reviewed by assistant, no independent human adjudication",
+      "no official gold, tolerance, leaderboard or rank",
+      "this run assesses stored Luna xhigh output; no DeepSeek equivalence claim",
+      "analytics scenario accuracy not part of this field-extraction self-test"
+    ]
+  },
+  "sample_notices": 12,
+  "completed": 12,
+  "failed": 0,
+  "unambiguous_item_notices": 9,
+  "expected_actual_items": 124,
+  "predicted_actual_items_in_primary_scope": 124,
+  "matched_actual_rows": 124,
+  "missing_actual_rows": 0,
+  "extra_actual_rows": 0,
+  "primary_item_fields": {
+    "tp": 765,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "per_field": {
+    "name": {
+      "tp": 124,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "category": {
+      "tp": 122,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "brand": {
+      "tp": 87,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "model": {
+      "tp": 82,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "quantity": {
+      "tp": 124,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "unit_price_fen": {
+      "tp": 113,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "total_price_fen": {
+      "tp": 113,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "conditional_on_completed_notices": {
+    "tp": 765,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "per_notice": [
+    {
+      "uuid": "t20260706_26881676",
+      "name": "青岛工程职业学院智能制造学院技能大赛设备采购项目",
+      "purchaser": "青岛工程职业学院",
+      "scope": "actual",
+      "source": "t20260706_26881676.html 公告及采购人信息",
+      "status": "completed",
+      "expected_actual_items": 2,
+      "predicted_actual_items": 2,
+      "fields": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    {
+      "uuid": "t20260710_26912558",
+      "name": "越秀区全民健康信息平台及基层医卫云平台升级改造项目",
+      "purchaser": "广州市越秀区卫生健康局",
+      "scope": "actual",
+      "source": "t20260710_26912558.html 公告及采购人信息",
+      "status": "completed",
+      "expected_actual_items": 10,
+      "predicted_actual_items": 10,
+      "fields": {
+        "tp": 50,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    {
+      "uuid": "t20260804_27071703",
+      "name": "智慧课程建设服务项目",
+      "purchaser": "济南工程职业技术学院",
+      "scope": "actual",
+      "source": "t20260804_27071703.html 公告及采购人信息",
+      "status": "completed",
+      "expected_actual_items": 1,
+      "predicted_actual_items": 1,
+      "fields": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    {
+      "uuid": "t20260804_27071783",
+      "name": "济南市槐荫区档案馆数字档案馆建设（一期）-档案管理提升项目",
+      "purchaser": "济南市槐荫区档案馆",
+      "scope": "actual",
+      "source": "t20260804_27071783.html 公告及采购人信息",
+      "status": "completed",
+      "expected_actual_items": 1,
+      "predicted_actual_items": 1,
+      "fields": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    {
+      "uuid": "t20260509_26538074",
+      "name": "2026年朝阳区学位建设信息化软件配套项目",
+      "purchaser": "北京市朝阳区教育数智化发展中心",
+      "scope": "unnamed_items",
+      "source": "t20260509_26538074.html 公告及采购人信息",
+      "status": "completed",
+      "expected_actual_items": 0,
+      "predicted_actual_items": 0,
+      "fields": null
+    },
+    {
+      "uuid": "t20260609_26716825",
+      "name": "广东省生态环境监测中心数据网络机房基础环境优化升级",
+      "purchaser": "广东省生态环境监测中心（省中心本部）",
+      "scope": "actual",
+      "source": "t20260609_26716825.html 公告及采购人信息",
+      "status": "completed",
+      "expected_actual_items": 11,
+      "predicted_actual_items": 11,
+      "fields": {
+        "tp": 75,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    {
+      "uuid": "t20260804_27068150",
+      "name": "湛江市公安局2026-2028年办公自动化设备运维服务外包项目",
+      "purchaser": "湛江市公安局",
+      "scope": "discount_only",
+      "source": "t20260804_27068150.html 公告及采购人信息",
+      "status": "completed",
+      "expected_actual_items": 0,
+      "predicted_actual_items": 0,
+      "fields": null
+    },
+    {
+      "uuid": "t20260603_26681728",
+      "name": "揭阳捷和职业技术学校智能财会实训室设备及相关配套采购项目",
+      "purchaser": "揭阳捷和职业技术学校",
+      "scope": "actual",
+      "source": "t20260603_26681728.html 公告及采购人信息",
+      "status": "completed",
+      "expected_actual_items": 63,
+      "predicted_actual_items": 63,
+      "fields": {
+        "tp": 424,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    {
+      "uuid": "t20260601_26667066",
+      "name": "山东省体育彩票管理中心2026年彩票销售传统终端机",
+      "purchaser": "山东省体育彩票管理中心机关",
+      "scope": "unit_price_only",
+      "source": "t20260601_26667066.html 公告及采购人信息",
+      "status": "completed",
+      "expected_actual_items": 0,
+      "predicted_actual_items": 0,
+      "fields": null
+    },
+    {
+      "uuid": "t20260706_26881757",
+      "name": "空天信息大学(筹)窗帘采购项目",
+      "purchaser": "空天信息大学(筹)",
+      "scope": "actual",
+      "source": "t20260706_26881757.html 公告及采购人信息",
+      "status": "completed",
+      "expected_actual_items": 11,
+      "predicted_actual_items": 11,
+      "fields": {
+        "tp": 55,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    {
+      "uuid": "t20260806_27088818",
+      "name": "济南工程职业技术学院绣源河公共多媒体教室信息化设备升级改造项目",
+      "purchaser": "济南工程职业技术学院",
+      "scope": "actual",
+      "source": "t20260806_27088818.html 公告及采购人信息",
+      "status": "completed",
+      "expected_actual_items": 7,
+      "predicted_actual_items": 7,
+      "fields": {
+        "tp": 49,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    {
+      "uuid": "t20260702_26859651",
+      "name": "佛山市地质灾害监测预警与隐患调查工作运行（2026年）",
+      "purchaser": "佛山市自然资源局",
+      "scope": "actual",
+      "source": "t20260702_26859651.html 公告及采购人信息",
+      "status": "completed",
+      "expected_actual_items": 18,
+      "predicted_actual_items": 18,
+      "fields": {
+        "tp": 90,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    }
+  ],
+  "purchaser_relations": {
+    "tp": 12,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "missing": [],
+    "extra": []
+  },
+  "award_supplier_relations": {
+    "tp": 16,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "missing": [],
+    "extra": []
+  },
+  "award_amount_facts": {
+    "tp": 13,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "missing": [],
+    "extra": []
+  },
+  "package_bidder_relations": {
+    "tp": 50,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "missing": [],
+    "extra": []
+  },
+  "missing_units_on_matched_rows": [],
+  "special_cases": [
+    {
+      "uuid": "t20260509_26538074",
+      "reason": "实际商品名称原文空缺，仅数量1和包金额；3行不做名称/逐项字段主评分。采购人、包号、获奖供应商、金额仍评分；不能从招标需求制造成交细目。",
+      "expected_packages": 3,
+      "source": "HTML table[2]及其他补充事宜；附件只有招标文件和声明函",
+      "predicted_actual_item_count": 0,
+      "predicted_actual_items": [],
+      "pricing_scope_pass": true,
+      "predicted_award_amount_fen": [
+        87800000,
+        62300000,
+        45370000
+      ],
+      "finding": "未编造商品名称；原文3个未命名行按预先口径不做主评分"
+    },
+    {
+      "uuid": "t20260804_27068150",
+      "reason": "成交口径为95%折扣率；附件3660000为折扣前计价基数。没有真实结算总额，不按人民币366万元成交评价。无实际成交明细作为主评分；单列不应生成实际成交金额检查。",
+      "expected_amount_fen": null,
+      "source": "HTML table[1]、1.pdf p1 价款形式折扣率",
+      "predicted_actual_item_count": 0,
+      "predicted_actual_items": [],
+      "pricing_scope_pass": true,
+      "predicted_award_amount_fen": [
+        null
+      ],
+      "finding": "已隔离非总价计价记录，未冒填实际成交总额或明细"
+    },
+    {
+      "uuid": "t20260601_26667066",
+      "reason": "仅披露中标单价和执行标准单价，未披露实际采购总量；单列计价口径检查，不把单价之和26000/25945元当实际项目总成交额。无完整实际明细进入主评分。",
+      "expected_amount_fen": null,
+      "source": "HTML table[1-4]、7.pdf/8.pdf p1",
+      "predicted_actual_item_count": 0,
+      "predicted_actual_items": [],
+      "pricing_scope_pass": true,
+      "predicted_award_amount_fen": [
+        null,
+        null
+      ],
+      "finding": "已隔离非总价计价记录，未冒填实际成交总额或明细"
+    }
+  ],
+  "error_field_count": 0,
+  "error_causes": {},
+  "errors": []
+}

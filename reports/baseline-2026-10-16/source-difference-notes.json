@@ -1,0 +1,402 @@
+{
+  "kind": "source discrepancy explanation, original checklist and outputs unchanged",
+  "official_score": null,
+  "winner_source_strings": [
+    {
+      "uuid": "t20260209_26163080",
+      "expected_supplier": "宁夏君盾科技有限公司（二标段）",
+      "source": "t20260209_26163080.html table[1] row[1]",
+      "explicit_source_entity_names": [
+        "宁夏君盾科技有限公司"
+      ],
+      "observed_supplier_names": [
+        "宁夏君盾科技有限公司",
+        "宁夏智宇信息科技有限公司"
+      ],
+      "all_entities_present": true,
+      "diagnostic": "package label removed"
+    },
+    {
+      "uuid": "t20260209_26163080",
+      "expected_supplier": "宁夏智宇信息科技有限公司（三标段）",
+      "source": "t20260209_26163080.html table[1] row[2]",
+      "explicit_source_entity_names": [
+        "宁夏智宇信息科技有限公司"
+      ],
+      "observed_supplier_names": [
+        "宁夏君盾科技有限公司",
+        "宁夏智宇信息科技有限公司"
+      ],
+      "all_entities_present": true,
+      "diagnostic": "package label removed"
+    },
+    {
+      "uuid": "t20260210_26168572",
+      "expected_supplier": "一标段：北京数字冰雹信息技术股份有限公司",
+      "source": "t20260210_26168572.html table[1] row[1]",
+      "explicit_source_entity_names": [
+        "北京数字冰雹信息技术股份有限公司"
+      ],
+      "observed_supplier_names": [
+        "北京数字冰雹信息技术股份有限公司",
+        "宁夏华鑫阳光科技有限公司"
+      ],
+      "all_entities_present": true,
+      "diagnostic": "package label removed"
+    },
+    {
+      "uuid": "t20260210_26168572",
+      "expected_supplier": "七标段：宁夏华鑫阳光科技有限公司",
+      "source": "t20260210_26168572.html table[1] row[2]",
+      "explicit_source_entity_names": [
+        "宁夏华鑫阳光科技有限公司"
+      ],
+      "observed_supplier_names": [
+        "北京数字冰雹信息技术股份有限公司",
+        "宁夏华鑫阳光科技有限公司"
+      ],
+      "all_entities_present": true,
+      "diagnostic": "package label removed"
+    },
+    {
+      "uuid": "t20260304_26218800",
+      "expected_supplier": "一标段：宁夏凯信特信息科技有限公司",
+      "source": "t20260304_26218800.html table[1] row[1]",
+      "explicit_source_entity_names": [
+        "宁夏凯信特信息科技有限公司"
+      ],
+      "observed_supplier_names": [
+        "天津云安科技发展有限公司",
+        "宁夏凯信特信息科技有限公司",
+        "广东赛辰检测服务股份有限公司"
+      ],
+      "all_entities_present": true,
+      "diagnostic": "package label removed"
+    },
+    {
+      "uuid": "t20260304_26218800",
+      "expected_supplier": "二标段：广东赛辰检测服务股份有限公司",
+      "source": "t20260304_26218800.html table[1] row[2]",
+      "explicit_source_entity_names": [
+        "广东赛辰检测服务股份有限公司"
+      ],
+      "observed_supplier_names": [
+        "天津云安科技发展有限公司",
+        "宁夏凯信特信息科技有限公司",
+        "广东赛辰检测服务股份有限公司"
+      ],
+      "all_entities_present": true,
+      "diagnostic": "package label removed"
+    },
+    {
+      "uuid": "t20260304_26218800",
+      "expected_supplier": "三标段：天津云安科技发展有限公司",
+      "source": "t20260304_26218800.html table[1] row[3]",
+      "explicit_source_entity_names": [
+        "天津云安科技发展有限公司"
+      ],
+      "observed_supplier_names": [
+        "天津云安科技发展有限公司",
+        "宁夏凯信特信息科技有限公司",
+        "广东赛辰检测服务股份有限公司"
+      ],
+      "all_entities_present": true,
+      "diagnostic": "package label removed"
+    },
+    {
+      "uuid": "t20260506_26515560",
+      "expected_supplier": "牵头供应商：中国电信股份有限公司新疆分公司 投标联合体：中国电信股份有限公司新疆分公司、新疆安信数维信息技术有限公司",
+      "source": "t20260506_26515560.html table[1] row[1]",
+      "explicit_source_entity_names": [
+        "中国电信股份有限公司新疆分公司",
+        "新疆安信数维信息技术有限公司"
+      ],
+      "observed_supplier_names": [
+        "中国电信股份有限公司新疆分公司",
+        "新疆创成伟业网络有限公司",
+        "新疆安信数维信息技术有限公司",
+        "联通数字科技有限公司新疆分公司"
+      ],
+      "all_entities_present": true,
+      "diagnostic": "joint-venture members split"
+    },
+    {
+      "uuid": "t20260506_26515560",
+      "expected_supplier": "牵头供应商：联通数字科技有限公司新疆分公司 投标联合体：联通数字科技有限公司新疆分公司、新疆创成伟业网络有限公司",
+      "source": "t20260506_26515560.html table[1] row[2]",
+      "explicit_source_entity_names": [
+        "联通数字科技有限公司新疆分公司",
+        "新疆创成伟业网络有限公司"
+      ],
+      "observed_supplier_names": [
+        "中国电信股份有限公司新疆分公司",
+        "新疆创成伟业网络有限公司",
+        "新疆安信数维信息技术有限公司",
+        "联通数字科技有限公司新疆分公司"
+      ],
+      "all_entities_present": true,
+      "diagnostic": "joint-venture members split"
+    },
+    {
+      "uuid": "t20260511_26548410",
+      "expected_supplier": "一标段：湖南浩基信息技术有限公司",
+      "source": "t20260511_26548410.html table[1] row[1]",
+      "explicit_source_entity_names": [
+        "湖南浩基信息技术有限公司"
+      ],
+      "observed_supplier_names": [
+        "济南三泽信息安全测评有限公司",
+        "湖南浩基信息技术有限公司"
+      ],
+      "all_entities_present": true,
+      "diagnostic": "package label removed"
+    },
+    {
+      "uuid": "t20260511_26548410",
+      "expected_supplier": "二标段：济南三泽信息安全测评有限公司",
+      "source": "t20260511_26548410.html table[1] row[2]",
+      "explicit_source_entity_names": [
+        "济南三泽信息安全测评有限公司"
+      ],
+      "observed_supplier_names": [
+        "济南三泽信息安全测评有限公司",
+        "湖南浩基信息技术有限公司"
+      ],
+      "all_entities_present": true,
+      "diagnostic": "package label removed"
+    },
+    {
+      "uuid": "t20260603_26681176",
+      "expected_supplier": "一标段：北京得网时代信息技术有限公司",
+      "source": "t20260603_26681176.html table[1] row[1]",
+      "explicit_source_entity_names": [
+        "北京得网时代信息技术有限公司"
+      ],
+      "observed_supplier_names": [
+        "北京得网时代信息技术有限公司",
+        "北方实验室（沈阳）股份有限公司",
+        "山东新潮信息技术有限公司"
+      ],
+      "all_entities_present": true,
+      "diagnostic": "package label removed"
+    },
+    {
+      "uuid": "t20260603_26681176",
+      "expected_supplier": "二标段：北方实验室（沈阳）股份有限公司",
+      "source": "t20260603_26681176.html table[1] row[2]",
+      "explicit_source_entity_names": [
+        "北方实验室（沈阳）股份有限公司"
+      ],
+      "observed_supplier_names": [
+        "北京得网时代信息技术有限公司",
+        "北方实验室（沈阳）股份有限公司",
+        "山东新潮信息技术有限公司"
+      ],
+      "all_entities_present": true,
+      "diagnostic": "package label removed"
+    },
+    {
+      "uuid": "t20260603_26681176",
+      "expected_supplier": "三标段：山东新潮信息技术有限公司",
+      "source": "t20260603_26681176.html table[1] row[3]",
+      "explicit_source_entity_names": [
+        "山东新潮信息技术有限公司"
+      ],
+      "observed_supplier_names": [
+        "北京得网时代信息技术有限公司",
+        "北方实验室（沈阳）股份有限公司",
+        "山东新潮信息技术有限公司"
+      ],
+      "all_entities_present": true,
+      "diagnostic": "package label removed"
+    },
+    {
+      "uuid": "t20260604_26687104",
+      "expected_supplier": "四标段：宁夏凯信特信息科技有限公司",
+      "source": "t20260604_26687104.html table[1] row[1]",
+      "explicit_source_entity_names": [
+        "宁夏凯信特信息科技有限公司"
+      ],
+      "observed_supplier_names": [
+        "宁夏凯信特信息科技有限公司",
+        "智巡密码（上海）检测技术有限公司",
+        "永宏（宁夏）项目管理有限公司"
+      ],
+      "all_entities_present": true,
+      "diagnostic": "package label removed"
+    },
+    {
+      "uuid": "t20260604_26687104",
+      "expected_supplier": "五标段：智巡密码（上海）检测技术有限公司",
+      "source": "t20260604_26687104.html table[1] row[2]",
+      "explicit_source_entity_names": [
+        "智巡密码（上海）检测技术有限公司"
+      ],
+      "observed_supplier_names": [
+        "宁夏凯信特信息科技有限公司",
+        "智巡密码（上海）检测技术有限公司",
+        "永宏（宁夏）项目管理有限公司"
+      ],
+      "all_entities_present": true,
+      "diagnostic": "package label removed"
+    },
+    {
+      "uuid": "t20260604_26687104",
+      "expected_supplier": "六标段：永宏（宁夏）项目管理有限公司",
+      "source": "t20260604_26687104.html table[1] row[3]",
+      "explicit_source_entity_names": [
+        "永宏（宁夏）项目管理有限公司"
+      ],
+      "observed_supplier_names": [
+        "宁夏凯信特信息科技有限公司",
+        "智巡密码（上海）检测技术有限公司",
+        "永宏（宁夏）项目管理有限公司"
+      ],
+      "all_entities_present": true,
+      "diagnostic": "package label removed"
+    },
+    {
+      "uuid": "t20260608_26703395",
+      "expected_supplier": "三标段：宁夏网信创安信息技术服务有限公司",
+      "source": "t20260608_26703395.html table[1] row[1]",
+      "explicit_source_entity_names": [
+        "宁夏网信创安信息技术服务有限公司"
+      ],
+      "observed_supplier_names": [
+        "宁夏万天晟科技有限公司",
+        "宁夏网信创安信息技术服务有限公司"
+      ],
+      "all_entities_present": true,
+      "diagnostic": "package label removed"
+    },
+    {
+      "uuid": "t20260608_26703395",
+      "expected_supplier": "六标段：宁夏万天晟科技有限公司",
+      "source": "t20260608_26703395.html table[1] row[2]",
+      "explicit_source_entity_names": [
+        "宁夏万天晟科技有限公司"
+      ],
+      "observed_supplier_names": [
+        "宁夏万天晟科技有限公司",
+        "宁夏网信创安信息技术服务有限公司"
+      ],
+      "all_entities_present": true,
+      "diagnostic": "package label removed"
+    },
+    {
+      "uuid": "t20260612_26741410",
+      "expected_supplier": "一标段：中国联合网络通信有限公司宁夏回族自治区分公司",
+      "source": "t20260612_26741410.html table[1] row[1]",
+      "explicit_source_entity_names": [
+        "中国联合网络通信有限公司宁夏回族自治区分公司"
+      ],
+      "observed_supplier_names": [
+        "中国联合网络通信有限公司宁夏回族自治区分公司",
+        "宁夏凯信特信息科技有限公司",
+        "宁夏网信创安信息技术服务有限公司"
+      ],
+      "all_entities_present": true,
+      "diagnostic": "package label removed"
+    },
+    {
+      "uuid": "t20260612_26741410",
+      "expected_supplier": "三标段：宁夏网信创安信息技术服务有限公司",
+      "source": "t20260612_26741410.html table[1] row[2]",
+      "explicit_source_entity_names": [
+        "宁夏网信创安信息技术服务有限公司"
+      ],
+      "observed_supplier_names": [
+        "中国联合网络通信有限公司宁夏回族自治区分公司",
+        "宁夏凯信特信息科技有限公司",
+        "宁夏网信创安信息技术服务有限公司"
+      ],
+      "all_entities_present": true,
+      "diagnostic": "package label removed"
+    },
+    {
+      "uuid": "t20260612_26741410",
+      "expected_supplier": "四标段：宁夏凯信特信息科技有限公司",
+      "source": "t20260612_26741410.html table[1] row[3]",
+      "explicit_source_entity_names": [
+        "宁夏凯信特信息科技有限公司"
+      ],
+      "observed_supplier_names": [
+        "中国联合网络通信有限公司宁夏回族自治区分公司",
+        "宁夏凯信特信息科技有限公司",
+        "宁夏网信创安信息技术服务有限公司"
+      ],
+      "all_entities_present": true,
+      "diagnostic": "package label removed"
+    },
+    {
+      "uuid": "t20260704_26872883",
+      "expected_supplier": "牵头供应商：浙江省海洋水产养殖研究所（浙江省海洋渔业环境与生物安全检验监测中心） 投标联合体：浙江省海洋水产养殖研究所（浙江省海洋渔业环境与生物安全检验监测中心）、海检检测（浙江）有限公司",
+      "source": "t20260704_26872883.html table[1] row[1]",
+      "explicit_source_entity_names": [
+        "浙江省海洋水产养殖研究所（浙江省海洋渔业环境与生物安全检验监测中心）",
+        "海检检测（浙江）有限公司"
+      ],
+      "observed_supplier_names": [
+        "浙江省海洋水产养殖研究所（浙江省海洋渔业环境与生物安全检验监测中心）",
+        "海检检测（浙江）有限公司",
+        "温州科技职业学院（温州市农业科学研究院）",
+        "绿城农科检测技术有限公司"
+      ],
+      "all_entities_present": true,
+      "diagnostic": "joint-venture members split"
+    },
+    {
+      "uuid": "t20260704_26872883",
+      "expected_supplier": "牵头供应商：绿城农科检测技术有限公司 投标联合体：绿城农科检测技术有限公司、温州科技职业学院（温州市农业科学研究院）",
+      "source": "t20260704_26872883.html table[1] row[2]",
+      "explicit_source_entity_names": [
+        "绿城农科检测技术有限公司",
+        "温州科技职业学院（温州市农业科学研究院）"
+      ],
+      "observed_supplier_names": [
+        "浙江省海洋水产养殖研究所（浙江省海洋渔业环境与生物安全检验监测中心）",
+        "海检检测（浙江）有限公司",
+        "温州科技职业学院（温州市农业科学研究院）",
+        "绿城农科检测技术有限公司"
+      ],
+      "all_entities_present": true,
+      "diagnostic": "joint-venture members split"
+    }
+  ],
+  "winner_labels_or_joint_members_verified": 24,
+  "winner_strict_string_differences": 24,
+  "purchaser_source_forms": [
+    {
+      "uuid": "t20260805_27080484",
+      "expected": "崂山区电子政务和大数据中心",
+      "observed": "青岛市崂山区电子政务和大数据中心",
+      "both_literal_names_disclosed_in_original_html": true,
+      "official_preferred_form_known": false
+    },
+    {
+      "uuid": "t20260805_27080615",
+      "expected": "崂山区电子政务和大数据中心",
+      "observed": "青岛市崂山区电子政务和大数据中心",
+      "both_literal_names_disclosed_in_original_html": true,
+      "official_preferred_form_known": false
+    },
+    {
+      "uuid": "t20260806_27088809",
+      "expected": "教育体育服务中心",
+      "observed": "菏泽鲁西新区教育体育服务中心",
+      "both_literal_names_disclosed_in_original_html": true,
+      "official_preferred_form_known": false
+    },
+    {
+      "uuid": "t20260811_27115366",
+      "expected": "菏泽市农业农村局本级",
+      "observed": "菏泽市农业农村局",
+      "both_literal_names_disclosed_in_original_html": true,
+      "official_preferred_form_known": false
+    }
+  ],
+  "purchaser_both_forms_disclosed": 4,
+  "predictions_modified": false,
+  "reference_answers_modified": false,
+  "model_calls": 0
+}

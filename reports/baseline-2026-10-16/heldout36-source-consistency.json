@@ -1,0 +1,111 @@
+{
+  "created_utc": "2026-10-15T21:38:39.882763+00:00",
+  "kind": "positive-source-consistency-not-official-accuracy",
+  "batch_id": 10,
+  "reference_sha256": "0f5af12546473be4b48e7f7442c45826f10481e4f04ab2395322e2b0856ddbdb",
+  "completed_or_failed_notices_scored": 36,
+  "total_reference_notices": 36,
+  "heldout36_included": true,
+  "heldout36_only": true,
+  "scope": "Only positive disclosed HTML facts; attachment-only facts, null correctness and overall precision are not measured.",
+  "per_field": {
+    "name": {
+      "expected": 131,
+      "matched": 128,
+      "consistency": 0.9770992366412213
+    },
+    "category": {
+      "expected": 101,
+      "matched": 99,
+      "consistency": 0.9801980198019802
+    },
+    "model": {
+      "expected": 96,
+      "matched": 96,
+      "consistency": 1.0
+    },
+    "quantity": {
+      "expected": 85,
+      "matched": 85,
+      "consistency": 1.0
+    },
+    "total_price_fen": {
+      "expected": 27,
+      "matched": 27,
+      "consistency": 1.0
+    },
+    "brand": {
+      "expected": 54,
+      "matched": 54,
+      "consistency": 1.0
+    },
+    "unit_price_fen": {
+      "expected": 23,
+      "matched": 23,
+      "consistency": 1.0
+    }
+  },
+  "rows": {
+    "matched_name": 303,
+    "missing_name": 3
+  },
+  "purchasers": {
+    "expected": 36,
+    "matched": 36
+  },
+  "winner_positive_relations": {
+    "expected": 81,
+    "matched": 81
+  },
+  "errors": [
+    {
+      "uuid": "t20260508_26523336",
+      "name": "济南市莱芜区2026年度中型水库运行维护项目",
+      "package": null,
+      "field": "name",
+      "expected": "济南市莱芜区2026年度中型水库运行维护项目",
+      "observed": [],
+      "source": "t20260508_26523336.html table[4] row[1]"
+    },
+    {
+      "uuid": "t20260703_26871907",
+      "name": "2026年度山东省单用途商业预付卡监管服务平台运维项目A包",
+      "package": "1",
+      "field": "name",
+      "expected": "2026年度山东省单用途商业预付卡监管服务平台运维项目A包",
+      "observed": [],
+      "source": "t20260703_26871907.html table[3] row[1]"
+    },
+    {
+      "uuid": "t20260703_26871907",
+      "name": "2026年度山东省单用途商业预付卡监管服务平台运维项目A包",
+      "package": "1",
+      "field": "category",
+      "expected": "软件运维服务",
+      "observed": [],
+      "source": "t20260703_26871907.html table[3] row[1]"
+    },
+    {
+      "uuid": "t20260703_26871907",
+      "name": "2026年度山东省单用途商业预付卡监管服务平台运维项目B包",
+      "package": "2",
+      "field": "name",
+      "expected": "2026年度山东省单用途商业预付卡监管服务平台运维项目B包",
+      "observed": [],
+      "source": "t20260703_26871907.html table[4] row[1]"
+    },
+    {
+      "uuid": "t20260703_26871907",
+      "name": "2026年度山东省单用途商业预付卡监管服务平台运维项目B包",
+      "package": "2",
+      "field": "category",
+      "expected": "安全运维服务",
+      "observed": [],
+      "source": "t20260703_26871907.html table[4] row[1]"
+    }
+  ],
+  "purchaser_errors": [],
+  "winner_errors": [],
+  "official_score": null,
+  "overall_precision": null
+}

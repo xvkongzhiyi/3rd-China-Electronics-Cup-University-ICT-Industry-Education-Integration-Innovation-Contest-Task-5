@@ -1,0 +1,574 @@
+{
+  "created_utc": "2026-10-15T21:38:37.395899+00:00",
+  "kind": "full-batch-engineering-audit-not-accuracy-score",
+  "batch_id": 10,
+  "database": "artifacts/full-legacy-all/app.db",
+  "expected_notices": 1038,
+  "checks": {
+    "all_input_notices_checkpointed": true,
+    "all_input_notices_have_project": true,
+    "all_checkpoints_completed": true,
+    "all_item_evidence_in_same_notice": true,
+    "all_award_suppliers_in_same_batch": true,
+    "database_quick_check": true,
+    "all_input_leaf_documents_registered": true
+  },
+  "passed": true,
+  "checkpoint_status": {
+    "completed": 1038
+  },
+  "source_kinds": {
+    "html_archive": 1,
+    "attachment_archive": 1,
+    "html": 1123,
+    "pdf": 4604,
+    "docx": 6000,
+    "doc": 2235,
+    "image": 248,
+    "xls": 1,
+    "invalid_archive": 1,
+    "xlsx": 25,
+    "gzip": 4,
+    "empty_file": 5,
+    "text": 1,
+    "unsupported_format": 21,
+    "word_xml": 1,
+    "source_download_error": 2
+  },
+  "source_parse_status": {
+    "pending": 2,
+    "parsed": 14221,
+    "failed": 1,
+    "unsupported": 49
+  },
+  "source_document_count": 14273,
+  "unique_source_hashes": 8607,
+  "item_record_types": {
+    "actual_award": 6853,
+    "unit_price": 304,
+    "requirement": 19,
+    "discount": 61,
+    "summary": 285,
+    "framework": 2
+  },
+  "source_documents_needing_review": [
+    {
+      "id": 2947,
+      "source_uuid": "t20260306_26239179",
+      "kind": "pdf",
+      "filename": "t20260306_26239179/3/合同包2：中小企业或残疾人福利单位声明函（联通（广东）产业互联网有限公司）.pdf",
+      "sha256": "d005416e607fd412c3921c19acf7e353902363b259b1822e5b269b6368741354",
+      "size": 3363356,
+      "parse_status": "failed"
+    },
+    {
+      "id": 3936,
+      "source_uuid": "t20260509_26532730",
+      "kind": "pdf",
+      "filename": "t20260509_26532730/2/合同包1：报价明细附件（广州创智引擎智能科技有限公司）.pdf",
+      "sha256": "7155b149a57e5ef85d25b4f26c20f18d4b64ba63c9557d5d928ced11863ece6a",
+      "size": 4429627,
+      "parse_status": "unsupported"
+    },
+    {
+      "id": 3937,
+      "source_uuid": "t20260509_26532730",
+      "kind": "pdf",
+      "filename": "t20260509_26532730/3/合同包1：符合本国产品标准的声明函（广州创智引擎智能科技有限公司）.pdf",
+      "sha256": "c375c64e5cb69a1f87dcf29740b78e21ddd916410ae77f157194bc9659a9ba12",
+      "size": 3688638,
+      "parse_status": "unsupported"
+    },
+    {
+      "id": 3942,
+      "source_uuid": "t20260509_26533549",
+      "kind": "invalid_archive",
+      "filename": "t20260509_26533549/3/本国产品《声明函》或相关证明材料.rar/",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "parse_status": "unsupported"
+    },
+    {
+      "id": 3954,
+      "source_uuid": "t20260509_26536085",
+      "kind": "pdf",
+      "filename": "t20260509_26536085/1/合同包1：中小企业或残疾人福利单位声明函（中网讯信息科技（广州）有限公司）.pdf",
+      "sha256": "80b40efbd7513a752566e77c1141b3116e924ebd6aab02d1f6f85b7cca344b7a",
+      "size": 3729607,
+      "parse_status": "unsupported"
+    },
+    {
+      "id": 4189,
+      "source_uuid": "t20260512_26549677",
+      "kind": "pdf",
+      "filename": "t20260512_26549677/1/合同包1：中小企业或残疾人福利单位声明函（中国铁塔股份有限公司广东省分公司）.pdf",
+      "sha256": "d316fe4ad4002bf8e9e58aa97f133e0c881ee83e72e46201732f055d4471b63e",
+      "size": 3507801,
+      "parse_status": "unsupported"
+    },
+    {
+      "id": 5128,
+      "source_uuid": "t20260604_26683100",
+      "kind": "pdf",
+      "filename": "t20260604_26683100/1/中小企业声明函.pdf",
+      "sha256": "ca70ee8317197d0f83a04f549138d1e8acad0cffd18574e7bf02993564adc769",
+      "size": 266211,
+      "parse_status": "unsupported"
+    },
+    {
+      "id": 5901,
+      "source_uuid": "t20260609_26714099",
+      "kind": "gzip",
+      "filename": "t20260609_26714099/3/合同包3：中小企业或残疾人福利单位声明函（中国电信集团有限公司齐齐哈尔分公司）.pdf",
+      "sha256": "75df56c8f8dea08d7f6a5a4d50d143f4ca1b2e59a52b493e332a5a20f85bb82e",
+      "size": 291,
+      "parse_status": "unsupported"
+    },
+    {
+      "id": 5905,
+      "source_uuid": "t20260609_26714099",
+      "kind": "gzip",
+      "filename": "t20260609_26714099/7/齐齐哈尔市中级人民法院专网租赁报价明细附件.pdf",
+      "sha256": "c51d617212c74baabafaaabf8c8c2fea168b2351d9fa1918b921f4e27c6f77ae",
+      "size": 291,
+      "parse_status": "unsupported"
+    },
+    {
+      "id": 5923,
+      "source_uuid": "t20260609_26715701",
+      "kind": "gzip",
+      "filename": "t20260609_26715701/3/合同包1：中小企业或残疾人福利单位声明函（哈尔滨市颂忱科技服务有限公司）.pdf",
+      "sha256": "7dbaeddda2de6862a0136b5b77dfebbfe8fd0caeb55832cba23adf46837fff90",
+      "size": 290,
+      "parse_status": "unsupported"
+    },
+    {
+      "id": 5924,
+      "source_uuid": "t20260609_26715701",
+      "kind": "gzip",
+      "filename": "t20260609_26715701/4/合同包2：中小企业或残疾人福利单位声明函（哈尔滨市赛确科技服务有限公司）.pdf",
+      "sha256": "2271df1325ed7702977da4b6b54ee3068aeb8a024643782d5a545abbb8a8640c",
+      "size": 291,
+      "parse_status": "unsupported"
+    },
+    {
+      "id": 7305,
+      "source_uuid": "t20260702_26859466",
+      "kind": "pdf",
+      "filename": "t20260702_26859466/1/合同包1：中小企业或残疾人福利单位声明函（中国电信股份有限公司广东分公司）.pdf",
+      "sha256": "7cfd4ae534e685d7881effe1f9a8ad86d54deb36774adc11201665a5f9368032",
+      "size": 13750520,
+      "parse_status": "unsupported"
+    },
+    {
+      "id": 7710,
+      "source_uuid": "t20260703_26871816",
+      "kind": "docx",
+      "filename": "t20260703_26871816/75/26年图书馆电子资源采购项目（双高）（SDGP37000000020260200273620260527001）-文件集.zip/附件/技术部分.docx",
+      "sha256": "38e4adbb0e523918dbc256065ae1f2fcc8d3195a42093e583db7d3f04d8b8673",
+      "size": 9960,
+      "parse_status": "unsupported"
+    },
+    {
+      "id": 7711,
+      "source_uuid": "t20260703_26871816",
+      "kind": "docx",
+      "filename": "t20260703_26871816/76/26年图书馆电子资源采购项目（双高）（SDGP37000000020260200273620260527001）-文件集.zip/附件/技术部分（1）.docx",
+      "sha256": "38e4adbb0e523918dbc256065ae1f2fcc8d3195a42093e583db7d3f04d8b8673",
+      "size": 9960,
+      "parse_status": "unsupported"
+    },
+    {
+      "id": 7712,
+      "source_uuid": "t20260703_26871816",
+      "kind": "docx",
+      "filename": "t20260703_26871816/77/26年图书馆电子资源采购项目（双高）（SDGP37000000020260200273620260527001）-文件集.zip/附件/技术部分（2）.docx",
+      "sha256": "38e4adbb0e523918dbc256065ae1f2fcc8d3195a42093e583db7d3f04d8b8673",
+      "size": 9960,
+      "parse_status": "unsupported"
+    },
+    {
+      "id": 7717,
+      "source_uuid": "t20260703_26871816",
+      "kind": "docx",
+      "filename": "t20260703_26871816/82/26年图书馆电子资源采购项目（双高）（SDGP37000000020260200273620260527001）-文件集.zip/附件/技术部分（3）.docx",
+      "sha256": "38e4adbb0e523918dbc256065ae1f2fcc8d3195a42093e583db7d3f04d8b8673",
+      "size": 9960,
+      "parse_status": "unsupported"
+    },
+    {
+      "id": 7729,
+      "source_uuid": "t20260703_26871816",
+      "kind": "docx",
+      "filename": "t20260703_26871816/94/26年图书馆电子资源采购项目（双高）（SDGP37000000020260200273620260527001）-文件集.zip/附件/技术部分（4）.docx",
+      "sha256": "38e4adbb0e523918dbc256065ae1f2fcc8d3195a42093e583db7d3f04d8b8673",
+      "size": 9960,
+      "parse_status": "unsupported"
+    },
+    {
+      "id": 7758,
+      "source_uuid": "t20260703_26871816",
+      "kind": "docx",
+      "filename": "t20260703_26871816/123/26年图书馆电子资源采购项目（双高）（SDGP37000000020260200273620260527001）-文件集.zip/附件/技术部分（5）.docx",
+      "sha256": "38e4adbb0e523918dbc256065ae1f2fcc8d3195a42093e583db7d3f04d8b8673",
+      "size": 9960,
+      "parse_status": "unsupported"
+    },
+    {
+      "id": 10272,
+      "source_uuid": "t20260803_27057017",
+      "kind": "empty_file",
+      "filename": "t20260803_27057017/1/【结果公告附件】SDGP371000000202602000214教管一体化平台项目.zip/【结果公告附件】SDGP371000000202602000214教管一体化平台项目/包A/附件1：（一）招标文件、竞争性谈判文件、询价通知书（已发布的可不再发布）（详见结果公告附件的文件集压缩包，另附）.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "parse_status": "unsupported"
+    },
+    {
+      "id": 10273,
+      "source_uuid": "t20260803_27057017",
+      "kind": "empty_file",
+      "filename": "t20260803_27057017/2/【结果公告附件】SDGP371000000202602000214教管一体化平台项目.zip/【结果公告附件】SDGP371000000202602000214教管一体化平台项目/包A/附件2：（二）被推荐供应商名单和推荐理由（适用于邀请招标、竞争性谈判、询价、竞争性磋商采用书面推荐方式产生符合资格条件的潜在供应商的）（非推荐方式-略）.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "parse_status": "unsupported"
+    },
+    {
+      "id": 10275,
+      "source_uuid": "t20260803_27057017",
+      "kind": "empty_file",
+      "filename": "t20260803_27057017/4/【结果公告附件】SDGP371000000202602000214教管一体化平台项目.zip/【结果公告附件】SDGP371000000202602000214教管一体化平台项目/包A/附件4：（四）中标（成交）供应商为残疾人福利性单位的，应发布其《残疾人福利性单位声明函》（非残疾人企业）.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "parse_status": "unsupported"
+    },
+    {
+      "id": 10278,
+      "source_uuid": "t20260803_27057017",
+      "kind": "empty_file",
+      "filename": "t20260803_27057017/7/【结果公告附件】SDGP371000000202602000214教管一体化平台项目.zip/【结果公告附件】SDGP371000000202602000214教管一体化平台项目/包A/附件7-A：服务类主要标的信息（服务名称、服务范围、服务要求、服务时间、服务标准等）（详见结果公告附件的投标（响应）报价明细表，另附）.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "parse_status": "unsupported"
+    },
+    {
+      "id": 10279,
+      "source_uuid": "t20260803_27057017",
+      "kind": "empty_file",
+      "filename": "t20260803_27057017/8/【结果公告附件】SDGP371000000202602000214教管一体化平台项目.zip/【结果公告附件】SDGP371000000202602000214教管一体化平台项目/包A/附件8：其他符合政府采购优惠政策需要公示的内容（节能环保、小微、监狱、残疾人等）（本项目无）.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "parse_status": "unsupported"
+    },
+    {
+      "id": 11533,
+      "source_uuid": "t20260804_27072054",
+      "kind": "doc",
+      "filename": "t20260804_27072054/1/3716附件.zip/3716附件/3716附件/包1/同类项目实施情况一览表(1).doc",
+      "sha256": "449cabea3ba0280733c7c25c41f0745496ceaf53195304037fb1c18f9f5a87bc",
+      "size": 49664,
+      "parse_status": "unsupported"
+    },
+    {
+      "id": 11536,
+      "source_uuid": "t20260804_27072054",
+      "kind": "doc",
+      "filename": "t20260804_27072054/4/3716附件.zip/3716附件/3716附件/包2/同类项目实施情况一览表.doc",
+      "sha256": "52f582a8ef3b02ed1becdeb0fce5a3c094db10b219bd321688c22e389b447c53",
+      "size": 55808,
+      "parse_status": "unsupported"
+    },
+    {
+      "id": 11649,
+      "source_uuid": "t20260805_27073761",
+      "kind": "unsupported_format",
+      "filename": "t20260805_27073761/28/山东中医药大学医学信息工程学院智慧中医计算中心更新及改造项目（SDGP37000000020260200649620260724001）-文件集.zip/附件/中医药大学医学信息工程学院智慧中医计算中心更新及改造项目-清单及图纸.zip/中医药大学医学信息工程学院智慧中医计算中心更新及改造项目-清单及图纸/医学信息工程学院智慧中医计算中心更新及改造项目-电气图纸06.25.rar/医学信息工程学院智慧中医计算中心更新及改造项目-电气图纸/01-4#楼实验楼A楼、B楼强电扩容改造 - 20260625_t3.dwg",
+      "sha256": "55ee9ac73afda3820ce796cda1602b98d9c3a9b1a582be711190ce3e621f54d4",
+      "size": 820200,
+      "parse_status": "unsupported"
+    },
+    {
+      "id": 11650,
+      "source_uuid": "t20260805_27073761",
+      "kind": "unsupported_format",
+      "filename": "t20260805_27073761/29/山东中医药大学医学信息工程学院智慧中医计算中心更新及改造项目（SDGP37000000020260200649620260724001）-文件集.zip/附件/中医药大学医学信息工程学院智慧中医计算中心更新及改造项目-清单及图纸.zip/中医药大学医学信息工程学院智慧中医计算中心更新及改造项目-清单及图纸/医学信息工程学院智慧中医计算中心更新及改造项目-电气图纸06.25.rar/医学信息工程学院智慧中医计算中心更新及改造项目-电气图纸/02-4#楼实验楼A楼、B楼弱电移机改造 - 20260623_t3.dwg",
+      "sha256": "4ea52bde577b450d63fd3c8b95cc2478f91dd89359304603c0bb265f5f75891f",
+      "size": 900023,
+      "parse_status": "unsupported"
+    },
+    {
+      "id": 11679,
+      "source_uuid": "t20260805_27073763",
+      "kind": "unsupported_format",
+      "filename": "t20260805_27073763/27/山东中医药大学智慧图书馆升级与馆舍提升改造项目（一）（SDGP37000000020260200649520260724001）-文件集.zip/附件/智慧图书馆升级与馆舍提升改造项目-工程清单与图纸.zip/智慧图书馆升级与馆舍提升改造项目-工程清单与图纸/图纸/0318智慧图书馆升级与馆舍提升改造项目-建筑.dwg",
+      "sha256": "673443bf633015e4f0dd39b564795eaad0917f408ae45ce3c6b42342baa65c99",
+      "size": 4941357,
+      "parse_status": "unsupported"
+    },
+    {
+      "id": 11680,
+      "source_uuid": "t20260805_27073763",
+      "kind": "unsupported_format",
+      "filename": "t20260805_27073763/28/山东中医药大学智慧图书馆升级与馆舍提升改造项目（一）（SDGP37000000020260200649520260724001）-文件集.zip/附件/智慧图书馆升级与馆舍提升改造项目-工程清单与图纸.zip/智慧图书馆升级与馆舍提升改造项目-工程清单与图纸/图纸/智慧图书馆升级与馆舍提升改造项目-电气_t3(2).dwg",
+      "sha256": "ba002725f7d343e2beb709dc3938c1b568b34779677c0f598e9af94ac84e493d",
+      "size": 459425,
+      "parse_status": "unsupported"
+    },
+    {
+      "id": 11681,
+      "source_uuid": "t20260805_27073763",
+      "kind": "unsupported_format",
+      "filename": "t20260805_27073763/29/山东中医药大学智慧图书馆升级与馆舍提升改造项目（一）（SDGP37000000020260200649520260724001）-文件集.zip/附件/智慧图书馆升级与馆舍提升改造项目-工程清单与图纸.zip/智慧图书馆升级与馆舍提升改造项目-工程清单与图纸/山东中医药大学零星工程设计造价服务-图书馆4-7层改造-5.27.GBQ7/CommentSummary.GSP",
+      "sha256": "5593245606a339eeb49789285432b05afdfb7608210bfa5cb44c08851504f1ff",
+      "size": 964,
+      "parse_status": "unsupported"
+    },
+    {
+      "id": 11682,
+      "source_uuid": "t20260805_27073763",
+      "kind": "unsupported_format",
+      "filename": "t20260805_27073763/30/山东中医药大学智慧图书馆升级与馆舍提升改造项目（一）（SDGP37000000020260200649520260724001）-文件集.zip/附件/智慧图书馆升级与馆舍提升改造项目-工程清单与图纸.zip/智慧图书馆升级与馆舍提升改造项目-工程清单与图纸/山东中医药大学零星工程设计造价服务-图书馆4-7层改造-5.27.GBQ7/HistorySpecData.GSP",
+      "sha256": "f9c47e09fb48e781ddb9e46652e9532c23fe4166eab4bd689bc84a15ca6d8b07",
+      "size": 2977,
+      "parse_status": "unsupported"
+    },
+    {
+      "id": 11683,
+      "source_uuid": "t20260805_27073763",
+      "kind": "unsupported_format",
+      "filename": "t20260805_27073763/31/山东中医药大学智慧图书馆升级与馆舍提升改造项目（一）（SDGP37000000020260200649520260724001）-文件集.zip/附件/智慧图书馆升级与馆舍提升改造项目-工程清单与图纸.zip/智慧图书馆升级与馆舍提升改造项目-工程清单与图纸/山东中医药大学零星工程设计造价服务-图书馆4-7层改造-5.27.GBQ7/GSPFiles/Bid.GSP",
+      "sha256": "d9df227ae13653b8f786382e9228a6dfe3ebda168544aa105691dc2ea6fe5418",
+      "size": 162457,
+      "parse_status": "unsupported"
+    },
+    {
+      "id": 11684,
+      "source_uuid": "t20260805_27073763",
+      "kind": "unsupported_format",
+      "filename": "t20260805_27073763/32/山东中医药大学智慧图书馆升级与馆舍提升改造项目（一）（SDGP37000000020260200649520260724001）-文件集.zip/附件/智慧图书馆升级与馆舍提升改造项目-工程清单与图纸.zip/智慧图书馆升级与馆舍提升改造项目-工程清单与图纸/山东中医药大学零星工程设计造价服务-图书馆4-7层改造-5.27.GBQ7/GSPFiles/BidEditorGBQ.GSP",
+      "sha256": "e586ff65d7cea312a17de32fde0977dfb640897da9d7f0d3d380971d105242d0",
+      "size": 254850,
+      "parse_status": "unsupported"
+    },
+    {
+      "id": 11685,
+      "source_uuid": "t20260805_27073763",
+      "kind": "unsupported_format",
+      "filename": "t20260805_27073763/33/山东中医药大学智慧图书馆升级与馆舍提升改造项目（一）（SDGP37000000020260200649520260724001）-文件集.zip/附件/智慧图书馆升级与馆舍提升改造项目-工程清单与图纸.zip/智慧图书馆升级与馆舍提升改造项目-工程清单与图纸/山东中医药大学零星工程设计造价服务-图书馆4-7层改造-5.27.GBQ7/GSPFiles/Comment.json",
+      "sha256": "4489f9e3e454748b3521eb214e0a5694d562cff3d9ff511cb456953c8f534c00",
+      "size": 6,
+      "parse_status": "unsupported"
+    },
+    {
+      "id": 11686,
+      "source_uuid": "t20260805_27073763",
+      "kind": "unsupported_format",
+      "filename": "t20260805_27073763/34/山东中医药大学智慧图书馆升级与馆舍提升改造项目（一）（SDGP37000000020260200649520260724001）-文件集.zip/附件/智慧图书馆升级与馆舍提升改造项目-工程清单与图纸.zip/智慧图书馆升级与馆舍提升改造项目-工程清单与图纸/山东中医药大学零星工程设计造价服务-图书馆4-7层改造-5.27.GBQ7/GSPFiles/Config.GSP",
+      "sha256": "a6319f782c5049b102207145351d0d4ca41bffa6edb157ee7d6f97a42efb838e",
+      "size": 15808,
+      "parse_status": "unsupported"
+    },
+    {
+      "id": 11687,
+      "source_uuid": "t20260805_27073763",
+      "kind": "unsupported_format",
+      "filename": "t20260805_27073763/35/山东中医药大学智慧图书馆升级与馆舍提升改造项目（一）（SDGP37000000020260200649520260724001）-文件集.zip/附件/智慧图书馆升级与馆舍提升改造项目-工程清单与图纸.zip/智慧图书馆升级与馆舍提升改造项目-工程清单与图纸/山东中医药大学零星工程设计造价服务-图书馆4-7层改造-5.27.GBQ7/GSPFiles/Config.ini",
+      "sha256": "94ff9f66e36b8265346088adaa2e574f6ae1ee42c782835232843d5cbad79a5f",
+      "size": 1230,
+      "parse_status": "unsupported"
+    },
+    {
+      "id": 11688,
+      "source_uuid": "t20260805_27073763",
+      "kind": "unsupported_format",
+      "filename": "t20260805_27073763/36/山东中医药大学智慧图书馆升级与馆舍提升改造项目（一）（SDGP37000000020260200649520260724001）-文件集.zip/附件/智慧图书馆升级与馆舍提升改造项目-工程清单与图纸.zip/智慧图书馆升级与馆舍提升改造项目-工程清单与图纸/山东中医药大学零星工程设计造价服务-图书馆4-7层改造-5.27.GBQ7/GSPFiles/FuncData.GSP",
+      "sha256": "37a856e9eb838b9fd0aab1630365a3fae20f638d1972b82d77053903a9774bb6",
+      "size": 453159,
+      "parse_status": "unsupported"
+    },
+    {
+      "id": 11689,
+      "source_uuid": "t20260805_27073763",
+      "kind": "unsupported_format",
+      "filename": "t20260805_27073763/37/山东中医药大学智慧图书馆升级与馆舍提升改造项目（一）（SDGP37000000020260200649520260724001）-文件集.zip/附件/智慧图书馆升级与馆舍提升改造项目-工程清单与图纸.zip/智慧图书馆升级与馆舍提升改造项目-工程清单与图纸/山东中医药大学零星工程设计造价服务-图书馆4-7层改造-5.27.GBQ7/GSPFiles/GBQ_10.GSP",
+      "sha256": "6f818868c23b86b817637f7aca15e7a931d552eff5eb9de040bc67ec04d98b0f",
+      "size": 290204,
+      "parse_status": "unsupported"
+    },
+    {
+      "id": 11690,
+      "source_uuid": "t20260805_27073763",
+      "kind": "unsupported_format",
+      "filename": "t20260805_27073763/38/山东中医药大学智慧图书馆升级与馆舍提升改造项目（一）（SDGP37000000020260200649520260724001）-文件集.zip/附件/智慧图书馆升级与馆舍提升改造项目-工程清单与图纸.zip/智慧图书馆升级与馆舍提升改造项目-工程清单与图纸/山东中医药大学零星工程设计造价服务-图书馆4-7层改造-5.27.GBQ7/GSPFiles/GBQ_13.GSP",
+      "sha256": "e43e621f18f710eedabc9b066176f75eb4c766e3768cf48596d0e3c9de1dafa3",
+      "size": 392984,
+      "parse_status": "unsupported"
+    },
+    {
+      "id": 11691,
+      "source_uuid": "t20260805_27073763",
+      "kind": "unsupported_format",
+      "filename": "t20260805_27073763/39/山东中医药大学智慧图书馆升级与馆舍提升改造项目（一）（SDGP37000000020260200649520260724001）-文件集.zip/附件/智慧图书馆升级与馆舍提升改造项目-工程清单与图纸.zip/智慧图书馆升级与馆舍提升改造项目-工程清单与图纸/山东中医药大学零星工程设计造价服务-图书馆4-7层改造-5.27.GBQ7/GSPFiles/GBQ_8.GSP",
+      "sha256": "e9e929415cfae12ca3d7c0f469c7e63958a9f0d61fec2c27ddb191ea1f1890e4",
+      "size": 274560,
+      "parse_status": "unsupported"
+    },
+    {
+      "id": 11692,
+      "source_uuid": "t20260805_27073763",
+      "kind": "unsupported_format",
+      "filename": "t20260805_27073763/40/山东中医药大学智慧图书馆升级与馆舍提升改造项目（一）（SDGP37000000020260200649520260724001）-文件集.zip/附件/智慧图书馆升级与馆舍提升改造项目-工程清单与图纸.zip/智慧图书馆升级与馆舍提升改造项目-工程清单与图纸/山东中医药大学零星工程设计造价服务-图书馆4-7层改造-5.27.GBQ7/GSPFiles/GBQ_9.GSP",
+      "sha256": "55a4efa8d1743a2e86c4e3721528cf6d9d3b739107365639fae7ffd97d088106",
+      "size": 274722,
+      "parse_status": "unsupported"
+    },
+    {
+      "id": 11693,
+      "source_uuid": "t20260805_27073763",
+      "kind": "unsupported_format",
+      "filename": "t20260805_27073763/41/山东中医药大学智慧图书馆升级与馆舍提升改造项目（一）（SDGP37000000020260200649520260724001）-文件集.zip/附件/智慧图书馆升级与馆舍提升改造项目-工程清单与图纸.zip/智慧图书馆升级与馆舍提升改造项目-工程清单与图纸/山东中医药大学零星工程设计造价服务-图书馆4-7层改造-5.27.GBQ7/QualityControl/QualityControl.gsp",
+      "sha256": "541f0d69f3b682f68f33258f82a309e5d1542cbd2215b6f45a474ef314541a49",
+      "size": 15044,
+      "parse_status": "unsupported"
+    },
+    {
+      "id": 11694,
+      "source_uuid": "t20260805_27073763",
+      "kind": "unsupported_format",
+      "filename": "t20260805_27073763/42/山东中医药大学智慧图书馆升级与馆舍提升改造项目（一）（SDGP37000000020260200649520260724001）-文件集.zip/附件/智慧图书馆升级与馆舍提升改造项目-工程清单与图纸.zip/智慧图书馆升级与馆舍提升改造项目-工程清单与图纸/山东中医药大学零星工程设计造价服务-图书馆4-7层改造-5.27.GBQ7/Overview.ini",
+      "sha256": "264ba2dd40619f54c38090cff117ce0a9c8210079c9e3b2fa77b0ee3f377016f",
+      "size": 302,
+      "parse_status": "unsupported"
+    },
+    {
+      "id": 11695,
+      "source_uuid": "t20260805_27073763",
+      "kind": "unsupported_format",
+      "filename": "t20260805_27073763/43/山东中医药大学智慧图书馆升级与馆舍提升改造项目（一）（SDGP37000000020260200649520260724001）-文件集.zip/附件/智慧图书馆升级与馆舍提升改造项目-工程清单与图纸.zip/智慧图书馆升级与馆舍提升改造项目-工程清单与图纸/智慧图书馆升级与馆舍提升改造项目-电气_t3(2).dwg",
+      "sha256": "ba002725f7d343e2beb709dc3938c1b568b34779677c0f598e9af94ac84e493d",
+      "size": 459425,
+      "parse_status": "unsupported"
+    },
+    {
+      "id": 12927,
+      "source_uuid": "t20260806_27088609",
+      "kind": "pdf",
+      "filename": "t20260806_27088609/8/聊城江北水城旅游度假区管理委员会办公室购买网站平台维护服务项目（SDGP37154200020260200003020260721001）-文件集.zip/附件/其他资料.pdf",
+      "sha256": "8d6d1499a052b07a3b5a5cf0c7af1603a75396cfedd46112f1ba9995eb32468f",
+      "size": 967,
+      "parse_status": "unsupported"
+    },
+    {
+      "id": 14968,
+      "source_uuid": "t20260811_27115268",
+      "kind": "unsupported_format",
+      "filename": "t20260811_27115268/15/菏泽市产品检验检测研究院实验楼楼顶天沟系统改造项目（SDGP37170000020260200024920260730001）-文件集.zip/附件/菏泽市产品检验检测研究院实验楼楼顶天沟系统改造项目 图纸及清单.zip/菏泽市产品检验检测研究院实验楼楼顶天沟系统改造项目 图纸及清单/4、5、12、14号楼楼顶、天沟系统改造项目.dwg",
+      "sha256": "50f8f65b3d06a16b57bdcddd32d4eaff885c88b7358caf0d45e070f528421be9",
+      "size": 1230755,
+      "parse_status": "unsupported"
+    },
+    {
+      "id": 15539,
+      "source_uuid": "t20260811_27115556",
+      "kind": "unsupported_format",
+      "filename": "t20260811_27115556/29/附件.zip/附件/~$小企业声明函.doc",
+      "sha256": "b7c377d157afa485a8f437b776900670dbb19a8964c3089a3bd5031e8db9136d",
+      "size": 162,
+      "parse_status": "unsupported"
+    },
+    {
+      "id": 15542,
+      "source_uuid": "t20260811_27115556",
+      "kind": "doc",
+      "filename": "t20260811_27115556/32/附件.zip/附件/中小企业声明函.doc",
+      "sha256": "1c8afc8ed60e20870d997cd50e352f08763a531f47260518b9a4feed3aa54e9b",
+      "size": 9216,
+      "parse_status": "unsupported"
+    },
+    {
+      "id": 16200,
+      "source_uuid": "t20260812_27123361",
+      "kind": "source_download_error",
+      "filename": "t20260812_27123361/2/中小企业声明函_2.pdf",
+      "sha256": "51746de4cd719481114000276633d8cbd9bcb0c31cef55a0481b9a2b07564ea8",
+      "size": 105,
+      "parse_status": "unsupported"
+    },
+    {
+      "id": 16201,
+      "source_uuid": "t20260812_27123361",
+      "kind": "source_download_error",
+      "filename": "t20260812_27123361/3/公示-评审劳务报酬支付表.pdf",
+      "sha256": "51746de4cd719481114000276633d8cbd9bcb0c31cef55a0481b9a2b07564ea8",
+      "size": 105,
+      "parse_status": "unsupported"
+    }
+  ],
+  "review_issue_counts": {
+    "CANDIDATES_CROPPED": 871,
+    "OCR_LOW_CONFIDENCE": 1065,
+    "OCR_EMPTY": 31,
+    "QUOTATION_FIELD_RECOVERED": 2702,
+    "RESULT_TABLE_FIELD_RECOVERED": 2315,
+    "RESULT_TABLE_ROW_RECOVERED": 2309,
+    "UNGROUNDED_MANUFACTURER": 185,
+    "UNGROUNDED_MODEL": 51,
+    "UNGROUNDED_SUPPLIER": 3170,
+    "UNGROUNDED_CATEGORY": 309,
+    "MODEL_WARNING": 3830,
+    "NON_TOTAL_PRICING_DISCOUNT": 146,
+    "VISUAL_EVIDENCE_USED": 189,
+    "LEGACY_DOC_CONVERSION_FAILED": 384,
+    "QUOTATION_ROW_RECOVERED": 335,
+    "PACKAGE_MAPPING_UNKNOWN": 354,
+    "UNNAMED_ITEM_WITHHELD": 362,
+    "LITERAL_NAME_CITATION_RECOVERED": 307,
+    "UNGROUNDED_AMOUNT_RAW": 179,
+    "UNGROUNDED_TOTAL_PRICE_RAW": 106,
+    "MODEL_EXTRACTION_FAILED": 20,
+    "AMOUNT_NOT_CALCULABLE": 117,
+    "PARSE_FAILED": 1,
+    "IntegrityError": 3,
+    "ITEM_AMOUNT_MISMATCH": 55,
+    "UNGROUNDED_UNIT_PRICE_RAW": 90,
+    "QUOTATION_TOTAL_NEEDS_REVIEW": 261,
+    "RESULT_TABLE_NAME_COLUMN_CORRECTED": 315,
+    "LOW_CONFIDENCE": 61,
+    "UNGROUNDED_QUANTITY_RAW": 24,
+    "NON_AWARD_SUPPLIERS_QUARANTINED": 7,
+    "EMPTY_FILE": 6,
+    "AGGREGATE_ITEM_SEPARATED": 195,
+    "UNGROUNDED_BRAND": 15,
+    "NON_TOTAL_PRICING_UNIT_PRICE": 82,
+    "RESULT_TABLE_CATEGORY_CORRECTED": 7,
+    "SOURCE_DOWNLOAD_ERROR": 6,
+    "PUBLISHED_QUANTITY_CONFLICT_RESOLVED": 14,
+    "RESULT_TABLE_QUANTITY_UNIT_RECOVERED": 21,
+    "IndexError": 1,
+    "RESULT_TABLE_LITERAL_NAME_RECOVERED": 50,
+    "UNSUPPORTED_FORMAT": 21,
+    "DOCX_IMAGE_UNREADABLE": 4,
+    "JOINT_AWARD_MEMBERS_SPLIT": 8,
+    "DISCLOSED_ACTUAL_ITEM_CLASSIFICATION_RECOVERED": 5,
+    "LEGACY_DOC_TRAILING_SECTOR_PADDING": 162,
+    "LEGACY_DOC_FAST_SAVE_REVIEW": 222,
+    "LEGACY_DOC_EMPTY": 3
+  },
+  "review_issue_severities": {
+    "warning": 20976
+  },
+  "bad_item_evidence": [],
+  "bad_award_suppliers": [],
+  "failed_notices": [],
+  "official_score": null,
+  "all_attachment_accuracy_certified": false,
+  "leaf_registration_mismatches": [],
+  "leaf_registration_basis": "Per-notice content SHA256, byte size, magic-based kind and duplicate multiplicity from independently re-read original archives.",
+  "outer_archive_containers": 2,
+  "leaf_document_count": 14271,
+  "leaf_parse_status": {
+    "parsed": 14221,
+    "failed": 1,
+    "unsupported": 49
+  },
+  "review_issue_scope": "Preserved history across original extraction and source revalidation; duplicate recovery diagnostics are not unique unresolved defects."
+}

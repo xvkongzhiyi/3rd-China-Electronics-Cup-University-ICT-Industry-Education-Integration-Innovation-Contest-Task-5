@@ -1,0 +1,16 @@
+.runtime
+.venv
+data
+artifacts
+__pycache__
+**/__pycache__
+**/*.pyc
+.git
+.pytest_cache
+.env
+.env.*
+!.env.example
+.private
+.tools
+node_modules
+tests

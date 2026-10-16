@@ -1,0 +1,18 @@
+{
+  "profile": "deepseek-v4-flash",
+  "requested_model": "deepseek-v4-flash",
+  "base_url": "https://cc.zhihuiapi.com/v1",
+  "tested_at_utc": "2026-10-16T05:32:28.874243+00:00",
+  "minimal_request": false,
+  "reasoning_effort": "high",
+  "thinking_enabled": true,
+  "thinking_parameter_sent": true,
+  "model_identity_independently_verified": false,
+  "success": false,
+  "error_type": "HTTPStatusError",
+  "http_status": 503,
+  "provider_error_code": "model_not_found",
+  "provider_error_type": "new_api_error",
+  "provider_error_message": "分组 deepseek新-claude 下模型 deepseek-v4-flash 无可用渠道（distributor） (request id: 202610160532313596356438268d9d65jveezM4)",
+  "elapsed_seconds": 2.784
+}

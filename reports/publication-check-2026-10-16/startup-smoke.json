@@ -1,0 +1,14 @@
+{
+  "real_model_calls": 0,
+  "temporary_database": true,
+  "checks": {
+    "live": true,
+    "review": true,
+    "vue": true,
+    "docs": true,
+    "batches": true,
+    "worker_stays_alive": true
+  },
+  "passed": true,
+  "owned_smoke_processes_stopped": true
+}

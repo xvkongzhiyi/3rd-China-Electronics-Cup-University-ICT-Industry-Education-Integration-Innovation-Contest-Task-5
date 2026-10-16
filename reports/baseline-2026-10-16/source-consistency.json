@@ -1,0 +1,720 @@
+{
+  "created_utc": "2026-10-15T21:38:39.445528+00:00",
+  "kind": "positive-source-consistency-not-official-accuracy",
+  "batch_id": 10,
+  "reference_sha256": "0f5af12546473be4b48e7f7442c45826f10481e4f04ab2395322e2b0856ddbdb",
+  "completed_or_failed_notices_scored": 1038,
+  "total_reference_notices": 1038,
+  "heldout36_included": true,
+  "heldout36_only": false,
+  "scope": "Only positive disclosed HTML facts; attachment-only facts, null correctness and overall precision are not measured.",
+  "per_field": {
+    "name": {
+      "expected": 4472,
+      "matched": 4450,
+      "consistency": 0.9950805008944544
+    },
+    "category": {
+      "expected": 3593,
+      "matched": 3591,
+      "consistency": 0.9994433620929585
+    },
+    "total_price_fen": {
+      "expected": 2450,
+      "matched": 2443,
+      "consistency": 0.9971428571428571
+    },
+    "brand": {
+      "expected": 3054,
+      "matched": 3048,
+      "consistency": 0.9980353634577603
+    },
+    "quantity": {
+      "expected": 3340,
+      "matched": 3339,
+      "consistency": 0.9997005988023953
+    },
+    "unit_price_fen": {
+      "expected": 2475,
+      "matched": 2469,
+      "consistency": 0.9975757575757576
+    },
+    "model": {
+      "expected": 3073,
+      "matched": 3065,
+      "consistency": 0.9973966807679792
+    }
+  },
+  "rows": {
+    "matched_name": 5481,
+    "missing_name": 33
+  },
+  "purchasers": {
+    "expected": 1038,
+    "matched": 1034
+  },
+  "winner_positive_relations": {
+    "expected": 1473,
+    "matched": 1449
+  },
+  "errors": [
+    {
+      "uuid": "t20260203_26146674",
+      "name": "鲜牛肉",
+      "package": null,
+      "field": "unit_price_fen",
+      "expected": 650,
+      "observed": [
+        null
+      ],
+      "source": "t20260203_26146674.html table[3] row[1]"
+    },
+    {
+      "uuid": "t20260203_26146674",
+      "name": "鲜羊肉",
+      "package": null,
+      "field": "unit_price_fen",
+      "expected": 650,
+      "observed": [
+        null
+      ],
+      "source": "t20260203_26146674.html table[3] row[2]"
+    },
+    {
+      "uuid": "t20260203_26146674",
+      "name": "鲜鸡肉、鸡蛋",
+      "package": null,
+      "field": "unit_price_fen",
+      "expected": 1500,
+      "observed": [
+        null
+      ],
+      "source": "t20260203_26146674.html table[3] row[3]"
+    },
+    {
+      "uuid": "t20260203_26146674",
+      "name": "蔬菜、水果",
+      "package": null,
+      "field": "unit_price_fen",
+      "expected": 3030,
+      "observed": [
+        null
+      ],
+      "source": "t20260203_26146674.html table[3] row[4]"
+    },
+    {
+      "uuid": "t20260206_26158480",
+      "name": "营 养馕",
+      "package": null,
+      "field": "model",
+      "expected": "150g/个、1.合规溯源与规格：符 合《食品安全地方标准馕》（DBS65/0 22-2021）及食品安全相关法律法规，全程可追溯；规格单个净重≥150g，提供符合《定量包装商品计量监督管理办法》要求 的质高、营养高、食品安全合规的馕。2.配料要求：每25kg小麦粉需 按以下标准配料：植物油≥3kg、鸡蛋≥2kg、白砂糖1kg；投料需如实 记录，全程在监控下操作，严禁偷工减料。若发现违规，甲方有权单方面解除合同。3.原料与添加剂：主要原料为小麦粉、饮用水、植物 油、鸡蛋、白砂糖、芝麻、食用盐等（禁用调和油、棉籽油，植物油 需符合GB2716标准）；仅允许使用无铝配方、无任何食品添加剂的发酵粉（符合GB2760规定），严禁使用其他食品添加剂、散装油、散装食盐及不符合标准的添加剂、非食用物质。4.质量与感官：为新鲜加工产品，呈扁圆形，具有该品种固有组织特征；无夹生、硬块，无腐败变质、油脂酸败、霉变生虫及感官性状异常，临近保质期产品禁止配送。等满足招标文件要求。",
+      "observed": [
+        "150g/个",
+        "70g/个"
+      ],
+      "source": "t20260206_26158480.html table[3] row[1]"
+    },
+    {
+      "uuid": "t20260206_26158480",
+      "name": "营养馕",
+      "package": null,
+      "field": "model",
+      "expected": "70g/个、1.合规溯源与规格：符合 《食品安全地方标准馕》（DBS65/02 2-2021）及食品安全相关法律法规，全程可追溯；规格单个净重 ≥70g提供符合《定量包装商品计量监督管理办法》要求 的质高、营养高、食品安全合规的 馕。2.配料要求：每25kg小麦粉需 按以下标准配料：植物油≥3kg、鸡 蛋≥2kg、白砂糖1kg；投料需如实 记录，全程在监控下操作，严禁偷工减料。若发现违规，甲方有权单 方面解除合同。3.原料与添加剂：主要原料为小麦粉、饮用水、植物油、鸡蛋、白砂糖、芝麻、食用盐 等（禁用调和油、棉籽油，植物油需符合GB2716标准）；仅允许使用无铝配方、无任何食品添加剂的发 酵粉（符合GB2760规定），严禁使 用其他食品添加剂、散装油、散装 食盐及不符合标准的添加剂、非食 用物质。4.质量与感官：为新鲜加 工产品，呈扁圆形，具有该品种固 有组织特征；无夹生、硬块，无腐 败变质、油脂酸败、霉变生虫及感 官性状异常，临近保质期产品禁止配送。等满足招标文件要求。",
+      "observed": [
+        "150g/个",
+        "70g/个"
+      ],
+      "source": "t20260206_26158480.html table[3] row[2]"
+    },
+    {
+      "uuid": "t20260206_26158480",
+      "name": "营养馕（155g/个）",
+      "package": null,
+      "field": "model",
+      "expected": "155g/个：1.合规溯源与规格：符合《食品安全地方标准馕》（DBS65/022-2021）及食品安全相关法律法规，全程可追溯；规格单个净重155g，提供符合《定量包装商品计量监督管理办法》要求的质高、营养高、食品安全合规的馕。2.配料要求：每25kg小麦粉需按以下标准配料：植物油≥3kg、鸡蛋≥2kg、白砂糖 1kg；投料需如实记录，全程在监控下操作，严禁偷工减料。若发现违规，甲方有权单方面解除合同。3.原料 与添加剂：主要原料为小麦粉、 饮用水、植物油、鸡蛋、白砂糖、 芝麻、食用盐等（禁用调和油、 棉籽油，植物油需符合 GB2716 标准）；仅允许使用无铝配方、 无任何食品添加剂的发酵粉（符 合 GB2760 规定），严禁使用其他 食品添加剂、散装油、散装食盐及不符合标准的添加剂、非食用物质。4.质量与感官：为新鲜加工产品，呈扁圆形，具有该品种固有组织特征；无夹生、硬块，无腐败变质、油脂酸败、霉变生虫及感官性状异常，临近保质期产品禁止配送。等满足招标文件要求。",
+      "observed": [
+        "155g/个"
+      ],
+      "source": "t20260206_26158480.html table[3] row[3]"
+    },
+    {
+      "uuid": "t20260206_26158480",
+      "name": "营养馕（75g/个）",
+      "package": null,
+      "field": "model",
+      "expected": "75g/个：1.合规溯源与规格：符合《食品安全地方标准馕》（DBS65/022-2021）及食品安全相关法律法规，全程可追溯；规格单个净重75g，提供符合《定量包装商品计量监督管理办法》要求的质高、营养高、食品安全合规的馕。2.配料要求：每25kg小麦粉需按以下标准配料：植物油≥3kg、鸡蛋≥2kg、白砂糖 1kg；投料需如实记录，全程在监控下操作，严禁偷工减料。若发现违规，甲方有权单方面解除合同。3.原料 与添加剂：主要原料为小麦粉、 饮用水、植物油、鸡蛋、白砂糖、 芝麻、食用盐等（禁用调和油、 棉籽油，植物油需符合 GB2716 标准）；仅允许使用无铝配方、 无任何食品添加剂的发酵粉（符 合 GB2760 规定），严禁使用其他 食品添加剂、散装油、散装食盐及不符合标准的添加剂、非食用物质。4.质量与感官：为新鲜加工产品，呈扁圆形，具有该品种固有组织特征；无夹生、硬块，无腐败变质、油脂酸败、霉变生虫及感官性状异常，临近保质期产品禁止配送。等满足招标文件要求。",
+      "observed": [
+        "75g/个"
+      ],
+      "source": "t20260206_26158480.html table[3] row[4]"
+    },
+    {
+      "uuid": "t20260206_26158480",
+      "name": "鲜鸡蛋",
+      "package": null,
+      "field": "model",
+      "expected": "此项产品无品牌，制造商名称：疏附县霖鑫家庭农场。1.合规溯源与质量：符合《农产品基本信息描述禽蛋类》GB/T37108-2018、《食品安全国家标准蛋与蛋制品》GB2749-2015及《中华人民共和国农产品质量安全法》要求；计量方式为净重（单位：kg），全程可追溯。感官指标：蛋壳完整洁净、无病斑裂纹，大小均匀；蛋白黏稠、蛋黄完整，无异味、霉变、腐败变质等异常；兽药残留符合《食品中兽药最大残留限量》GB31650-2022规定，致病菌、重金属等安全指标达标。2.证明材料：每批次供货须随货提供《承诺达标合格证》；按季度提供具备第三方食品检验机构出具的检测报告，覆盖兽药残留食品安全强制检测项目；同时附法律法规要求的其他合规证明材料。",
+      "observed": [
+        null,
+        null
+      ],
+      "source": "t20260206_26158480.html table[3] row[5]"
+    },
+    {
+      "uuid": "t20260206_26158480",
+      "name": "鲜鸡蛋",
+      "package": null,
+      "field": "unit_price_fen",
+      "expected": 0,
+      "observed": [
+        null,
+        null
+      ],
+      "source": "t20260206_26158480.html table[3] row[5]"
+    },
+    {
+      "uuid": "t20260306_26235966",
+      "name": "贵州税务2026年网络专线电路租赁服务",
+      "package": null,
+      "field": "name",
+      "expected": "贵州税务2026年网络专线电路租赁服务",
+      "observed": [],
+      "source": "t20260306_26235966.html table[1] row[1]"
+    },
+    {
+      "uuid": "t20260311_26257801",
+      "name": "济南市妇幼保健院病案数字化项目",
+      "package": null,
+      "field": "name",
+      "expected": "济南市妇幼保健院病案数字化项目",
+      "observed": [],
+      "source": "t20260311_26257801.html table[2] row[1]"
+    },
+    {
+      "uuid": "t20260404_26364146",
+      "name": "智慧体测设备采购项目",
+      "package": null,
+      "field": "name",
+      "expected": "智慧体测设备采购项目",
+      "observed": [],
+      "source": "t20260404_26364146.html table[2] row[1]"
+    },
+    {
+      "uuid": "t20260410_26389401",
+      "name": "山西省检验检测中心2026年互联网专线财务专线和物联网卡续费项目",
+      "package": null,
+      "field": "name",
+      "expected": "山西省检验检测中心2026年互联网专线财务专线和物联网卡续费项目",
+      "observed": [],
+      "source": "t20260410_26389401.html table[3] row[1]"
+    },
+    {
+      "uuid": "t20260508_26523336",
+      "name": "济南市莱芜区2026年度中型水库运行维护项目",
+      "package": null,
+      "field": "name",
+      "expected": "济南市莱芜区2026年度中型水库运行维护项目",
+      "observed": [],
+      "source": "t20260508_26523336.html table[4] row[1]"
+    },
+    {
+      "uuid": "t20260508_26523381",
+      "name": "其他广播、电视、电影设备",
+      "package": null,
+      "field": "name",
+      "expected": "其他广播、电视、电影设备",
+      "observed": [],
+      "source": "t20260508_26523381.html table[2] row[1]"
+    },
+    {
+      "uuid": "t20260509_26531865",
+      "name": "数字电路实验装置等",
+      "package": null,
+      "field": "brand",
+      "expected": "杭州仪迈等",
+      "observed": [
+        "杭州仪迈科技有限公司等"
+      ],
+      "source": "t20260509_26531865.html table[6] row[1]"
+    },
+    {
+      "uuid": "t20260510_26542466",
+      "name": "济南市南部山区管理委员会生态保护与绿色发展局2026年电子卡口4G物联网卡通讯费项目",
+      "package": null,
+      "field": "name",
+      "expected": "济南市南部山区管理委员会生态保护与绿色发展局2026年电子卡口4G物联网卡通讯费项目",
+      "observed": [],
+      "source": "t20260510_26542466.html table[4] row[1]"
+    },
+    {
+      "uuid": "t20260511_26548140",
+      "name": "天津市南开区实验学校听力机房建设项目",
+      "package": null,
+      "field": "name",
+      "expected": "天津市南开区实验学校听力机房建设项目",
+      "observed": [],
+      "source": "t20260511_26548140.html table[5] row[1]"
+    },
+    {
+      "uuid": "t20260511_26548140",
+      "name": "天津市南开区实验学校听力机房建设项目",
+      "package": null,
+      "field": "brand",
+      "expected": "华硕ASUS",
+      "observed": [],
+      "source": "t20260511_26548140.html table[5] row[1]"
+    },
+    {
+      "uuid": "t20260511_26548140",
+      "name": "天津市南开区实验学校听力机房建设项目",
+      "package": null,
+      "field": "brand",
+      "expected": "讯飞启明",
+      "observed": [],
+      "source": "t20260511_26548140.html table[6] row[1]"
+    },
+    {
+      "uuid": "t20260601_26664458",
+      "name": "2026年广西绩效管理天眼查访核验系统无人机航摄分标1",
+      "package": null,
+      "field": "name",
+      "expected": "2026年广西绩效管理天眼查访核验系统无人机航摄分标1",
+      "observed": [],
+      "source": "t20260601_26664458.html table[3] row[1]"
+    },
+    {
+      "uuid": "t20260601_26664458",
+      "name": "2026年广西绩效管理天眼查访核验系统无人机航摄分标2",
+      "package": null,
+      "field": "name",
+      "expected": "2026年广西绩效管理天眼查访核验系统无人机航摄分标2",
+      "observed": [],
+      "source": "t20260601_26664458.html table[3] row[2]"
+    },
+    {
+      "uuid": "t20260601_26666286",
+      "name": "▲桌面云一体机、桌面云终端、■显示器、桌面云配件等",
+      "package": null,
+      "field": "name",
+      "expected": "▲桌面云一体机、桌面云终端、■显示器、桌面云配件等",
+      "observed": [],
+      "source": "t20260601_26666286.html table[5] row[1]"
+    },
+    {
+      "uuid": "t20260601_26666286",
+      "name": "▲桌面云一体机、桌面云终端、■显示器、桌面云配件等",
+      "package": null,
+      "field": "brand",
+      "expected": "深信服、深信服、宏碁、宏碁等等",
+      "observed": [],
+      "source": "t20260601_26666286.html table[5] row[1]"
+    },
+    {
+      "uuid": "t20260601_26666286",
+      "name": "▲桌面云一体机、桌面云终端、■显示器、桌面云配件等",
+      "package": null,
+      "field": "model",
+      "expected": "VDS-Z4-2405、aDesk-STD-100、N238VA、定制等",
+      "observed": [],
+      "source": "t20260601_26666286.html table[5] row[1]"
+    },
+    {
+      "uuid": "t20260601_26666286",
+      "name": "拾音器、24口POE交换机、硬盘、吸顶拾音器、半球网络摄像机、时钟服务器、网络硬盘录像机等",
+      "package": null,
+      "field": "name",
+      "expected": "拾音器、24口POE交换机、硬盘、吸顶拾音器、半球网络摄像机、时钟服务器、网络硬盘录像机等",
+      "observed": [],
+      "source": "t20260601_26666286.html table[6] row[1]"
+    },
+    {
+      "uuid": "t20260601_26666286",
+      "name": "拾音器、24口POE交换机、硬盘、吸顶拾音器、半球网络摄像机、时钟服务器、网络硬盘录像机等",
+      "package": null,
+      "field": "brand",
+      "expected": "峰火、H3C、希捷、峰火、海康威视、海康威视、海康威视等",
+      "observed": [],
+      "source": "t20260601_26666286.html table[6] row[1]"
+    },
+    {
+      "uuid": "t20260601_26666286",
+      "name": "拾音器、24口POE交换机、硬盘、吸顶拾音器、半球网络摄像机、时钟服务器、网络硬盘录像机等",
+      "package": null,
+      "field": "model",
+      "expected": "HD-18W、US328-P、ST4000HKVS002、FH-100PRO、DS-2CD2726等",
+      "observed": [],
+      "source": "t20260601_26666286.html table[6] row[1]"
+    },
+    {
+      "uuid": "t20260602_26669364",
+      "name": "浙江省衢州数字工业学校2026年工会疗休养项目标项一",
+      "package": null,
+      "field": "name",
+      "expected": "浙江省衢州数字工业学校2026年工会疗休养项目标项一",
+      "observed": [],
+      "source": "t20260602_26669364.html table[3] row[1]"
+    },
+    {
+      "uuid": "t20260603_26678405",
+      "name": "分标3：中心业务系统维护服务",
+      "package": null,
+      "field": "name",
+      "expected": "分标3：中心业务系统维护服务",
+      "observed": [],
+      "source": "t20260603_26678405.html table[3] row[3]"
+    },
+    {
+      "uuid": "t20260603_26678405",
+      "name": "分标4：存量房交易网签系统客户端软硬件维护",
+      "package": null,
+      "field": "name",
+      "expected": "分标4：存量房交易网签系统客户端软硬件维护",
+      "observed": [],
+      "source": "t20260603_26678405.html table[3] row[4]"
+    },
+    {
+      "uuid": "t20260610_26727619",
+      "name": "济南高新区卫生健康系统审计服务",
+      "package": null,
+      "field": "name",
+      "expected": "济南高新区卫生健康系统审计服务",
+      "observed": [],
+      "source": "t20260610_26727619.html table[2] row[1]"
+    },
+    {
+      "uuid": "t20260610_26727814",
+      "name": "机房运维服务",
+      "package": null,
+      "field": "name",
+      "expected": "机房运维服务",
+      "observed": [],
+      "source": "t20260610_26727814.html table[2] row[1]"
+    },
+    {
+      "uuid": "t20260701_26848573",
+      "name": "东港区电子政务外网政务专线服务项目",
+      "package": null,
+      "field": "total_price_fen",
+      "expected": 15000,
+      "observed": [
+        null,
+        null
+      ],
+      "source": "t20260701_26848573.html table[3] row[1]"
+    },
+    {
+      "uuid": "t20260701_26848573",
+      "name": "东港区电子政务外网政务专线服务项目",
+      "package": null,
+      "field": "total_price_fen",
+      "expected": 13100,
+      "observed": [
+        null,
+        null
+      ],
+      "source": "t20260701_26848573.html table[4] row[1]"
+    },
+    {
+      "uuid": "t20260703_26871907",
+      "name": "2026年度山东省单用途商业预付卡监管服务平台运维项目A包",
+      "package": "1",
+      "field": "name",
+      "expected": "2026年度山东省单用途商业预付卡监管服务平台运维项目A包",
+      "observed": [],
+      "source": "t20260703_26871907.html table[3] row[1]"
+    },
+    {
+      "uuid": "t20260703_26871907",
+      "name": "2026年度山东省单用途商业预付卡监管服务平台运维项目A包",
+      "package": "1",
+      "field": "category",
+      "expected": "软件运维服务",
+      "observed": [],
+      "source": "t20260703_26871907.html table[3] row[1]"
+    },
+    {
+      "uuid": "t20260703_26871907",
+      "name": "2026年度山东省单用途商业预付卡监管服务平台运维项目B包",
+      "package": "2",
+      "field": "name",
+      "expected": "2026年度山东省单用途商业预付卡监管服务平台运维项目B包",
+      "observed": [],
+      "source": "t20260703_26871907.html table[4] row[1]"
+    },
+    {
+      "uuid": "t20260703_26871907",
+      "name": "2026年度山东省单用途商业预付卡监管服务平台运维项目B包",
+      "package": "2",
+      "field": "category",
+      "expected": "安全运维服务",
+      "observed": [],
+      "source": "t20260703_26871907.html table[4] row[1]"
+    },
+    {
+      "uuid": "t20260707_26890255",
+      "name": "智能黑板、86 寸 教学一体机",
+      "package": null,
+      "field": "name",
+      "expected": "智能黑板、86 寸 教学一体机",
+      "observed": [],
+      "source": "t20260707_26890255.html table[1] row[1]"
+    },
+    {
+      "uuid": "t20260707_26890255",
+      "name": "智能黑板、86 寸 教学一体机",
+      "package": null,
+      "field": "brand",
+      "expected": "蓝贝思特、希 沃",
+      "observed": [],
+      "source": "t20260707_26890255.html table[1] row[1]"
+    },
+    {
+      "uuid": "t20260707_26890255",
+      "name": "智能黑板、86 寸 教学一体机",
+      "package": null,
+      "field": "model",
+      "expected": "T86A、FH86EA",
+      "observed": [],
+      "source": "t20260707_26890255.html table[1] row[1]"
+    },
+    {
+      "uuid": "t20260707_26890255",
+      "name": "智能黑板、86 寸 教学一体机",
+      "package": null,
+      "field": "quantity",
+      "expected": "40",
+      "observed": [],
+      "source": "t20260707_26890255.html table[1] row[1]"
+    },
+    {
+      "uuid": "t20260803_27062711",
+      "name": "拓片数字化加工",
+      "package": "1",
+      "field": "total_price_fen",
+      "expected": 220,
+      "observed": [
+        null
+      ],
+      "source": "t20260803_27062711.html table[2] row[1]"
+    },
+    {
+      "uuid": "t20260803_27062711",
+      "name": "古籍数字化加工",
+      "package": "1",
+      "field": "total_price_fen",
+      "expected": 400,
+      "observed": [
+        null
+      ],
+      "source": "t20260803_27062711.html table[2] row[2]"
+    },
+    {
+      "uuid": "t20260805_27080437",
+      "name": "威海市公安局临港经济技术开发区分局2026年移动警务终端服务项目",
+      "package": "1",
+      "field": "total_price_fen",
+      "expected": 19800,
+      "observed": [
+        null
+      ],
+      "source": "t20260805_27080437.html table[3] row[1]"
+    },
+    {
+      "uuid": "t20260805_27080437",
+      "name": "威海市公安局临港经济技术开发区分局2026年移动警务终端服务项目",
+      "package": "2",
+      "field": "total_price_fen",
+      "expected": 19800,
+      "observed": [
+        null
+      ],
+      "source": "t20260805_27080437.html table[4] row[1]"
+    },
+    {
+      "uuid": "t20260806_27088558",
+      "name": "山东省济南市章丘区明水经济技术开发区管理委员会刁镇化工产业园园区2026年有毒有害气体预警平台运维项目",
+      "package": null,
+      "field": "name",
+      "expected": "山东省济南市章丘区明水经济技术开发区管理委员会刁镇化工产业园园区2026年有毒有害气体预警平台运维项目",
+      "observed": [],
+      "source": "t20260806_27088558.html table[2] row[1]"
+    },
+    {
+      "uuid": "t20260810_27107142",
+      "name": "病案数字化项目",
+      "package": "1",
+      "field": "total_price_fen",
+      "expected": 7,
+      "observed": [
+        null
+      ],
+      "source": "t20260810_27107142.html table[2] row[1]"
+    },
+    {
+      "uuid": "t20260811_27115324",
+      "name": "船舱点云逆建模检验分析软件",
+      "package": "1",
+      "field": "unit_price_fen",
+      "expected": 1339285,
+      "observed": [
+        1339286
+      ],
+      "source": "t20260811_27115324.html table[2] row[4]"
+    },
+    {
+      "uuid": "t20260812_27123683",
+      "name": "2026年周村区道路交通设施及监 控设施维修维护项目",
+      "package": null,
+      "field": "name",
+      "expected": "2026年周村区道路交通设施及监 控设施维修维护项目",
+      "observed": [],
+      "source": "t20260812_27123683.html table[1] row[1]"
+    }
+  ],
+  "purchaser_errors": [
+    {
+      "uuid": "t20260805_27080484",
+      "expected": "崂山区电子政务和大数据中心",
+      "observed": "青岛市崂山区电子政务和大数据中心"
+    },
+    {
+      "uuid": "t20260805_27080615",
+      "expected": "崂山区电子政务和大数据中心",
+      "observed": "青岛市崂山区电子政务和大数据中心"
+    },
+    {
+      "uuid": "t20260806_27088809",
+      "expected": "教育体育服务中心",
+      "observed": "菏泽鲁西新区教育体育服务中心"
+    },
+    {
+      "uuid": "t20260811_27115366",
+      "expected": "菏泽市农业农村局本级",
+      "observed": "菏泽市农业农村局"
+    }
+  ],
+  "winner_errors": [
+    {
+      "uuid": "t20260209_26163080",
+      "expected_supplier": "宁夏君盾科技有限公司（二标段）",
+      "source": "t20260209_26163080.html table[1] row[1]"
+    },
+    {
+      "uuid": "t20260209_26163080",
+      "expected_supplier": "宁夏智宇信息科技有限公司（三标段）",
+      "source": "t20260209_26163080.html table[1] row[2]"
+    },
+    {
+      "uuid": "t20260210_26168572",
+      "expected_supplier": "一标段：北京数字冰雹信息技术股份有限公司",
+      "source": "t20260210_26168572.html table[1] row[1]"
+    },
+    {
+      "uuid": "t20260210_26168572",
+      "expected_supplier": "七标段：宁夏华鑫阳光科技有限公司",
+      "source": "t20260210_26168572.html table[1] row[2]"
+    },
+    {
+      "uuid": "t20260304_26218800",
+      "expected_supplier": "一标段：宁夏凯信特信息科技有限公司",
+      "source": "t20260304_26218800.html table[1] row[1]"
+    },
+    {
+      "uuid": "t20260304_26218800",
+      "expected_supplier": "二标段：广东赛辰检测服务股份有限公司",
+      "source": "t20260304_26218800.html table[1] row[2]"
+    },
+    {
+      "uuid": "t20260304_26218800",
+      "expected_supplier": "三标段：天津云安科技发展有限公司",
+      "source": "t20260304_26218800.html table[1] row[3]"
+    },
+    {
+      "uuid": "t20260506_26515560",
+      "expected_supplier": "牵头供应商：中国电信股份有限公司新疆分公司 投标联合体：中国电信股份有限公司新疆分公司、新疆安信数维信息技术有限公司",
+      "source": "t20260506_26515560.html table[1] row[1]"
+    },
+    {
+      "uuid": "t20260506_26515560",
+      "expected_supplier": "牵头供应商：联通数字科技有限公司新疆分公司 投标联合体：联通数字科技有限公司新疆分公司、新疆创成伟业网络有限公司",
+      "source": "t20260506_26515560.html table[1] row[2]"
+    },
+    {
+      "uuid": "t20260511_26548410",
+      "expected_supplier": "一标段：湖南浩基信息技术有限公司",
+      "source": "t20260511_26548410.html table[1] row[1]"
+    },
+    {
+      "uuid": "t20260511_26548410",
+      "expected_supplier": "二标段：济南三泽信息安全测评有限公司",
+      "source": "t20260511_26548410.html table[1] row[2]"
+    },
+    {
+      "uuid": "t20260603_26681176",
+      "expected_supplier": "一标段：北京得网时代信息技术有限公司",
+      "source": "t20260603_26681176.html table[1] row[1]"
+    },
+    {
+      "uuid": "t20260603_26681176",
+      "expected_supplier": "二标段：北方实验室（沈阳）股份有限公司",
+      "source": "t20260603_26681176.html table[1] row[2]"
+    },
+    {
+      "uuid": "t20260603_26681176",
+      "expected_supplier": "三标段：山东新潮信息技术有限公司",
+      "source": "t20260603_26681176.html table[1] row[3]"
+    },
+    {
+      "uuid": "t20260604_26687104",
+      "expected_supplier": "四标段：宁夏凯信特信息科技有限公司",
+      "source": "t20260604_26687104.html table[1] row[1]"
+    },
+    {
+      "uuid": "t20260604_26687104",
+      "expected_supplier": "五标段：智巡密码（上海）检测技术有限公司",
+      "source": "t20260604_26687104.html table[1] row[2]"
+    },
+    {
+      "uuid": "t20260604_26687104",
+      "expected_supplier": "六标段：永宏（宁夏）项目管理有限公司",
+      "source": "t20260604_26687104.html table[1] row[3]"
+    },
+    {
+      "uuid": "t20260608_26703395",
+      "expected_supplier": "三标段：宁夏网信创安信息技术服务有限公司",
+      "source": "t20260608_26703395.html table[1] row[1]"
+    },
+    {
+      "uuid": "t20260608_26703395",
+      "expected_supplier": "六标段：宁夏万天晟科技有限公司",
+      "source": "t20260608_26703395.html table[1] row[2]"
+    },
+    {
+      "uuid": "t20260612_26741410",
+      "expected_supplier": "一标段：中国联合网络通信有限公司宁夏回族自治区分公司",
+      "source": "t20260612_26741410.html table[1] row[1]"
+    },
+    {
+      "uuid": "t20260612_26741410",
+      "expected_supplier": "三标段：宁夏网信创安信息技术服务有限公司",
+      "source": "t20260612_26741410.html table[1] row[2]"
+    },
+    {
+      "uuid": "t20260612_26741410",
+      "expected_supplier": "四标段：宁夏凯信特信息科技有限公司",
+      "source": "t20260612_26741410.html table[1] row[3]"
+    },
+    {
+      "uuid": "t20260704_26872883",
+      "expected_supplier": "牵头供应商：浙江省海洋水产养殖研究所（浙江省海洋渔业环境与生物安全检验监测中心） 投标联合体：浙江省海洋水产养殖研究所（浙江省海洋渔业环境与生物安全检验监测中心）、海检检测（浙江）有限公司",
+      "source": "t20260704_26872883.html table[1] row[1]"
+    },
+    {
+      "uuid": "t20260704_26872883",
+      "expected_supplier": "牵头供应商：绿城农科检测技术有限公司 投标联合体：绿城农科检测技术有限公司、温州科技职业学院（温州市农业科学研究院）",
+      "source": "t20260704_26872883.html table[1] row[2]"
+    }
+  ],
+  "official_score": null,
+  "overall_precision": null
+}
