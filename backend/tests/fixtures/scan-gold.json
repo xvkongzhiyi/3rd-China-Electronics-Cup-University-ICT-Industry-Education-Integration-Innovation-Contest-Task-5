@@ -1,0 +1,12 @@
+{
+  "source_uuid": "t20260206_26155241",
+  "source": "附件1：第1包采购标的.pdf，第1页，人工对照原始扫描图",
+  "scope": "5条开发样本的局部字段复核，不代表全数据集准确率",
+  "items": [
+    {"name":"手机取证设备","brand":"美亚柏科","model":"FL-901","quantity_value":"1","unit_price_fen":45000000,"total_price_fen":45000000},
+    {"name":"超算分析设备","brand":"美亚柏科","model":"ATT-1210","quantity_value":"1","unit_price_fen":36500000,"total_price_fen":36500000},
+    {"name":"移动刻录机","brand":"联想","model":"TX802","quantity_value":"4","unit_price_fen":21800,"total_price_fen":87200},
+    {"name":"加密移动存储设备","brand":"联想","model":"TSD303","quantity_value":"2","unit_price_fen":129900,"total_price_fen":259800},
+    {"name":"资金分析鉴定设备","brand":"定制","model":null,"quantity_value":"1","unit_price_fen":32000000,"total_price_fen":32000000}
+  ]
+}

@@ -1,8 +1,13 @@
-# 行业数据智能实体挖掘与关系建模系统（前端原型）
+# 行业数据智能实体挖掘与关系建模系统
 
 > 第一次作业，原型提交。
 
-本仓库包含系统的前端原型，用于展示行业数据接入、检索、关系分析与运行质量监控等核心交互流程。
+本仓库包含系统的前端原型，以及规格驱动实现的后端代码与单元测试，用于完成行业数据接入、抽取、检索、关系分析与运行质量监控等核心流程。
+
+## 项目结构
+
+- 仓库根目录：Vue 3 前端原型
+- `backend/`：FastAPI 后端、数据库迁移、处理工具与单元测试
 
 ## 主要功能
 
@@ -23,12 +28,12 @@
 - Vitest + Playwright
 - MSW（Mock Service Worker）
 
-## 环境要求
+## 前端环境要求
 
 - Node.js 22 或更高版本
 - npm
 
-## 本地运行
+## 前端本地运行
 
 ```bash
 npm ci
@@ -48,3 +53,16 @@ npm run e2e        # 端到端测试
 ```
 
 如需连接真实后端，请在本地环境配置中设置 `VITE_USE_MOCK=false`，并通过 `VITE_API_BASE_URL` 配置对应的 API 地址。
+
+## 后端本地运行与测试
+
+后端要求 Python 3.10 或更高版本。首次运行时在 `backend/` 目录安装依赖：
+
+```bash
+cd backend
+python -m venv .venv
+python -m pip install -e ".[dev]"
+python -m pytest tests
+```
+
+环境变量示例见 `backend/.env.example`，后端的详细启动、部署和验收说明见 `backend/README.md`。

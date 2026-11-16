@@ -1,0 +1,47 @@
+{
+  "luna-xhigh": {
+    "MODEL_PROVIDER": "codex_cli",
+    "MODEL_FAMILY": "openai_codex",
+    "MODEL_NAME": "gpt-5.6-luna",
+    "MODEL_VERSION": "gpt-5.6-luna-alias",
+    "MODEL_PARAMETER_SCALE": "closed-weight-not-disclosed",
+    "MODEL_BASE_URL": "codex://cli",
+    "CODEX_BINARY": "codex",
+    "MODEL_REASONING_EFFORT": "xhigh",
+    "MODEL_RESPONSE_FORMAT": "json_schema",
+    "MODEL_THINKING_ENABLED": false,
+    "VISION_ENABLED": true,
+    "MODEL_EVALUATION_PROXY_FOR": "deepseek-flash",
+    "MODEL_COMPLIANCE_VERIFIED": false
+  },
+  "deepseek-flash": {
+    "MODEL_PROVIDER": "openai_compatible",
+    "MODEL_FAMILY": "deepseek",
+    "MODEL_NAME": "deepseek-flash",
+    "MODEL_VERSION": "DeepSeek-V4.1-Flash",
+    "MODEL_PARAMETER_SCALE": "not-disclosed-in-api-docs",
+    "MODEL_BASE_URL": "https://api.deepseek.com",
+    "MODEL_API_KEY": "",
+    "MODEL_REASONING_EFFORT": "high",
+    "MODEL_RESPONSE_FORMAT": "json_object",
+    "MODEL_THINKING_ENABLED": true,
+    "VISION_ENABLED": false,
+    "MODEL_EVALUATION_PROXY_FOR": "",
+    "MODEL_COMPLIANCE_VERIFIED": false
+  },
+  "deepseek-v4-pro": {
+    "MODEL_PROVIDER": "openai_compatible",
+    "MODEL_FAMILY": "deepseek",
+    "MODEL_NAME": "deepseek-v4-pro",
+    "MODEL_VERSION": "DeepSeek-V4-Pro-0813",
+    "MODEL_PARAMETER_SCALE": "not-disclosed-in-api-docs",
+    "MODEL_BASE_URL": "https://api.deepseek.com",
+    "MODEL_API_KEY": "",
+    "MODEL_REASONING_EFFORT": "high",
+    "MODEL_RESPONSE_FORMAT": "json_object",
+    "MODEL_THINKING_ENABLED": true,
+    "VISION_ENABLED": false,
+    "MODEL_EVALUATION_PROXY_FOR": "",
+    "MODEL_COMPLIANCE_VERIFIED": false
+  }
+}

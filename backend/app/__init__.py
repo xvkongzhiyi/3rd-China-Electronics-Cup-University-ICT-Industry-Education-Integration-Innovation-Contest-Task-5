@@ -1,0 +1,2 @@
+"""ICT competition backend package."""
+
