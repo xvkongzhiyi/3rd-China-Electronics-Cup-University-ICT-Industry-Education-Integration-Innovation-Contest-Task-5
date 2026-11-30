@@ -87,7 +87,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="page-grid">
+  <div class="page-grid dashboard-page">
     <section class="hero-card">
       <div class="hero-card__content">
         <span class="hero-card__label"><DataAnalysis style="width:16px" /> 数据处理与关系分析一体化工作台</span>
@@ -136,7 +136,7 @@ onBeforeUnmount(() => {
 
           <div class="charts-grid">
             <SectionCard title="缺失字段分布" description="帮助识别来源缺失或需要复核的字段。"><BarChart :labels="data.missing_fields.map(x => x.name)" :values="data.missing_fields.map(x => x.count)" /></SectionCard>
-            <SectionCard title="文件格式分布" description="展示当前批次附件处理构成。"><BarChart :labels="data.file_formats.map(x => x.name)" :values="data.file_formats.map(x => x.count)" color="#d4a64a" /></SectionCard>
+            <SectionCard title="文件格式分布" description="展示当前批次附件处理构成。"><BarChart :labels="data.file_formats.map(x => x.name)" :values="data.file_formats.map(x => x.count)" color="#6695C2" /></SectionCard>
           </div>
         </template>
       </AsyncState>

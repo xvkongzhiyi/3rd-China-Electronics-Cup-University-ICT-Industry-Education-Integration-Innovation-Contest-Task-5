@@ -1,68 +1,83 @@
 # 行业数据智能实体挖掘与关系建模系统
 
-> 第一次作业，原型提交。
-
-本仓库包含系统的前端原型，以及规格驱动实现的后端代码与单元测试，用于完成行业数据接入、抽取、检索、关系分析与运行质量监控等核心流程。
+完整网站源码：支持政府采购公告与附件接入、实体抽取、关系分析、检索、质量检查和 XLSX 导出。
 
 ## 项目结构
 
-- 仓库根目录：Vue 3 前端原型
-- `backend/`：FastAPI 后端、数据库迁移、处理工具与单元测试
+- `frontend/`：Vue 3、TypeScript、Element Plus、Pinia、ECharts 前端及 Mock、单元测试、端到端测试。
+- `backend/`：FastAPI、SQLAlchemy 后端，解析与 OCR、模型调用、后台任务、数据库迁移及测试。
+- `deploy/`：部署配置示例和辅助脚本。
+- `qa/`：接口冒烟、性能检查与验收清单。
+- `docs/operations/`：操作说明。
+- `docker-compose.yml`：Web、API、worker 的单机部署配置。
+- `SPEC.md`：功能规格参考；运行行为以代码与测试为准。
 
-## 主要功能
+## Docker 部署
 
-- 评审登录与会话状态管理
-- 数据批次接入与任务进度查看
-- 项目及标的数据检索
-- 供应商、投标人和采购人关系洞察
-- 数据处理质量与运行状态展示
-- 内置 Mock 数据，便于独立演示原型
-
-## 技术栈
-
-- Vue 3 + TypeScript
-- Vite
-- Element Plus
-- Pinia + Vue Router
-- ECharts
-- Vitest + Playwright
-- MSW（Mock Service Worker）
-
-## 前端环境要求
-
-- Node.js 22 或更高版本
-- npm
-
-## 前端本地运行
+需要 Docker Engine 和 Compose 插件。在仓库根目录执行：
 
 ```bash
+cp deploy/.env.example .env
+python3 backend/tools/hash_review_password.py
+openssl rand -hex 32
+```
+
+将生成的密码哈希、会话密钥写入 `.env`，按需填写模型 API 配置与 OCR 配置，再执行：
+
+```bash
+docker compose config --quiet
+docker compose up -d --build
+docker compose ps
+```
+
+`deploy/.env.example` 默认 `WEB_PORT=80`，浏览器访问服务器地址；可在 `.env` 修改端口。首次业务处理需要可用的模型服务。详细说明见 [部署指南](deploy/README.md)。
+
+## 前端开发
+
+需要 Node.js 22+：
+
+```bash
+cd frontend
 npm ci
 npm run dev
 ```
 
-启动后访问 `http://localhost:5173`。开发环境默认启用 Mock 数据，无需启动后端即可体验主要页面。
+访问 `http://localhost:5173`。开发模式默认启用 Mock；演示登录用户名为 `reviewer`，密码输入任意非空内容即可，真实后端使用自行配置的凭据。
 
-## 常用命令
+连接后端时，在 `frontend/.env.local` 设置 `VITE_USE_MOCK=false` 和 `VITE_API_BASE_URL`。Compose 部署通过 Nginx 同源代理 `/api/v1`。
 
 ```bash
-npm run lint       # 代码检查
-npm run typecheck  # TypeScript 类型检查
-npm run test       # 单元测试
-npm run build      # 生产构建
-npm run e2e        # 端到端测试
+npm run lint
+npm run typecheck
+npm run test
+npm run build
 ```
 
-如需连接真实后端，请在本地环境配置中设置 `VITE_USE_MOCK=false`，并通过 `VITE_API_BASE_URL` 配置对应的 API 地址。
+## 后端开发
 
-## 后端本地运行与测试
-
-后端要求 Python 3.10 或更高版本。首次运行时在 `backend/` 目录安装依赖：
+需要 Python 3.10+。先创建并激活虚拟环境：
 
 ```bash
 cd backend
 python -m venv .venv
+# Linux/macOS: source .venv/bin/activate
+# Windows PowerShell: .venv\Scripts\Activate.ps1
 python -m pip install -e ".[dev]"
+cp .env.example .env
+python -m alembic upgrade head
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+# 另开终端，在相同目录和虚拟环境下启动：
+python -m app.worker
+```
+
+Windows 下可用 `Copy-Item .env.example .env` 替代 `cp`。旧 Office、归档格式和 OCR 的系统依赖见 `backend/Dockerfile`。测试命令：
+
+```bash
 python -m pytest tests
 ```
 
-环境变量示例见 `backend/.env.example`，后端的详细启动、部署和验收说明见 `backend/README.md`。
+## 脱敏范围
+
+此版本包含源码、配置示例、测试夹具与操作文档。真实环境文件、密钥、密码、会话信息、服务器凭据、数据库、上传文件、运行缓存与原始全量数据均不随代码发布。历史维护脚本中的部署路径已改为通用示例；使用时须按自己的环境配置。第三方组件声明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+
+提交记录保留在个人分支 `qinyunyi`。

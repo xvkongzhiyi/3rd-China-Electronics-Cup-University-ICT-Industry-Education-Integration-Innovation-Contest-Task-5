@@ -162,6 +162,7 @@ class JobTelemetry:
                          "parser_workers": settings.parser_workers,
                          "parser_prefetch_workers": settings.parser_prefetch_workers,
                          "pdf_ocr_workers": settings.pdf_ocr_workers,
+                         "pdf_ocr_global_workers": settings.pdf_ocr_global_workers,
                          "pdf_ocr_parallel_min_pages": settings.pdf_ocr_parallel_min_pages,
                          "ocr_fallback_local": settings.ocr_fallback_local}
 

@@ -28,13 +28,15 @@ log = logging.getLogger("ict.worker")
 STOP = threading.Event()
 
 
-def initialize_parser_process():
+def initialize_parser_process(pdf_ocr_slots=None):
     # Each parser already runs in its own process. Avoid nested BLAS pools.
     for name in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','NUMEXPR_NUM_THREADS'):
         os.environ[name]='1'
     import pymupdf
     pymupdf.TOOLS.mupdf_display_errors(False)
     pymupdf.TOOLS.mupdf_display_warnings(False)
+    from app.parsers.pdf import configure_pdf_ocr_limiter
+    configure_pdf_ocr_limiter(pdf_ocr_slots)
 
 
 def claim_job(factory=SessionLocal, settings=None):
@@ -127,7 +129,9 @@ def run_job(job_id, token=None, factory=SessionLocal, settings=None, client=None
                         code = str(exc)[:100] if isinstance(exc, (ValueError, RuntimeError)) else type(exc).__name__
                         finish_failed(uid, code, elapsed)
 
-            with zipfile.ZipFile(root / "html.zip") as html_zip, ThreadPoolExecutor(max_workers=s.model_max_concurrency) as executor, ProcessPoolExecutor(max_workers=max(1,s.parser_workers),mp_context=get_context('spawn'),initializer=initialize_parser_process) as parse_pool:
+            process_context=get_context('spawn')
+            pdf_ocr_slots=process_context.BoundedSemaphore(s.pdf_ocr_global_workers)
+            with zipfile.ZipFile(root / "html.zip") as html_zip, ThreadPoolExecutor(max_workers=s.model_max_concurrency) as executor, ProcessPoolExecutor(max_workers=max(1,s.parser_workers),mp_context=process_context,initializer=initialize_parser_process,initargs=(pdf_ocr_slots,)) as parse_pool:
                 attachment_zip = zipfile.ZipFile(root / "attachments.zip") if attachment_entries else None
                 exhausted = False
                 try:

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "allowed_statuses": ["correct", "incorrect", "missing_in_source", "missed_by_system", "ambiguous", "unsupported"],
+  "fields": ["project_name", "purchaser", "package", "award_supplier", "award_amount", "bidder_results", "line_item_7_fields", "is_actual_award", "evidence_location"],
+  "samples": [
+    {"uuid":"t20260206_26154828","stratum":"faq_complex","validation_status":null},
+    {"uuid":"t20260610_26722229","stratum":"faq_complex","validation_status":null},
+    {"uuid":"t20260508_26523610","stratum":"framework_non_transaction","validation_status":null},
+    {"uuid":"t20260202_26139731","stratum":"pdf","validation_status":null},
+    {"uuid":"t20260206_26155241","stratum":"scanned_pdf","validation_status":null},
+    {"uuid":"t20260203_26146584","stratum":"mixed_format","validation_status":null},
+    {"uuid":"t20260209_26162287","stratum":"mixed_format","validation_status":null},
+    {"uuid":"t20260509_26531865","stratum":"mixed_format","validation_status":null},
+    {"uuid":"t20260306_26240985","stratum":"mixed_format","validation_status":null},
+    {"uuid":"t20260408_26372711","stratum":"mixed_format","validation_status":null},
+    {"uuid":"t20260202_26140551","stratum":"html_without_attachment","validation_status":null},
+    {"uuid":"t20260604_26690792","stratum":"multi_package","validation_status":null},
+    {"uuid":"t20260803_27063002","stratum":"multi_party","validation_status":null},
+    {"uuid":"t20260701_26855068","stratum":"complex_table","validation_status":null},
+    {"uuid":"t20260612_26742543","stratum":"multi_package","validation_status":null},
+    {"uuid":"t20260610_26722986","stratum":"multi_package_multi_party","validation_status":null},
+    {"uuid":"t20260508_26525340","stratum":"complex_table","validation_status":null},
+    {"uuid":"t20260806_27081462","stratum":"multi_party","validation_status":null},
+    {"uuid":"t20260602_26672990","stratum":"multi_package","validation_status":null},
+    {"uuid":"t20260811_27108823","stratum":"complex_table","validation_status":null},
+    {"uuid":"t20260202_26139917","stratum":"sparse_fields","validation_status":null},
+    {"uuid":"t20260202_26140259","stratum":"abnormal_attachment","validation_status":null},
+    {"uuid":"t20260203_26142958","stratum":"sparse_fields","validation_status":null},
+    {"uuid":"t20260204_26147947","stratum":"abnormal_attachment","validation_status":null},
+    {"uuid":"t20260206_26157964","stratum":"sparse_fields","validation_status":null}
+  ]
+}

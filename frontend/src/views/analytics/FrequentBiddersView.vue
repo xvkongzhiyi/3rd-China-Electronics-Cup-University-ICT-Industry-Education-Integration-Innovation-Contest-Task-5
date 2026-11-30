@@ -39,7 +39,7 @@ watch(activeBatchId, () => { org.value = null; result.value = null; error.value 
           <MetricHeader :definition="result.metric_definition" :query-ms="result.query_ms" />
           <div class="charts-grid">
             <SectionCard title="高频投标主体 TOP5"><BarChart :labels="result.data.bidders.map(x => x.organization_name)" :values="result.data.bidders.map(x => x.package_count)" /><el-table :data="result.data.bidders"><el-table-column prop="organization_name" label="主体" min-width="220" show-overflow-tooltip /><el-table-column prop="package_count" label="参与包数" width="100" /></el-table></SectionCard>
-            <SectionCard title="高频二元组合"><BarChart :labels="result.data.pairs.map(x => x.organization_names.join(' + '))" :values="result.data.pairs.map(x => x.common_package_count)" color="#d4a64a" /><el-table :data="result.data.pairs"><el-table-column label="主体组合" min-width="260"><template #default="scope">{{ scope.row.organization_names.join(' + ') }}</template></el-table-column><el-table-column prop="common_package_count" label="共同包数" width="100" /></el-table></SectionCard>
+            <SectionCard title="高频二元组合"><BarChart :labels="result.data.pairs.map(x => x.organization_names.join(' + '))" :values="result.data.pairs.map(x => x.common_package_count)" color="#6695C2" /><el-table :data="result.data.pairs"><el-table-column label="主体组合" min-width="260"><template #default="scope">{{ scope.row.organization_names.join(' + ') }}</template></el-table-column><el-table-column prop="common_package_count" label="共同包数" width="100" /></el-table></SectionCard>
           </div>
         </template>
       </AsyncState>

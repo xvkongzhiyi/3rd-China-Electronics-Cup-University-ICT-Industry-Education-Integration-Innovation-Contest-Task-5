@@ -1,7 +1,7 @@
 """Retain old control checkpoints, freeing resources for the complete upgraded run."""
 import os,signal,json,sqlite3
 from pathlib import Path
-root=Path('/root/ict-plan01/backend/artifacts/full-v4-runtime/backend').resolve()
+root=Path('/opt/ict/backend/artifacts/full-v4-runtime/backend').resolve()
 db=sqlite3.connect('file:'+str(root/'data/app.db')+'?mode=ro',uri=True)
 snapshot=db.execute('select id,status,total,processed,failed from ingestion_job').fetchall()
 record={'reason':'stop additional known-defective control computation; preserve all checkpoints and first-pass failures; prioritize full upgraded run','jobs_at_stop_request':snapshot}

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { storeToRefs } from 'pinia'
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules, type UploadFile } from 'element-plus'
 import { Download, Files, UploadFilled } from '@element-plus/icons-vue'
@@ -30,6 +30,7 @@ const exportingId = ref<number | null>(null)
 const visibilityId = ref<number | null>(null)
 const showHidden = ref(false)
 const managementBatches = ref<Batch[]>([])
+let managementRequest = 0
 const displayedBatches = computed(() => showHidden.value ? managementBatches.value : managementBatches.value.filter((batch) => !batch.is_hidden))
 const rules: FormRules = { name: [{ required: true, message: '请输入批次名称', trigger: 'blur' }] }
 const progress = computed(() => currentJob.value?.total ? Math.round(currentJob.value.processed / currentJob.value.total * 100) : 0)
@@ -67,8 +68,13 @@ async function activate(id: number): Promise<void> {
   catch (reason) { ElMessage.error(getErrorMessage(reason)) }
 }
 async function loadManagementBatches(): Promise<void> {
-  try { managementBatches.value = await listBatches(true) }
-  catch (reason) { ElMessage.error(getErrorMessage(reason)) }
+  const request = ++managementRequest
+  try {
+    const batches = await listBatches(true)
+    if (request === managementRequest) managementBatches.value = batches
+  } catch (reason) {
+    if (request === managementRequest) ElMessage.error(getErrorMessage(reason))
+  }
 }
 async function changeVisibility(batch: Batch): Promise<void> {
   if (!batch.is_hidden) {
@@ -90,8 +96,12 @@ async function exportXlsx(id: number): Promise<void> {
   catch (reason) { ElMessage.error(getErrorMessage(reason)) }
   finally { exportingId.value = null }
 }
+// This list includes hidden batches and is separate from the layout's batch store.
+watch([() => currentJob.value?.id, () => currentJob.value?.status], ([, status]) => {
+  if (status === 'completed' || status === 'failed') void loadManagementBatches()
+})
 onMounted(() => { clock = setInterval(() => { now.value = Date.now() }, 1000); void loadManagementBatches() })
-onBeforeUnmount(() => { if (clock) clearInterval(clock) })
+onBeforeUnmount(() => { managementRequest += 1; if (clock) clearInterval(clock) })
 </script>
 
 <template>

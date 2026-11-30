@@ -127,3 +127,44 @@ def test_bare_evidence_ids_avoid_second_model_call(tmp_path, monkeypatch):
     assert metrics['attempts'] == 1
     assert metrics['deterministic_repairs'] == ['bare_evidence_ids']
     assert len(calls) == 1
+
+
+def test_truncated_attempt_keeps_finish_reason_usage_and_budget(tmp_path,monkeypatch):
+    from app.extraction import llm_client
+    settings=Settings(cache_dir=tmp_path,model_name='deepseek-flash',model_version='test',
+        model_parameter_scale='unknown',model_base_url='https://gateway.invalid',model_max_output_tokens=65536)
+    requests=[]
+    def handle(request):
+        requests.append(json.loads(request.content))
+        first=len(requests)==1
+        return httpx.Response(200,json={'model':'deepseek-flash','choices':[{
+            'finish_reason':'length' if first else 'stop','message':{'content':
+                '{"project_name":' if first else '{"project_name":"测试项目","packages":[]}'}}],
+            'usage':{'completion_tokens':65536 if first else 100,
+                'completion_tokens_details':{'reasoning_tokens':65000 if first else 50}}})
+    client=LLMClient(settings)
+    client._http_client=httpx.Client(transport=httpx.MockTransport(handle))
+    monkeypatch.setattr(llm_client.time,'sleep',lambda _:None)
+    try:
+        _,metrics=client.extract('原文',1)
+        assert [r['max_tokens'] for r in requests]==[65536,65536]
+        assert [u['finish_reason'] for u in metrics['attempt_usage']]==['length','stop']
+        assert metrics['attempt_usage'][0]['completion_tokens']==65536
+        assert metrics['attempt_errors']==['ValidationError']
+        raw=json.loads(next(tmp_path.rglob('*.attempt-1.raw.json')).read_text(encoding='utf-8'))
+        assert raw['finish_reason']=='length' and raw['requested_max_output_tokens']==65536
+    finally:client.close()
+
+
+def test_output_budget_changes_model_cache_identity(tmp_path,monkeypatch):
+    settings=Settings(cache_dir=tmp_path,model_name='deepseek-flash',model_version='test',
+        model_parameter_scale='unknown',model_base_url='https://gateway.invalid')
+    calls=[]
+    for limit in (32768,65536):
+        client=LLMClient(settings.model_copy(update={'model_max_output_tokens':limit}))
+        def fake_http(prompt,images):
+            calls.append(limit)
+            return '{"project_name":"测试项目","packages":[]}',{}
+        monkeypatch.setattr(client,'_http',fake_http)
+        client.extract('同一原文',1)
+    assert calls==[32768,65536]

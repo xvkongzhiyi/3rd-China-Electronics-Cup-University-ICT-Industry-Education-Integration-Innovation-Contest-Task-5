@@ -19,7 +19,7 @@ text=f'''# plans/01 全量后端交付记录
 
 ## 当前服务与数据
 
-- 3090b 项目 `/root/ict-plan01/backend`，主服务 `127.0.0.1:18081`，核验页 `/review/`，接口文档 `/docs`。
+- deployment-host 项目 `/opt/ict/backend`，主服务 `127.0.0.1:18081`，核验页 `/review/`，接口文档 `/docs`。
 - 当前数据库：`artifacts/{args.full_directory}/app.db`，批次10；原始 `data/app.db` 及历次候选/失败报告保留。
 - 真实模型仍为用户指定的 `gpt-5.6-luna / xhigh`，Codex CLI、16路推理。正式Qwen/DeepSeek来源核验尚未完成，合规标记为false。
 - 8路文件解析、6路附件预解析、64页以上长扫描文件4路页内OCR；通用配置默认1路页内OCR。
@@ -60,7 +60,7 @@ text=f'''# plans/01 全量后端交付记录
 
 ## 官方评分仍无法确认的项目
 
-没有官方隐藏金标、逐字段匹配实现或参赛队排名，不能给出官方准确率/总分，也不能把开发回归或来源一致率换算成它们。当前Luna不满足正式Qwen/DeepSeek来源要求；目标网关已私有配置，未把别名当权重证明。3090b Docker守护进程不可连接，曾因unshare权限失败，镜像构建/运行未验收。源站下载失败、空文件、损坏压缩包和不支持的CAD/业务文件仍在异常清单中。以上限制未隐藏。
+没有官方隐藏金标、逐字段匹配实现或参赛队排名，不能给出官方准确率/总分，也不能把开发回归或来源一致率换算成它们。当前Luna不满足正式Qwen/DeepSeek来源要求；目标网关已私有配置，未把别名当权重证明。deployment-host Docker守护进程不可连接，曾因unshare权限失败，镜像构建/运行未验收。源站下载失败、空文件、损坏压缩包和不支持的CAD/业务文件仍在异常清单中。以上限制未隐藏。
 '''
 (root/'DELIVERY.md').write_text(text,encoding='utf-8')
 evaluation=root/'EVALUATION.md';old=evaluation.read_text(encoding='utf-8');marker='## 2026-10-16 全量最终验收入口'

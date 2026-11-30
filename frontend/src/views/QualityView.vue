@@ -80,8 +80,8 @@ onBeforeUnmount(() => { if (refreshTimer) clearInterval(refreshTimer); qualityCo
             <SectionCard title="处理技术" compact><div class="mini-metrics"><div class="mini-metric"><span>OCR 页</span><strong>{{ data.ocr_pages.toLocaleString() }}</strong></div><div class="mini-metric"><span>模型调用</span><strong>{{ data.model_calls.toLocaleString() }}</strong></div><div class="mini-metric"><span>缓存命中</span><strong>{{ data.cache_hits.toLocaleString() }}</strong></div></div></SectionCard>
           </div>
           <div class="charts-grid">
-            <SectionCard title="缺失字段分布" description="仅反映来源与抽取结果中的缺失统计，不用 0 填补空值。"><BarChart :labels="data.missing_fields.map(x => x.name)" :values="data.missing_fields.map(x => x.count)" color="#a6192e" /></SectionCard>
-            <SectionCard title="文件格式分布" description="当前批次已处理附件的格式构成。"><BarChart :labels="data.file_formats.map(x => x.name)" :values="data.file_formats.map(x => x.count)" color="#d4a64a" /></SectionCard>
+            <SectionCard title="缺失字段分布" description="仅反映来源与抽取结果中的缺失统计，不用 0 填补空值。"><BarChart :labels="data.missing_fields.map(x => x.name)" :values="data.missing_fields.map(x => x.count)" color="#0F2770" /></SectionCard>
+            <SectionCard title="文件格式分布" description="当前批次已处理附件的格式构成。"><BarChart :labels="data.file_formats.map(x => x.name)" :values="data.file_formats.map(x => x.count)" color="#6695C2" /></SectionCard>
           </div>
         </template>
       </AsyncState>

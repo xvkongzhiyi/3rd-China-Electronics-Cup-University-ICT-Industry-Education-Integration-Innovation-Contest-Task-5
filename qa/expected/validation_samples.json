@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "frozen_until_functional_complete": true,
+  "samples": [
+    {"uuid":"t20260212_26175022","stratum":"html_without_attachment","validation_status":null},
+    {"uuid":"t20260306_26239179","stratum":"mixed_disguised_formats","validation_status":null},
+    {"uuid":"t20260703_26870819","stratum":"engineering_without_attachment","validation_status":null},
+    {"uuid":"t20260812_27118438","stratum":"large_multi_pdf","validation_status":null},
+    {"uuid":"t20260905_27275031","stratum":"nested_multi_package","validation_status":null}
+  ]
+}

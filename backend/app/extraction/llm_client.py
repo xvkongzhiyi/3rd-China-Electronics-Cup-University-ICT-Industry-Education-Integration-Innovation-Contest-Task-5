@@ -102,7 +102,8 @@ class LLMClient:
         image_keys=[(fid,hashlib.sha256(path.read_bytes()).hexdigest()) for fid,path,_,_ in images]
         key = hashlib.sha256(json.dumps([s.model_name, s.model_version, s.model_provider,
             s.model_base_url, s.model_response_format, s.model_thinking_enabled,
-            s.model_reasoning_effort, s.model_prompt_version, strict_schema(), SYSTEM_PROMPT, text,image_keys], ensure_ascii=False).encode()).hexdigest()
+            s.model_reasoning_effort, s.model_prompt_version, strict_schema(), SYSTEM_PROMPT, text,image_keys,
+            s.model_max_output_tokens], ensure_ascii=False).encode()).hexdigest()
         path = s.cache_dir / str(batch_id) / "llm" / (key + ".json")
         if evidence_mapping is not None:
             atomic_json(path.with_suffix('.mapping.json'),{'local_to_source':evidence_mapping,'batch_id':batch_id})
@@ -123,19 +124,25 @@ class LLMClient:
             return cached, {**value["metrics"], "cache_hit": True, "duration_ms": 0}
         started = time.perf_counter(); last_error = ""; usage = {}; attempts = 0
         attempt_durations_ms=[];attempt_errors=[];attempt_prompt_chars=[];attempt_response_chars=[]
+        attempt_usage=[]
         visual_manifest = '\n图像对应关系：\n'+'\n'.join(f'图像{i+1}=F{fid}，源文件{name}，第{page}页' for i,(fid,_,name,page) in enumerate(images)) if images else ''
         prompt = SYSTEM_PROMPT + visual_manifest + "\n原文证据：\n" + text
         for attempt in range(3):
             attempts += 1
             attempt_started=time.perf_counter()
             attempt_prompt_chars.append(len(prompt));response_chars=0
+            output='';usage={}
             try:
                 if s.model_provider == "codex_cli":
                     output, usage = self._codex(prompt, images) if images else self._codex(prompt)
                 else:
                     output, usage = self._http(prompt, images)
+                attempt_usage.append(dict(usage))
                 response_chars=len(output)
-                atomic_json(path.with_suffix(f'.attempt-{attempt+1}.raw.json'),{'output':output,'attempt':attempt+1})
+                atomic_json(path.with_suffix(f'.attempt-{attempt+1}.raw.json'),{
+                    'output':output,'attempt':attempt+1,'usage':usage,
+                    'finish_reason':usage.get('finish_reason'),
+                    'requested_max_output_tokens':s.model_max_output_tokens})
                 validated_output, evidence_ids_repaired = repair_bare_evidence_ids(output)
                 result = Extraction.model_validate_json(validated_output)
                 raw_result = result.model_dump()
@@ -148,6 +155,8 @@ class LLMClient:
                     "evaluation_proxy_for": s.model_evaluation_proxy_for or None,
                     "duration_ms": round((time.perf_counter() - started) * 1000),
                     "cache_hit": False, "attempts": attempts, "usage": usage,
+                    "attempt_usage":attempt_usage,
+                    "requested_max_output_tokens":s.model_max_output_tokens,
                     "deterministic_repairs": ["bare_evidence_ids"] if evidence_ids_repaired else [],
                     "validation_issues": validation_issues,
                     "attempt_durations_ms":attempt_durations_ms+[round((time.perf_counter()-attempt_started)*1000)],
@@ -158,6 +167,7 @@ class LLMClient:
                 atomic_json(path, {"raw_result": raw_result, "result": result.model_dump(), "metrics": metrics})
                 return result, metrics
             except Exception as exc:
+                if len(attempt_usage)<attempts:attempt_usage.append(dict(usage))
                 attempt_durations_ms.append(round((time.perf_counter()-attempt_started)*1000))
                 attempt_errors.append(type(exc).__name__)
                 attempt_response_chars.append(response_chars)
@@ -242,4 +252,6 @@ class LLMClient:
         response = self._get_http_client().post(s.model_base_url.rstrip("/") + "/chat/completions", headers=headers,
             json=payload)
         response.raise_for_status(); value = response.json()
-        return value["choices"][0]["message"]["content"], {**value.get("usage", {}),'provider_reported_model':value.get('model')}
+        choice=value["choices"][0]
+        return choice["message"]["content"], {**value.get("usage", {}),
+            'provider_reported_model':value.get('model'),'finish_reason':choice.get('finish_reason')}

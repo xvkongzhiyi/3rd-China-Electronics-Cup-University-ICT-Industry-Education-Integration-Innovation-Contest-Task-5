@@ -8,23 +8,58 @@ from .base import Fragment, ParseResult
 from .image import parse_image
 
 
-def _ocr_page(doc,page_index,visual_dir,digest,source_name,settings):
+_pdf_ocr_slots = None
+
+
+def configure_pdf_ocr_limiter(slots):
+    """Install the worker-shared PDF OCR slot pool in a parser process."""
+    global _pdf_ocr_slots
+    _pdf_ocr_slots = slots
+
+
+def _claim_pdf_ocr_slots(desired):
+    if _pdf_ocr_slots is None:
+        return desired
+    claimed = 0
+    while claimed < desired and _pdf_ocr_slots.acquire(False):
+        claimed += 1
+    if claimed == 0:
+        _pdf_ocr_slots.acquire(True)
+        claimed = 1
+        while claimed < desired and _pdf_ocr_slots.acquire(False):
+            claimed += 1
+    return claimed
+
+
+def _release_pdf_ocr_slots(count):
+    if _pdf_ocr_slots is not None:
+        for _ in range(count):
+            _pdf_ocr_slots.release()
+
+
+def _ocr_page(doc,page_index,visual_dir,digest,source_name,settings,slot_reserved=False):
+    claimed = 0
+    if not slot_reserved and _pdf_ocr_slots is not None:
+        claimed = _claim_pdf_ocr_slots(1)
     started=time.perf_counter()
-    page=doc[page_index];png=page.get_pixmap(matrix=fitz.Matrix(1.8,1.8)).tobytes('png')
-    rendered=time.perf_counter()
-    result=(parse_image(png,page_index+1) if settings.ocr_provider == 'local'
-            else parse_image(png,page_index+1,settings=settings))
-    result.metrics['pdf_render_ms']=round((rendered-started)*1000)
-    if visual_dir is not None:
-        from pathlib import Path
-        visual_dir=Path(visual_dir);visual_dir.mkdir(parents=True,exist_ok=True)
-        path=(visual_dir/(digest+f'-{page_index+1}.png')).resolve()
-        if not path.exists():
-            temporary=path.with_suffix('.'+uuid4().hex+'.tmp');temporary.write_bytes(png);os.replace(temporary,path)
-        result.fragments.append(Fragment('VISUAL_PAGE: 扫描原页，可直接核对报价表及OCR遗漏字段',page_no=page_index+1,
-            bbox_json=json.dumps({'visual':True,'image_path':str(path),'source_name':source_name})))
-    result.metrics['ocr_page_ms']=round((time.perf_counter()-started)*1000)
-    return result
+    try:
+        page=doc[page_index];png=page.get_pixmap(matrix=fitz.Matrix(1.8,1.8)).tobytes('png')
+        rendered=time.perf_counter()
+        result=(parse_image(png,page_index+1) if settings.ocr_provider == 'local'
+                else parse_image(png,page_index+1,settings=settings))
+        result.metrics['pdf_render_ms']=round((rendered-started)*1000)
+        if visual_dir is not None:
+            from pathlib import Path
+            visual_dir=Path(visual_dir);visual_dir.mkdir(parents=True,exist_ok=True)
+            path=(visual_dir/(digest+f'-{page_index+1}.png')).resolve()
+            if not path.exists():
+                temporary=path.with_suffix('.'+uuid4().hex+'.tmp');temporary.write_bytes(png);os.replace(temporary,path)
+            result.fragments.append(Fragment('VISUAL_PAGE: 扫描原页，可直接核对报价表及OCR遗漏字段',page_no=page_index+1,
+                bbox_json=json.dumps({'visual':True,'image_path':str(path),'source_name':source_name})))
+        result.metrics['ocr_page_ms']=round((time.perf_counter()-started)*1000)
+        return result
+    finally:
+        _release_pdf_ocr_slots(claimed)
 
 
 def _initialize_page_worker(data,visual_dir,digest,source_name,settings):
@@ -85,11 +120,20 @@ def parse_pdf(data: bytes, settings, visual_dir=None, source_name="") -> ParseRe
             if len(scans)>=min_parallel_pages:
                 from concurrent.futures import ProcessPoolExecutor
                 from multiprocessing import get_context
-                workers=min(settings.pdf_ocr_workers,len(scans))
-                with ProcessPoolExecutor(max_workers=workers,mp_context=get_context('spawn'),initializer=_initialize_page_worker,
-                    initargs=(data,str(visual_dir) if visual_dir is not None else None,digest,source_name,settings)) as pool:
-                    parallel=dict(pool.map(_parallel_page,scans,chunksize=1))
+                requested=min(settings.pdf_ocr_workers,len(scans))
+                workers=_claim_pdf_ocr_slots(requested)
+                try:
+                    if workers > 1:
+                        with ProcessPoolExecutor(max_workers=workers,mp_context=get_context('spawn'),initializer=_initialize_page_worker,
+                            initargs=(data,str(visual_dir) if visual_dir is not None else None,digest,source_name,settings)) as pool:
+                            parallel=dict(pool.map(_parallel_page,scans,chunksize=1))
+                    else:
+                        parallel={pi:_ocr_page(doc,pi,visual_dir,digest,source_name,settings,slot_reserved=True) for pi in scans}
+                finally:
+                    _release_pdf_ocr_slots(workers)
+                result.metrics['parallel_ocr_workers_requested']=requested
                 result.metrics['parallel_ocr_workers']=workers
+                result.metrics['pdf_ocr_global_workers']=settings.pdf_ocr_global_workers
         for pi in range(min(len(doc), settings.max_pdf_pages)):
             page = doc[pi]
             text = page.get_text("text", sort=True).strip()

@@ -63,6 +63,7 @@ class Settings(BaseSettings):
     batch_telemetry_enabled: bool = False
     batch_telemetry_interval_seconds: int = Field(default=15, ge=5, le=300)
     pdf_ocr_workers: int = 1
+    pdf_ocr_global_workers: int = Field(default=4, ge=1, le=32)
     pdf_ocr_parallel_min_pages: int = 64
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
