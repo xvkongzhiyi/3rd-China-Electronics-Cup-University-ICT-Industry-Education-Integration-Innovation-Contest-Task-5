@@ -1,4 +1,5 @@
 import { delay, http, HttpResponse } from 'msw'
+import type { AskResponse, AskTable } from '@/api/ask'
 import { batches, coBidders, commonPurchasers, evidence, itemDetails, items, organizations, projects, quality, supplierMetrics } from './fixtures/data'
 
 const base = '/api/v1'
@@ -30,6 +31,41 @@ export const handlers = [
   http.get(`${base}/items/:id`, ({ params }) => { const detail = itemDetails[Number(params.id)]; return detail ? HttpResponse.json(detail) : error(404, 'ITEM_NOT_FOUND', '标的不存在') }),
   http.get(`${base}/organizations/suggest`, ({ request }) => { const url = new URL(request.url); const q = url.searchParams.get('q') || ''; const type = url.searchParams.get('type'); return HttpResponse.json({ batch_id: batchId(url), items: organizations.filter((x) => (!type || x.type === type) && x.name.includes(q)) }) }),
   http.get(`${base}/evidence/:id`, ({ params }) => HttpResponse.json({ ...evidence, id: Number(params.id) })),
+  http.post(`${base}/ask`, async ({ request }) => {
+    const { batch_id, question } = await request.json() as { batch_id: number; question: string }
+    if (!batches.some(batch => batch.id === batch_id)) return error(404, 'NOT_FOUND', '数据批次不存在')
+    const reply: AskResponse = {
+      batch_id, status: 'clarify', message: '演示数据支持项目计数、供应商排名、采购单位和品目统计。',
+      interpretation: null, context: null, answer: null, option_slot: null, options: [],
+      suggestions: ['当前批次有多少个项目？', '中标金额前5的供应商有哪些？'], planner: 'mock', model_name: null, elapsed_ms: 0,
+    }
+    const grouped = (title: string, labels: (string | null)[]): AskTable => {
+      const counts = new Map<string, number>()
+      for (const label of labels) if (label) counts.set(label, (counts.get(label) ?? 0) + 1)
+      const rows = Array.from(counts, ([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count)
+      return { title, columns: [{ key: 'name', label: title, kind: 'text' }, { key: 'count', label: '数量', kind: 'count' }],
+        rows, total: rows.length, chart: { label_key: 'name', value_key: 'count' } }
+    }
+    const tables: AskTable[] = []
+    let message: string | null = null
+    if (/按月|每月/.test(question)) message = '演示样本缺少可用的公告发布日期。'
+    else if (/供应商/.test(question)) {
+      const rows = supplierMetrics.map(supplier => ({ name: supplier.organization_name, amount: supplier.amount_fen }))
+      tables.push({ title: '供应商排名', columns: [{ key: 'name', label: '供应商', kind: 'text' },
+        { key: 'amount', label: '金额（元）', kind: 'money' }], rows, total: rows.length,
+      chart: { label_key: 'name', value_key: 'amount' } })
+      message = `演示批次有 ${rows.length} 家供应商。`
+    } else if (/按采购单位/.test(question)) {
+      tables.push(grouped('采购单位', projects.map(project => project.purchaser_name)))
+      message = '已按采购单位统计演示项目数。'
+    } else if (/品目/.test(question)) {
+      tables.push(grouped('品目', items.map(item => item.category)))
+      message = '已按品目统计演示标的数。'
+    } else if (/项目/.test(question)) message = `演示批次有 ${projects.length} 个项目。`
+    if (message) return HttpResponse.json({ ...reply, status: 'answered', message, suggestions: [],
+      interpretation: '演示数据', answer: { summary: message, metric_definition: '按开发样例记录统计。', tables, sources: [] } })
+    return HttpResponse.json(reply)
+  }),
   http.get(`${base}/analytics/purchasers/:id/top-suppliers`, ({ request }) => HttpResponse.json(analytics(batchId(new URL(request.url)), '按实际中标包去重计次并汇总金额；中标供应商与产品供应商分榜。', { award_suppliers: supplierMetrics, product_suppliers: supplierMetrics.slice().reverse() }))),
   http.get(`${base}/analytics/purchasers/:id/frequent-bidders`, ({ request }) => HttpResponse.json(analytics(batchId(new URL(request.url)), '同一采购包出现计一次；组合为无序二元主体组合。', { bidders: supplierMetrics.map((x) => ({ organization_id: x.organization_id, organization_name: x.organization_name, package_count: x.cooperation_count })), pairs: [{ organization_ids: [201, 202], organization_names: [organizations[2]!.name, organizations[3]!.name], common_package_count: 7 }] }))),
   http.get(`${base}/analytics/suppliers/:id/co-bidders`, ({ request, params }) => { const data = Number(params.id) === 299 ? { top_co_bidders: [], all_participants: [] } : { top_co_bidders: coBidders, all_participants: coBidders }; return HttpResponse.json(analytics(batchId(new URL(request.url)), '同包共同参与计一次，金额为共同出现包的成交金额。', data)) }),

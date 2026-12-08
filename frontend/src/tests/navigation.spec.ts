@@ -19,7 +19,7 @@ describe('redesigned navigation and compatibility', () => {
     await router.push('/')
     await router.isReady()
     const wrapper = mount(AppLayout, { global: { plugins: [createPinia(), router, ElementPlus], stubs: { RouterView: true } } })
-    for (const label of ['工作台', '数据接入', '数据检索', '关系洞察', '运行质量']) expect(wrapper.text()).toContain(label)
+    for (const label of ['工作台', '数据接入', '数据检索', '智能问数', '关系洞察', '运行质量']) expect(wrapper.text()).toContain(label)
     expect(wrapper.text()).toContain('演示数据')
     wrapper.unmount()
   }, 10_000)

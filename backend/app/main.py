@@ -6,7 +6,7 @@ from fastapi.responses import JSONResponse
 from fastapi.exceptions import RequestValidationError
 from starlette.exceptions import HTTPException
 
-from app.api.routes import analytics, auth, batches, health, jobs, resources, outputs
+from app.api.routes import analytics, ask, auth, batches, health, jobs, resources, outputs
 from app.core.auth import SESSION_COOKIE_NAME, verify_session_token
 from app.core.config import get_settings
 from app.core.database import init_database
@@ -28,6 +28,7 @@ app.include_router(health.router, prefix="/api/v1")
 app.include_router(auth.router, prefix="/api/v1")
 app.include_router(batches.router, prefix="/api/v1")
 app.include_router(analytics.router, prefix="/api/v1")
+app.include_router(ask.router, prefix="/api/v1")
 app.include_router(jobs.router, prefix="/api/v1")
 app.include_router(resources.router, prefix="/api/v1")
 app.include_router(outputs.router, prefix="/api/v1")

@@ -187,13 +187,13 @@ class LLMClient:
                 if attempt < 2: time.sleep(min(2**attempt, 4))
         raise ModelError("MODEL_EXTRACTION_FAILED:" + last_error)
 
-    def _codex(self, prompt, images=None):
+    def _codex(self, prompt, images=None, *, output_schema=None):
         s = self.settings
         work = (s.cache_dir / "codex_work").resolve(); work.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(prefix="request-", dir=work) as directory:
             directory = Path(directory)
             schema = directory / "schema.json"; output = directory / "result.json"
-            schema.write_text(json.dumps(strict_schema(), ensure_ascii=False), encoding="utf-8")
+            schema.write_text(json.dumps(output_schema if output_schema is not None else strict_schema(), ensure_ascii=False), encoding="utf-8")
             command = [s.codex_binary, "exec", "--ignore-user-config", "--ephemeral", "--skip-git-repo-check",
                 "--sandbox", "read-only", "--json", "--output-schema", str(schema), "--output-last-message", str(output),
                 "-m", s.model_name, "-c", f'model_reasoning_effort="{s.model_reasoning_effort}"',
@@ -207,7 +207,7 @@ class LLMClient:
             # A timed-out Node wrapper must not leave the native Codex child running.
             with (directory / "events.jsonl").open("w+", encoding="utf-8") as events_file:
                 proc = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=events_file, stderr=subprocess.PIPE,
-                    text=True, cwd=directory, env=env, start_new_session=(os.name != "nt"))
+                    text=True, encoding="utf-8", cwd=directory, env=env, start_new_session=(os.name != "nt"))
                 try:
                     _, stderr = proc.communicate(prompt, timeout=s.model_timeout_seconds)
                 except subprocess.TimeoutExpired as exc:

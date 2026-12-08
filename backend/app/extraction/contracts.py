@@ -75,8 +75,8 @@ class Extraction(Contract):
     warnings: list[str] = Field(default_factory=list)
 
 
-def strict_schema():
-    schema = Extraction.model_json_schema()
+def strict_schema(contract: type[BaseModel] = Extraction):
+    schema = contract.model_json_schema()
     def walk(v):
         if isinstance(v, dict):
             v.pop("default", None)

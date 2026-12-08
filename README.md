@@ -1,6 +1,6 @@
 # 行业数据智能实体挖掘与关系建模系统
 
-完整网站源码：支持政府采购公告与附件接入、实体抽取、关系分析、检索、质量检查和 XLSX 导出。
+完整网站源码：支持政府采购公告与附件接入、实体抽取、关系分析、检索、智能问数、质量检查和 XLSX 导出。
 
 ## 项目结构
 
@@ -44,7 +44,9 @@ npm run dev
 
 访问 `http://localhost:5173`。开发模式默认启用 Mock；演示登录用户名为 `reviewer`，密码输入任意非空内容即可，真实后端使用自行配置的凭据。
 
-连接后端时，在 `frontend/.env.local` 设置 `VITE_USE_MOCK=false` 和 `VITE_API_BASE_URL`。Compose 部署通过 Nginx 同源代理 `/api/v1`。
+连接后端时，在 `frontend/.env.local` 设置 `VITE_USE_MOCK=false` 和 `VITE_API_BASE_URL=/api/v1`，开发服务器会将 `/api` 代理到 `http://127.0.0.1:8000`。Compose 部署通过 Nginx 同源代理 `/api/v1`。
+
+智能问数入口为 `/ask`，API 为 `/api/v1/ask`。可根据当前批次以自然语言查询项目、金额及主体关系；真实模型调用使用后端环境配置。`qa/scripts/serve_ask_demo.py` 可启动仅含合成数据的问数演示服务，传入 `--with-model` 时会使用私有环境配置调用真实模型。
 
 ```bash
 npm run lint

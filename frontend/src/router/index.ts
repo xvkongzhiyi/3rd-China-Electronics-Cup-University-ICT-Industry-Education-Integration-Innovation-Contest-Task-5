@@ -9,6 +9,7 @@ export const routes: RouteRecordRaw[] = [
     { path: '/', component: AppLayout, children: [
       { path: '', component: () => import('@/views/DashboardView.vue'), meta: { title: '工作台' } },
       { path: 'data-access', component: () => import('@/views/BatchView.vue'), meta: { title: '数据接入' } },
+      { path: 'ask', component: () => import('@/views/AskView.vue'), meta: { title: '智能问数' } },
       { path: 'data-search', component: () => import('@/views/DataSearchView.vue'), meta: { title: '数据检索' } },
       { path: 'relationship-insights', component: () => import('@/views/RelationshipInsightsView.vue'), meta: { title: '关系洞察' } },
       { path: 'quality', component: () => import('@/views/QualityView.vue'), meta: { title: '运行质量' } },

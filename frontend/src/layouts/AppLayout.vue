@@ -2,7 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useRoute, useRouter } from 'vue-router'
-import { CircleCheck, DataBoard, Expand, Fold, Grid, Search, Share, SwitchButton, UploadFilled, User } from '@element-plus/icons-vue'
+import { ChatDotRound, CircleCheck, DataBoard, Expand, Fold, Grid, Search, Share, SwitchButton, UploadFilled, User } from '@element-plus/icons-vue'
 import BatchSelector from '@/components/BatchSelector.vue'
 import { shouldEnableMock } from '@/utils/mock'
 import { useAuthStore } from '@/stores/auth'
@@ -23,6 +23,7 @@ const menu = [
   { path: '/data-search', label: '数据检索', icon: Search },
   { path: '/relationship-insights', label: '关系洞察', icon: Share },
   { path: '/quality', label: '运行质量', icon: CircleCheck },
+  { path: '/ask', label: '智能问数', icon: ChatDotRound },
 ]
 const activePath = computed(() => route.path)
 const sectionTitle = computed(() => String(route.meta.title || '工作台'))
@@ -38,11 +39,11 @@ async function signOut(): Promise<void> { await auth.signOut(); await router.rep
 </script>
 
 <template>
-  <el-container class="app-shell">
+  <el-container class="app-shell" :class="{ 'app-shell--ask': route.path === '/ask' }">
     <el-aside :width="collapsed ? '68px' : '228px'" class="sidebar" :class="{ 'sidebar--collapsed': collapsed }">
       <div class="brand"><div class="brand-mark"><Grid /></div><div class="brand-copy"><strong>政采智析</strong><small>行业数据关系分析平台</small></div></div>
       <el-menu router :collapse="collapsed" :collapse-transition="false" :default-active="activePath">
-        <el-menu-item v-for="item in menu" :key="item.path" :index="item.path"><el-icon><component :is="item.icon" /></el-icon><template #title>{{ item.label }}</template></el-menu-item>
+        <el-menu-item v-for="item in menu" :key="item.path" :index="item.path" :aria-label="item.label"><el-icon><component :is="item.icon" /></el-icon><template #title>{{ item.label }}</template></el-menu-item>
       </el-menu>
       <div class="sidebar-footer">中国电子杯 · 赛题五</div>
     </el-aside>
@@ -58,3 +59,10 @@ async function signOut(): Promise<void> { await auth.signOut(); await router.rep
     </el-container>
   </el-container>
 </template>
+
+<style scoped>
+.app-shell--ask { height: 100dvh; min-height: 0; }
+.app-shell--ask > .el-container { min-height: 0; }
+.app-shell--ask .main-content { display: flex; min-height: 0; overflow: hidden; }
+.app-shell--ask .page-container { display: flex; min-height: 0; }
+</style>
