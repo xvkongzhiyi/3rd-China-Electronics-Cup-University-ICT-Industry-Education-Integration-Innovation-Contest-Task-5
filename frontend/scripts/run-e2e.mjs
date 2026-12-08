@@ -2,7 +2,8 @@ import { spawn } from 'node:child_process'
 import process from 'node:process'
 
 const node = process.execPath
-const server = spawn(node, ['node_modules/vite/bin/vite.js', '--host', '127.0.0.1'], {
+const server = spawn(node, ['node_modules/vite/bin/vite.js', '--host', '127.0.0.1', '--port', '5173', '--strictPort'], {
+  env: { ...process.env, VITE_USE_MOCK: process.env.E2E_REAL_API === 'true' ? 'false' : 'true' },
   stdio: 'inherit',
   windowsHide: true,
   detached: process.platform !== 'win32',

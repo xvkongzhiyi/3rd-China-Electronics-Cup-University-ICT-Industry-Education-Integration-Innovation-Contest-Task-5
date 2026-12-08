@@ -1,6 +1,6 @@
 # 赛题五 · 主力成员后端
 
-新克隆项目请先读[根目录 README](../README.md)。跨环境启动、模型配置、数据准备和当前限制分别见 [docs/](../docs/STATUS.md)；本文保留原服务器的实现细节和维护约定，`.runtime`、绝对路径及 `artifacts/` 指原工作环境，未随 Git 上传。仓库内的精简证据位于 [reports/](../reports/baseline-2026-10-16/README.md)。
+新克隆项目请先读[根目录 README](../README.md)。跨环境启动、模型配置、数据准备和当前限制分别见 [docs/](https://github.com/xvkongzhiyi/ICT-/blob/a2c6c3c86649ce55174953a6b283affbe2a1f982/docs/STATUS.md)；本文保留原服务器的实现细节和维护约定，`.runtime`、绝对路径及 `artifacts/` 指原工作环境，未随 Git 上传。当时的精简证据位于 [reports/](https://github.com/xvkongzhiyi/ICT-/blob/a2c6c3c86649ce55174953a6b283affbe2a1f982/reports/baseline-2026-10-16/README.md)。
 
 最新接口状态：2026-10-16 已用新地址实际请求 DeepSeek，模型列表正常但两种推理请求均返回503“无可用渠道”，未启动 DeepSeek 全量任务。当前全量结果仍来自 Luna，不宣称切换验收完成。
 
