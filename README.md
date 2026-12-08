@@ -1,4 +1,4 @@
-# 面向行业数据的智能实体挖掘与关系建模系统
+# “中国电子杯”第三届高校 ICT 产教融合创新大赛 · 赛题五
 
 🎉 **恭喜电子科技大学参赛团队获得“中国电子杯”第三届高校 ICT 产教融合创新大赛先进计算应用赛道赛题五第一名，并获大赛一等奖！**
 
@@ -9,6 +9,8 @@
 | 项目 | 信息 |
 | --- | --- |
 | 赛题 | 先进计算应用赛道 · 赛题五《面向行业数据的智能实体挖掘与关系建模》 |
+| 参赛作品 | 面向行业数据的智能实体挖掘与关系建模系统（政采智析） |
+| 团队贡献者 | [@xvkongzhiyi](https://github.com/xvkongzhiyi) · [@QinYunyiii](https://github.com/QinYunyiii) |
 | 命题单位 | 中国软件与技术服务股份有限公司 |
 | 现场决赛 | 2026 年 12 月 3 日至 4 日，南京邮电大学仙林校区 |
 | 作品源码 | [Vue 前端](frontend/) · [FastAPI 后端](backend/) · [后台处理任务](backend/app/worker.py) |
@@ -20,7 +22,7 @@
 安装 Git 和 Node.js 22 或更高版本，然后获取源码并启动前端。
 
 ```sh
-git clone https://github.com/xvkongzhiyi/intelligent-entity-mining-and-relationship-modeling-system-for-industry-data.git zhengcai-zhixi
+git clone https://github.com/xvkongzhiyi/3rd-China-Electronics-Cup-University-ICT-Industry-Education-Integration-Innovation-Contest-Task-5.git zhengcai-zhixi
 cd zhengcai-zhixi/frontend
 npm ci
 npm run dev

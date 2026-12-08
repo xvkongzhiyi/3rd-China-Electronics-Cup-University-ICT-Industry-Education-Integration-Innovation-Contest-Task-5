@@ -1,6 +1,6 @@
 # 按官方公开规则测试
 
-仓库整理说明：本文保留各轮实验顺序和历史路径。当时的冻结基线见 [reports/](https://github.com/xvkongzhiyi/intelligent-entity-mining-and-relationship-modeling-system-for-industry-data/blob/a2c6c3c86649ce55174953a6b283affbe2a1f982/reports/baseline-2026-10-16/README.md)，完整评分表与当前未完成项见 [当前状态](https://github.com/xvkongzhiyi/intelligent-entity-mining-and-relationship-modeling-system-for-industry-data/blob/a2c6c3c86649ce55174953a6b283affbe2a1f982/docs/STATUS.md)。2026-10-16的新网关真实推理未成功，不存在DeepSeek全量成绩。
+仓库整理说明：本文保留各轮实验顺序和历史路径。当时的冻结基线见 [reports/](https://github.com/xvkongzhiyi/3rd-China-Electronics-Cup-University-ICT-Industry-Education-Integration-Innovation-Contest-Task-5/blob/a2c6c3c86649ce55174953a6b283affbe2a1f982/reports/baseline-2026-10-16/README.md)，完整评分表与当前未完成项见 [当前状态](https://github.com/xvkongzhiyi/3rd-China-Electronics-Cup-University-ICT-Industry-Education-Integration-Innovation-Contest-Task-5/blob/a2c6c3c86649ce55174953a6b283affbe2a1f982/docs/STATUS.md)。2026-10-16的新网关真实推理未成功，不存在DeepSeek全量成绩。
 
 之前提出的“自建分层标注集、逐字段 precision/recall”是开发诊断建议，不是官方提供的评测脚本。当前仓库没有官方隐藏测试答案、官方逐字段匹配实现或其他队伍成绩，不能完整复现官方最终评分。
 
