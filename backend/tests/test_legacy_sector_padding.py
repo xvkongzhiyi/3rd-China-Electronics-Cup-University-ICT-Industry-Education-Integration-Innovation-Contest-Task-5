@@ -71,10 +71,13 @@ def test_embedded_scan_ocr_never_invents_a_physical_word_page(monkeypatch,tmp_pa
     data=source(1024)+raw.getvalue();binary=tmp_path/'converter';binary.touch()
     monkeypatch.setattr('app.parsers.legacy.shutil.which',lambda _:str(binary))
     monkeypatch.setattr('app.parsers.legacy.subprocess.run',lambda *args,**kwargs:SimpleNamespace(returncode=0,stdout=b'',stderr=b''))
-    monkeypatch.setattr('app.parsers.image.parse_image',lambda raw,page:ParseResult([Fragment('原图中的设备甲',page_no=page)]))
+    monkeypatch.setattr('app.parsers.image.parse_image',lambda raw,page:ParseResult([Fragment('原图中的设备甲',page_no=page)],metrics={'ocr_api_calls':1,'ocr_inference_ms':12,'ocr_prepare_ms':3}))
     settings=SimpleNamespace(ocr_enabled=True,vision_enabled=True,max_ocr_pages=1000)
     result=parse_legacy_doc(data,settings,tmp_path/'images','报价.doc')
     assert result.metrics['ocr_pages']==1 and all(f.page_no is None for f in result.fragments)
+    assert result.metrics['ocr_api_calls']==1
+    assert result.metrics['ocr_inference_ms']==12
+    assert result.metrics['ocr_prepare_ms']==3
     visual=json.loads(result.fragments[-1].bbox_json)
     assert visual['source_byte_offset']==1024 and not visual['physical_page_number_known']
     assert Path(visual['image_path']).is_file() and data[1024:]==raw.getvalue()

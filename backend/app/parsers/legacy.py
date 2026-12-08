@@ -67,12 +67,14 @@ def parse_legacy_doc(data,settings=None,visual_dir=None,source_name=''):
     fragments=[]
     for part in parts:
         for offset in range(0,len(part),6000):fragments.append(Fragment(part[offset:offset+6000]))
-    images=0
+    images=0;ocr_metrics={'ocr_api_calls':0,'ocr_inference_ms':0,'ocr_prepare_ms':0}
     if not fragments and settings is not None and settings.ocr_enabled:
         from .image import parse_image
         for location,raw in embedded_rasters(data):
             if images>=settings.max_ocr_pages:warnings.append('LEGACY_DOC_OCR_LIMIT');break
-            images+=1;ocr=parse_image(raw,images)
+            images+=1;ocr=(parse_image(raw,images) if getattr(settings,'ocr_provider','local')=='local'
+                           else parse_image(raw,images,settings=settings))
+            for key in ocr_metrics:ocr_metrics[key]+=ocr.metrics.get(key,0)
             # Embedded picture sequence is not a verified physical Word page.
             for f in ocr.fragments:f.page_no=None
             fragments.extend(ocr.fragments);warnings.extend(ocr.warnings)
@@ -85,4 +87,4 @@ def parse_legacy_doc(data,settings=None,visual_dir=None,source_name=''):
     if not fragments:warnings.append('LEGACY_DOC_EMPTY' if successful else 'LEGACY_DOC_CONVERSION_FAILED' if converters else 'LEGACY_DOC_CONVERTER_UNAVAILABLE')
     if padding:warnings.append('LEGACY_DOC_TRAILING_SECTOR_PADDING')
     return ParseResult(fragments,warnings=warnings,metrics={'converter':converter,'converted_bytes':converted_bytes,
-        'temporary_zero_padding_bytes':padding,'original_source_bytes_preserved':True,'ocr_pages':images})
+        'temporary_zero_padding_bytes':padding,'original_source_bytes_preserved':True,'ocr_pages':images,**ocr_metrics})

@@ -10,7 +10,7 @@
 
 ## 运行环境
 
-- 3090b 项目：`/root/ict-plan01`，后端：`/root/ict-plan01/backend`。
+- deployment-host 项目：`/opt/ict`，后端：`/opt/ict/backend`。
 - 已安装的隔离解释器：`.runtime/bin/python`（Python 3.13）；源码要求 Python 3.10+，Dockerfile 使用 Python 3.11。
 - API：服务器 `127.0.0.1:18081`；当前 SSH 通道对应本机 `http://127.0.0.1:18081/docs`。
 - 数据、上传、缓存和日志位于 `backend/data/`，不进入 Git。完整附件原件位于项目的 `datasets/attachments.zip`。
@@ -29,7 +29,7 @@ cp .env.example .env
 .runtime/bin/python -m app.worker
 ```
 
-3090b 已有项目可用 `.runtime/bin/python tools/start_services.py` 启动；更新源码后用 `tools/restart_services.py`。脚本校验项目 PID 归属，保留上传与已提交的公告检查点。
+deployment-host 已有项目可用 `.runtime/bin/python tools/start_services.py` 启动；更新源码后用 `tools/restart_services.py`。脚本校验项目 PID 归属，保留上传与已提交的公告检查点。
 
 ## 模型与 Codex 额度
 
@@ -42,7 +42,7 @@ MODEL_NAME=gpt-5.6-luna
 MODEL_VERSION=gpt-5.6-luna-alias
 MODEL_PARAMETER_SCALE=closed-weight-not-disclosed
 MODEL_BASE_URL=codex://cli
-CODEX_BINARY=/root/anaconda3/bin/codex
+CODEX_BINARY=/opt/conda/bin/codex
 MODEL_REASONING_EFFORT=xhigh
 MODEL_TIMEOUT_SECONDS=600
 MODEL_MAX_CONCURRENCY=16
@@ -73,7 +73,7 @@ PDF_OCR_WORKERS=4
 - 包级资金统计与兼容API使用人民币分的整数；标的另存原始价格及金额量纲，API追加精确元字符串，三表按万元保留全部有效小数，避免先按分截断。数量保留原文及Decimal字符串。缺失为NULL。项目总额不复制到每包；共同包金额在S3/S4/S5汇总时去重。
 - 需求、预算、废标、无实际成交的框架入围不进入实际成交导出。包映射不确定时保留 unknown。
 - 数据库队列原子领取、心跳租约、逐公告检查点、单公告失败隔离；模型并发可配置，模型线程接收纯数据快照，持久化在一个 worker 的主线程完成。
-- 64页以上长扫描文件支持4路逐页OCR，结果按原页序归并；通过嵌套进程测试和原始扫描页逐片段一致性核对。通用配置默认1路，3090b使用4路。
+- 64页以上长扫描文件支持4路逐页OCR，结果按原页序归并；通过嵌套进程测试和原始扫描页逐片段一致性核对。通用配置默认1路，deployment-host使用4路。
 - 原生报价表去除斜向水印字符；按明确包号（数字、字母、中文）和逐行来源补全字段；折扣和“元/月/条”等单价记录不进入合同总金额汇总。
 - 三表表头与官方样例一致，金额单位万元，项目/报价两位小数，标的金额保留有效小数；字符串按文字写入，防止被 Excel 解释成公式。
 
@@ -121,6 +121,6 @@ docker run --env-file .env -p 8000:8000 -v "$PWD/data:/app/data" ict-plan01-back
 
 Codex 模式还需要在容器内完成 ChatGPT 登录，或安全挂载其认证目录；不把认证文件打包进镜像。容器出口代理应按实际网络配置，不能直接照搬主机的 127.0.0.1。
 
-3090b 当前运行在受限容器内，实际 Docker build 返回 `unshare: operation not permitted`，因此不能宣称镜像构建/运行通过。已提供 Dockerfile，现有原生 Python 服务不受此限制。
+deployment-host 当前运行在受限容器内，实际 Docker build 返回 `unshare: operation not permitted`，因此不能宣称镜像构建/运行通过。已提供 Dockerfile，现有原生 Python 服务不受此限制。
 
-RAR/7z 需要系统 libarchive，旧 DOC 需要 antiword 和 catdoc，扫描图重组依赖 olefile（已列入pip依赖）。3090b 使用项目内antiword/libarchive和系统catdoc，Dockerfile已声明依赖。DWG/GSP、损坏压缩包、源站下载失败内容和空文件仍明确记录，其他文件继续。PDF 默认最多 1,000 页、每文件 OCR 最多 1,000 页，覆盖现有最长 752 页 PDF；仍有有界候选和最多6张视觉页，不能宣称所有附件字段已由独立标注证明无遗漏。正式提交前需完成真实 Qwen/DeepSeek 模型验收、完整独立金标准和具备容器权限的 Docker 验收。
+RAR/7z 需要系统 libarchive，旧 DOC 需要 antiword 和 catdoc，扫描图重组依赖 olefile（已列入pip依赖）。deployment-host 使用项目内antiword/libarchive和系统catdoc，Dockerfile已声明依赖。DWG/GSP、损坏压缩包、源站下载失败内容和空文件仍明确记录，其他文件继续。PDF 默认最多 1,000 页、每文件 OCR 最多 1,000 页，覆盖现有最长 752 页 PDF；仍有有界候选和最多6张视觉页，不能宣称所有附件字段已由独立标注证明无遗漏。正式提交前需完成真实 Qwen/DeepSeek 模型验收、完整独立金标准和具备容器权限的 Docker 验收。

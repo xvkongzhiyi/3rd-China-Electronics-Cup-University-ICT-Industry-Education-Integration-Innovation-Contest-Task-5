@@ -34,14 +34,18 @@ def parse_docx(data: bytes,settings=None,visual_dir=None,source_name='') -> Pars
         with zipfile.ZipFile(io.BytesIO(data)) as z:
             images=[n for n in z.namelist() if n.startswith('word/media/') and not n.endswith('/')]
             pages=0
+            result.metrics.update(ocr_api_calls=0,ocr_inference_ms=0,ocr_prepare_ms=0)
             for name in images:
                 raw=z.read(name)
                 try:
                     image=Image.open(io.BytesIO(raw))
                     if image.width*image.height<250000 or min(image.size)<300:continue
                     if pages>=settings.max_ocr_pages:result.warnings.append('DOCX_OCR_PAGE_LIMIT');break
-                    pages+=1;ocr=parse_image(raw,pages)
+                    pages+=1;ocr=(parse_image(raw,pages) if settings.ocr_provider=='local'
+                                  else parse_image(raw,pages,settings=settings))
                     result.fragments.extend(ocr.fragments);result.warnings.extend(ocr.warnings)
+                    for key in ('ocr_api_calls','ocr_inference_ms','ocr_prepare_ms'):
+                        result.metrics[key]+=ocr.metrics.get(key,0)
                     if settings.vision_enabled and visual_dir is not None and re.search(r'报价|明细|分项|清单',source_name):
                         from .registry import atomic_json
                         import os

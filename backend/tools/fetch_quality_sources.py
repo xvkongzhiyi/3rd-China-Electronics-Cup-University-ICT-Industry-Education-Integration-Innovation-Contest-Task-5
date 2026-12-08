@@ -18,6 +18,6 @@ try:
  for uid,indices in chosen.items():
   folder=out/'source-texts'/uid;folder.mkdir(parents=True,exist_ok=True)
   for i in indices:
-   sftp.get(f'/root/ict-plan01/backend/artifacts/quality-eval-v1/sources/{uid}/{i}.txt',str(folder/f'{i}.txt'))
+   sftp.get(f'/opt/ict/backend/artifacts/quality-eval-v1/sources/{uid}/{i}.txt',str(folder/f'{i}.txt'))
  print('downloaded original native source texts')
 finally:client.close()

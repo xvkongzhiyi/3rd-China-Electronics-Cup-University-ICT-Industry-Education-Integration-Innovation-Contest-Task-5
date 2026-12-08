@@ -2,6 +2,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -11,6 +12,13 @@ class Settings(BaseSettings):
     database_url: str = "sqlite:///./data/app.db"
     upload_dir: Path = Path("./data/uploads")
     active_batch_required: bool = True
+
+    app_auth_enabled: bool = False
+    app_auth_username: str = "reviewer"
+    app_auth_password_hash: str = ""
+    app_session_secret: str = ""
+    app_session_max_age_seconds: int = 43_200
+    app_cookie_secure: bool = False
 
     model_family: str = "qwen_or_deepseek"
     model_name: str = ""
@@ -28,6 +36,14 @@ class Settings(BaseSettings):
     model_candidate_chars: int = 55000
     worker_lease_seconds: int = 900
     ocr_enabled: bool = True
+    ocr_provider: Literal["local", "aliyun", "tencent"] = "local"
+    ocr_timeout_seconds: int = Field(default=30, ge=1, le=300)
+    ocr_fallback_local: bool = False
+    aliyun_ocr_access_key_id: str = Field(default="", repr=False)
+    aliyun_ocr_access_key_secret: SecretStr = Field(default=SecretStr(""), repr=False)
+    tencent_ocr_secret_id: str = Field(default="", repr=False)
+    tencent_ocr_secret_key: SecretStr = Field(default=SecretStr(""), repr=False)
+    tencent_ocr_region: str = "ap-guangzhou"
     max_pdf_pages: int = 1000
     max_ocr_pages: int = 1000
     max_archive_files: int = 10000
@@ -43,7 +59,12 @@ class Settings(BaseSettings):
     parser_workers: int = 4
     structured_fast_path: bool = False
     parser_prefetch_workers: int = 0
+    pipeline_profile_enabled: bool = False
+    batch_telemetry_enabled: bool = False
+    batch_telemetry_interval_seconds: int = Field(default=15, ge=5, le=300)
     pdf_ocr_workers: int = 1
+    pdf_ocr_global_workers: int = Field(default=4, ge=1, le=32)
+    pdf_ocr_parallel_min_pages: int = 64
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 

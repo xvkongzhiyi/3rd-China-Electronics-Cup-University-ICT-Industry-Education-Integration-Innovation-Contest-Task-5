@@ -2,6 +2,7 @@ import hashlib
 import json
 import time
 import zipfile
+from concurrent.futures import wait
 from itertools import chain
 from pathlib import Path
 from types import SimpleNamespace
@@ -37,7 +38,17 @@ def source_entries(path: Path, suffix):
                 if not f.is_dir() and f.filename.lower().endswith(suffix) and _extract_source_id(f.filename)}
 
 
-def prepare_announcement(db, settings, batch_id, uuid, html_data, attachment_data=None, parse_pool=None):
+def wait_for_parse(future, on_wait=None):
+    if on_wait is None:
+        return future.result()
+    while not future.done():
+        wait((future,), timeout=.25)
+        if not future.done():
+            on_wait()
+    return future.result()
+
+
+def prepare_announcement(db, settings, batch_id, uuid, html_data, attachment_data=None, parse_pool=None, on_wait=None):
     # Each source is its own checkpoint. Resume an interrupted attachment set, and
     # run expensive parsers/OCR without holding SQLite's writer lock.
     docs = db.scalars(select(SourceDocument).where(SourceDocument.batch_id == batch_id,
@@ -66,7 +77,7 @@ def prepare_announcement(db, settings, batch_id, uuid, html_data, attachment_dat
             pending.append((doc,name,kind,time.perf_counter(),future))
     for doc,name,kind,started,future in pending:
         error=None
-        try:parsed=future.result()
+        try:parsed=wait_for_parse(future,on_wait)
         except Exception as exc:parsed=None;error=type(exc).__name__
         if parsed is not None:
             if parsed.fragments:

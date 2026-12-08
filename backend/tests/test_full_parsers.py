@@ -15,10 +15,13 @@ def test_word_embedded_scan_is_not_lost(monkeypatch,tmp_path):
     from app.parsers.base import Fragment,ParseResult
     drawing=io.BytesIO();Image.new('RGB',(1000,1400),'white').save(drawing,format='PNG');drawing.seek(0)
     doc=Document();doc.add_picture(drawing);data=io.BytesIO();doc.save(data)
-    monkeypatch.setattr(image,'parse_image',lambda *a:ParseResult([Fragment('扫描商品 | 2套')],metrics={'ocr_pages':1}))
+    monkeypatch.setattr(image,'parse_image',lambda *a:ParseResult([Fragment('扫描商品 | 2套')],metrics={'ocr_pages':1,'ocr_api_calls':1,'ocr_inference_ms':12,'ocr_prepare_ms':3}))
     result=parse_docx(data.getvalue(),Settings(vision_enabled=True),tmp_path,'成交报价明细.docx')
     assert any('扫描商品' in f.text for f in result.fragments)
     assert result.metrics['ocr_pages']==1
+    assert result.metrics['ocr_api_calls']==1
+    assert result.metrics['ocr_inference_ms']==12
+    assert result.metrics['ocr_prepare_ms']==3
     assert any('VISUAL_PAGE:' in f.text for f in result.fragments)
 
 def test_uncalculable_price_is_recovered_from_exact_source_row():

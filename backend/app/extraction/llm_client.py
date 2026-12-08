@@ -8,6 +8,7 @@ import time
 import logging
 import base64
 import re
+import threading
 from types import SimpleNamespace
 from pathlib import Path
 
@@ -23,9 +24,49 @@ class ModelError(RuntimeError):
     pass
 
 
+_EVIDENCE_ARRAY = re.compile(r'(?<!\\)("evidence_ids"\s*:\s*\[)([^\[\]]*)(\])')
+_BARE_EVIDENCE_VALUES = re.compile(r'\s*(?:(?:F?\d+)\s*(?:,\s*(?:F?\d+)\s*)*)?')
+
+
+def repair_bare_evidence_ids(output: str) -> tuple[str, bool]:
+    """Normalize only bare F-number references in evidence_ids arrays.
+
+    This is a deterministic syntax repair, not a substitute for schema or
+    source-evidence validation. Any other malformed response still retries.
+    """
+    def replace(match):
+        body = match.group(2)
+        if not _BARE_EVIDENCE_VALUES.fullmatch(body):
+            return match.group(0)
+        values = [part.strip() for part in body.split(',') if part.strip()]
+        if not any(value.startswith('F') for value in values):
+            return match.group(0)
+        normalized = ', '.join(str(int(value.removeprefix('F'))) for value in values)
+        return match.group(1) + normalized + match.group(3)
+
+    repaired = _EVIDENCE_ARRAY.sub(replace, output)
+    return repaired, repaired != output
+
+
 class LLMClient:
     def __init__(self, settings):
         self.settings = settings
+        self._http_client = None
+        self._http_lock = threading.Lock()
+
+    def close(self):
+        with self._http_lock:
+            client,self._http_client=self._http_client,None
+        if client is not None:client.close()
+
+    def _get_http_client(self):
+        with self._http_lock:
+            if self._http_client is None:
+                self._http_client=httpx.Client(timeout=self.settings.model_timeout_seconds,
+                    follow_redirects=False,limits=httpx.Limits(
+                        max_connections=max(4,self.settings.model_max_concurrency*2),
+                        max_keepalive_connections=max(2,self.settings.model_max_concurrency)))
+            return self._http_client
 
     def extract(self, text, batch_id=0, fragments=None):
         if fragments is None:return self._extract(text,batch_id,None)
@@ -61,7 +102,8 @@ class LLMClient:
         image_keys=[(fid,hashlib.sha256(path.read_bytes()).hexdigest()) for fid,path,_,_ in images]
         key = hashlib.sha256(json.dumps([s.model_name, s.model_version, s.model_provider,
             s.model_base_url, s.model_response_format, s.model_thinking_enabled,
-            s.model_reasoning_effort, s.model_prompt_version, strict_schema(), SYSTEM_PROMPT, text,image_keys], ensure_ascii=False).encode()).hexdigest()
+            s.model_reasoning_effort, s.model_prompt_version, strict_schema(), SYSTEM_PROMPT, text,image_keys,
+            s.model_max_output_tokens], ensure_ascii=False).encode()).hexdigest()
         path = s.cache_dir / str(batch_id) / "llm" / (key + ".json")
         if evidence_mapping is not None:
             atomic_json(path.with_suffix('.mapping.json'),{'local_to_source':evidence_mapping,'batch_id':batch_id})
@@ -81,17 +123,28 @@ class LLMClient:
             if fragments is not None: cached, _ = validate_extraction(cached, fragments)
             return cached, {**value["metrics"], "cache_hit": True, "duration_ms": 0}
         started = time.perf_counter(); last_error = ""; usage = {}; attempts = 0
+        attempt_durations_ms=[];attempt_errors=[];attempt_prompt_chars=[];attempt_response_chars=[]
+        attempt_usage=[]
         visual_manifest = '\n图像对应关系：\n'+'\n'.join(f'图像{i+1}=F{fid}，源文件{name}，第{page}页' for i,(fid,_,name,page) in enumerate(images)) if images else ''
         prompt = SYSTEM_PROMPT + visual_manifest + "\n原文证据：\n" + text
         for attempt in range(3):
             attempts += 1
+            attempt_started=time.perf_counter()
+            attempt_prompt_chars.append(len(prompt));response_chars=0
+            output='';usage={}
             try:
                 if s.model_provider == "codex_cli":
                     output, usage = self._codex(prompt, images) if images else self._codex(prompt)
                 else:
                     output, usage = self._http(prompt, images)
-                atomic_json(path.with_suffix(f'.attempt-{attempt+1}.raw.json'),{'output':output,'attempt':attempt+1})
-                result = Extraction.model_validate_json(output)
+                attempt_usage.append(dict(usage))
+                response_chars=len(output)
+                atomic_json(path.with_suffix(f'.attempt-{attempt+1}.raw.json'),{
+                    'output':output,'attempt':attempt+1,'usage':usage,
+                    'finish_reason':usage.get('finish_reason'),
+                    'requested_max_output_tokens':s.model_max_output_tokens})
+                validated_output, evidence_ids_repaired = repair_bare_evidence_ids(output)
+                result = Extraction.model_validate_json(validated_output)
                 raw_result = result.model_dump()
                 validation_issues = []
                 if fragments is not None: result, validation_issues = validate_extraction(result, fragments)
@@ -102,12 +155,22 @@ class LLMClient:
                     "evaluation_proxy_for": s.model_evaluation_proxy_for or None,
                     "duration_ms": round((time.perf_counter() - started) * 1000),
                     "cache_hit": False, "attempts": attempts, "usage": usage,
-                    "validation_issues": validation_issues}
+                    "attempt_usage":attempt_usage,
+                    "requested_max_output_tokens":s.model_max_output_tokens,
+                    "deterministic_repairs": ["bare_evidence_ids"] if evidence_ids_repaired else [],
+                    "validation_issues": validation_issues,
+                    "attempt_durations_ms":attempt_durations_ms+[round((time.perf_counter()-attempt_started)*1000)],
+                    "attempt_errors":attempt_errors,"attempt_prompt_chars":attempt_prompt_chars,
+                    "attempt_response_chars":attempt_response_chars+[response_chars]}
                 metrics['vision_images']=len(images)
                 metrics['visual_evidence_ids']=[v[0] for v in images]
                 atomic_json(path, {"raw_result": raw_result, "result": result.model_dump(), "metrics": metrics})
                 return result, metrics
             except Exception as exc:
+                if len(attempt_usage)<attempts:attempt_usage.append(dict(usage))
+                attempt_durations_ms.append(round((time.perf_counter()-attempt_started)*1000))
+                attempt_errors.append(type(exc).__name__)
+                attempt_response_chars.append(response_chars)
                 # Store codes only: errors may contain raw requests or credentials.
                 last_error = type(exc).__name__
                 if isinstance(exc,TypeError):
@@ -124,13 +187,13 @@ class LLMClient:
                 if attempt < 2: time.sleep(min(2**attempt, 4))
         raise ModelError("MODEL_EXTRACTION_FAILED:" + last_error)
 
-    def _codex(self, prompt, images=None):
+    def _codex(self, prompt, images=None, *, output_schema=None):
         s = self.settings
         work = (s.cache_dir / "codex_work").resolve(); work.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(prefix="request-", dir=work) as directory:
             directory = Path(directory)
             schema = directory / "schema.json"; output = directory / "result.json"
-            schema.write_text(json.dumps(strict_schema(), ensure_ascii=False), encoding="utf-8")
+            schema.write_text(json.dumps(output_schema if output_schema is not None else strict_schema(), ensure_ascii=False), encoding="utf-8")
             command = [s.codex_binary, "exec", "--ignore-user-config", "--ephemeral", "--skip-git-repo-check",
                 "--sandbox", "read-only", "--json", "--output-schema", str(schema), "--output-last-message", str(output),
                 "-m", s.model_name, "-c", f'model_reasoning_effort="{s.model_reasoning_effort}"',
@@ -144,7 +207,7 @@ class LLMClient:
             # A timed-out Node wrapper must not leave the native Codex child running.
             with (directory / "events.jsonl").open("w+", encoding="utf-8") as events_file:
                 proc = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=events_file, stderr=subprocess.PIPE,
-                    text=True, cwd=directory, env=env, start_new_session=(os.name != "nt"))
+                    text=True, encoding="utf-8", cwd=directory, env=env, start_new_session=(os.name != "nt"))
                 try:
                     _, stderr = proc.communicate(prompt, timeout=s.model_timeout_seconds)
                 except subprocess.TimeoutExpired as exc:
@@ -186,8 +249,9 @@ class LLMClient:
             payload['thinking']={'type':'enabled'};payload['reasoning_effort']=s.model_reasoning_effort
         else:payload['temperature']=0
         # Do not follow redirects carrying Authorization to a different host.
-        with httpx.Client(timeout=s.model_timeout_seconds,follow_redirects=False) as client:
-            response = client.post(s.model_base_url.rstrip("/") + "/chat/completions", headers=headers,
-                json=payload)
-            response.raise_for_status(); value = response.json()
-            return value["choices"][0]["message"]["content"], {**value.get("usage", {}),'provider_reported_model':value.get('model')}
+        response = self._get_http_client().post(s.model_base_url.rstrip("/") + "/chat/completions", headers=headers,
+            json=payload)
+        response.raise_for_status(); value = response.json()
+        choice=value["choices"][0]
+        return choice["message"]["content"], {**value.get("usage", {}),
+            'provider_reported_model':value.get('model'),'finish_reason':choice.get('finish_reason')}

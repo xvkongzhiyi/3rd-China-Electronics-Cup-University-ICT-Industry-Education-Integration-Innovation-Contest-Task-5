@@ -26,7 +26,7 @@ MODEL_NAME=gpt-5.6-luna
 MODEL_VERSION=gpt-5.6-luna-alias
 MODEL_PARAMETER_SCALE=closed-weight-not-disclosed
 MODEL_BASE_URL=codex://cli
-CODEX_BINARY=/root/anaconda3/bin/codex
+CODEX_BINARY=/opt/conda/bin/codex
 MODEL_REASONING_EFFORT=medium
 MODEL_TIMEOUT_SECONDS=300
 MODEL_MAX_CONCURRENCY=2
@@ -35,7 +35,7 @@ MAX_OCR_PAGES=20
 ''',encoding='utf-8')
         env_path.chmod(0o600)
     subprocess.run([sys.executable,'-m','alembic','upgrade','head'],check=True)
-    env=os.environ.copy();env['PATH']='/root/anaconda3/bin:'+env.get('PATH','')
+    env=os.environ.copy();env['PATH']='/opt/conda/bin:'+env.get('PATH','')
     env['HTTPS_PROXY']='http://127.0.0.1:7890';env['HTTP_PROXY']=env['HTTPS_PROXY'];env['NO_PROXY']='127.0.0.1,localhost'
     for name,command in [('api',[sys.executable,'-m','uvicorn','app.main:app','--host','127.0.0.1','--port','18081']),
                          ('worker',[sys.executable,'-m','app.worker'])]:

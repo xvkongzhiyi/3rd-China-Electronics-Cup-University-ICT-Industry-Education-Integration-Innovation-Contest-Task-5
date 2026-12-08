@@ -33,7 +33,7 @@ def parse_document(data: bytes, name: str, settings, batch_id=0) -> ParseResult:
     path.parent.mkdir(parents=True,exist_ok=True)
     with FileLock(str(path)+'.lock',timeout=max(120,settings.max_pdf_pages*15)):
         if path.exists():return read_cached(path)
-        if kind=='pdf':
+        if kind=='pdf' and settings.ocr_provider == 'local':
             old_component=[PARSER_VERSION,settings.ocr_enabled,settings.max_pdf_pages,settings.max_ocr_pages,settings.vision_enabled,name if settings.vision_enabled else None]
             old_digest=hashlib.sha256(data+json.dumps(old_component).encode()).hexdigest()
             old_path=path.with_name(old_digest+'.json')
@@ -66,6 +66,9 @@ def _parse_identity(data,name,settings):
     kind=detect_kind(data,name)
     component=[PARSER_VERSION,settings.ocr_enabled, settings.max_pdf_pages, settings.max_ocr_pages,
                settings.vision_enabled, name if settings.vision_enabled else None]
+    if settings.ocr_enabled and settings.ocr_provider != 'local':
+        component.extend(['cloud-ocr-v1',settings.ocr_provider,settings.tencent_ocr_region
+                          if settings.ocr_provider == 'tencent' else None,settings.ocr_fallback_local])
     if kind=='html':component.append('layout-prose-v2')
     if kind=='pdf':component.append('horizontal-native-v3')
     if kind=='doc':
@@ -111,10 +114,14 @@ def parse_uncached(data,name,settings,batch_id,kind,path):
         result = parse_spreadsheet(data, kind)
     elif kind == "image" and settings.ocr_enabled:
         from .image import parse_image
-        result = parse_image(data)
+        result = (parse_image(data) if settings.ocr_provider == 'local'
+                  else parse_image(data,settings=settings))
     else:
         result = ParseResult(warnings=[kind.upper()])
     result.metrics.update({"parser": kind, "parser_version": PARSER_VERSION,
                            "duration_ms": round((time.perf_counter() - started) * 1000), "cache_hit": False})
-    atomic_json(path, result.to_dict())
+    # A temporary cloud outage should not permanently pin local fallback text
+    # under the cloud provider's cache key.
+    if 'CLOUD_OCR_FALLBACK_LOCAL' not in result.warnings:
+        atomic_json(path, result.to_dict())
     return result

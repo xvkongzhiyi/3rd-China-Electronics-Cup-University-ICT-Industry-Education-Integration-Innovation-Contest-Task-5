@@ -12,7 +12,7 @@ from app.extraction.llm_client import LLMClient
 
 root = Path(__file__).resolve().parents[1]
 p = argparse.ArgumentParser()
-p.add_argument('--profile', default='deepseek-v4-flash')
+p.add_argument('--profile', default='deepseek-flash')
 p.add_argument('--no-thinking', action='store_true')
 p.add_argument('--model', help='Probe a listed alternative without activating it')
 p.add_argument('--minimal', action='store_true')

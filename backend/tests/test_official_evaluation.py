@@ -133,7 +133,8 @@ def test_alembic_fresh_and_legacy_keep_data_and_add_official_clock(tmp_path,lega
     root=Path(__file__).resolve().parents[1]
     subprocess.run([sys.executable,'-m','alembic','upgrade','head'],cwd=root,env=env,check=True,capture_output=True)
     with sqlite3.connect(path) as c:
-        assert c.execute('select version_num from alembic_version').fetchone()[0]=='0003'
+        assert c.execute('select version_num from alembic_version').fetchone()[0]=='0004'
+        if not legacy: assert 'is_hidden' in {r[1] for r in c.execute('pragma table_info(dataset_batch)')}
         assert {'unit_price_raw','price_amount_unit'}<={r[1] for r in c.execute('pragma table_info(line_item)')}
         if legacy:assert c.execute('select raw_name from line_item where id=456').fetchone()[0]=='保留原始标的'
         assert 'import_completed_at' in [r[1] for r in c.execute('pragma table_info(ingestion_job)')]

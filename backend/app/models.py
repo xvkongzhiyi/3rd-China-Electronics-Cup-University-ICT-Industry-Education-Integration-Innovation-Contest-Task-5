@@ -45,6 +45,7 @@ class DatasetBatch(Base):
     batch_type: Mapped[str] = mapped_column(String(32), default=BatchType.USER.value)
     status: Mapped[str] = mapped_column(String(32), default=BatchStatus.CREATED.value)
     is_active: Mapped[bool] = mapped_column(Boolean, default=False, index=True)
+    is_hidden: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False, index=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
 

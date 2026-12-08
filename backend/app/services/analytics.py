@@ -6,6 +6,7 @@ from time import perf_counter
 from typing import Any
 
 from sqlalchemy import distinct, func, select
+from sqlalchemy.sql.elements import ColumnElement
 from sqlalchemy.orm import Session
 
 from app.models import (
@@ -148,6 +149,7 @@ def purchaser_frequent_bidders(
     purchaser_id: int,
     limit: int = 5,
     combo_limit: int = 5,
+    project_scope: tuple[ColumnElement[bool], ...] = (),
 ) -> dict[str, Any]:
     started = perf_counter()
     _require_batch(db, batch_id)
@@ -157,7 +159,7 @@ def purchaser_frequent_bidders(
         select(BidParticipation.package_id, BidParticipation.bidder_org_id)
         .join(ProcurementPackage, ProcurementPackage.id == BidParticipation.package_id)
         .join(Project, Project.id == ProcurementPackage.project_id)
-        .where(Project.batch_id == batch_id, Project.purchaser_org_id == purchaser_id)
+        .where(Project.batch_id == batch_id, Project.purchaser_org_id == purchaser_id, *project_scope)
     ).all()
     by_package: dict[int, set[int]] = defaultdict(set)
     bidder_counts: Counter[int] = Counter()
@@ -198,6 +200,7 @@ def supplier_co_bidders(
     batch_id: int,
     supplier_id: int,
     limit: int = 5,
+    project_scope: tuple[ColumnElement[bool], ...] = (),
 ) -> dict[str, Any]:
     started = perf_counter()
     _require_batch(db, batch_id)
@@ -208,6 +211,7 @@ def supplier_co_bidders(
     ).join(Project, Project.id == ProcurementPackage.project_id).where(
         Project.batch_id == batch_id,
         BidParticipation.bidder_org_id == supplier_id,
+        *project_scope,
     )
     rows = db.execute(
         select(BidParticipation.package_id, BidParticipation.bidder_org_id)
@@ -255,7 +259,8 @@ def supplier_co_bidders(
     )
 
 
-def common_purchasers(db: Session, *, batch_id: int, supplier_ids: list[int]) -> dict[str, Any]:
+def common_purchasers(db: Session, *, batch_id: int, supplier_ids: list[int],
+                      project_scope: tuple[ColumnElement[bool], ...] = ()) -> dict[str, Any]:
     started = perf_counter()
     _require_batch(db, batch_id)
     supplier_ids = list(dict.fromkeys(supplier_ids))
@@ -273,7 +278,8 @@ def common_purchasers(db: Session, *, batch_id: int, supplier_ids: list[int]) ->
         )
         .join(ProcurementPackage, ProcurementPackage.id == Award.package_id)
         .join(Project, Project.id == ProcurementPackage.project_id)
-        .where(Project.batch_id == batch_id, Project.purchaser_org_id.is_not(None), Award.supplier_org_id.in_(supplier_ids))
+        .where(Project.batch_id == batch_id, Project.purchaser_org_id.is_not(None),
+               Award.supplier_org_id.in_(supplier_ids), *project_scope)
     ).all()
     by_purchaser: dict[int, dict[int, list[tuple[int, int | None]]]] = defaultdict(lambda: defaultdict(list))
     for purchaser_id, supplier_id, package_id, amount_fen in rows:
@@ -319,6 +325,7 @@ def joint_bids(
     supplier_ids: list[int],
     page: int = 1,
     size: int = 20,
+    project_scope: tuple[ColumnElement[bool], ...] = (),
 ) -> dict[str, Any]:
     started = perf_counter()
     _require_batch(db, batch_id)
@@ -340,7 +347,7 @@ def joint_bids(
         )
         .join(ProcurementPackage, ProcurementPackage.id == BidParticipation.package_id)
         .join(Project, Project.id == ProcurementPackage.project_id)
-        .where(Project.batch_id == batch_id, BidParticipation.bidder_org_id.in_(supplier_ids))
+        .where(Project.batch_id == batch_id, BidParticipation.bidder_org_id.in_(supplier_ids), *project_scope)
     ).all()
     package_data: dict[int, dict[str, Any]] = {}
     for package_id, supplier_id, result, package_key, project_id, project_name, purchaser_id in rows:

@@ -56,7 +56,7 @@ def main():
     entries += [(p, p.relative_to(ROOT).as_posix()) for p in sorted((ROOT/'data/cache').glob('*/images/*.png'))]
     manifest = {
         'created_utc': datetime.now(timezone.utc).isoformat(), 'git_commit': commit,
-        'snapshot_use': 'Review only; original upload ZIPs remain on 3090b and are needed for old-job retries.',
+        'snapshot_use': 'Review only; original upload ZIPs remain on deployment-host and are needed for old-job retries.',
         'files': [{'path': name, 'bytes': path.stat().st_size, 'sha256': digest(path)} for path, name in entries],
     }
     results_zip = OUT/'ict-plan01-results.zip'

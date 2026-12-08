@@ -4,6 +4,7 @@ from uuid import uuid4
 from pathlib import Path
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile, status
+from pydantic import BaseModel
 from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
@@ -14,6 +15,10 @@ from app.schemas import BatchRead, BatchUploadResponse
 from app.services.archives import inspect_outer_archive, store_upload, validate_archive_pair
 
 router = APIRouter(prefix="/batches", tags=["batches"])
+
+
+class BatchVisibility(BaseModel):
+    hidden: bool
 
 
 @router.get('/{batch_id}/progress')
@@ -102,8 +107,26 @@ async def create_batch(
 
 
 @router.get("", response_model=list[BatchRead])
-def list_batches(db: Session = Depends(get_db)):
-    return db.scalars(select(DatasetBatch).order_by(DatasetBatch.created_at.desc())).all()
+def list_batches(include_hidden: bool = False, db: Session = Depends(get_db)):
+    query = select(DatasetBatch)
+    if not include_hidden:
+        query = query.where(DatasetBatch.is_hidden.is_(False))
+    return db.scalars(query.order_by(DatasetBatch.created_at.desc())).all()
+
+
+@router.patch("/{batch_id}/visibility", response_model=BatchRead)
+def set_batch_visibility(batch_id: int, payload: BatchVisibility, db: Session = Depends(get_db)):
+    batch = db.get(DatasetBatch, batch_id)
+    if batch is None:
+        raise HTTPException(status_code=404, detail="批次不存在")
+    if payload.hidden and batch.is_active:
+        raise HTTPException(status_code=409, detail="请先切换当前批次，再隐藏此批次")
+    if payload.hidden and batch.status in {"queued", "processing"}:
+        raise HTTPException(status_code=409, detail="处理中的批次不能隐藏")
+    batch.is_hidden = payload.hidden
+    db.commit()
+    db.refresh(batch)
+    return batch
 
 
 @router.post("/{batch_id}/activate", response_model=BatchRead)
@@ -111,6 +134,8 @@ def activate_batch(batch_id: int, db: Session = Depends(get_db)):
     batch = db.get(DatasetBatch, batch_id)
     if batch is None:
         raise HTTPException(status_code=404, detail="批次不存在")
+    if batch.is_hidden:
+        raise HTTPException(status_code=409, detail="请先恢复该批次，再设为当前")
     db.execute(update(DatasetBatch).values(is_active=False))
     batch.is_active = True
     db.commit()

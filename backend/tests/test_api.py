@@ -83,6 +83,24 @@ def test_batch_upload_contract_and_invalid_archive_error(tmp_path: Path) -> None
         )
         assert invalid.status_code == 422
         assert invalid.json()["error"]["code"] == "INVALID_ARCHIVE"
+
+        batch_id = payload["batch_id"]
+        assert client.patch(f"/api/v1/batches/{batch_id}/visibility", json={"hidden": True}).status_code == 409
+        with Session(engine) as db:
+            batch = db.get(DatasetBatch, batch_id)
+            assert batch is not None
+            batch.status = "completed"
+            db.commit()
+        assert client.patch(f"/api/v1/batches/{batch_id}/visibility", json={"hidden": True}).json()["is_hidden"] is True
+        assert all(item["id"] != batch_id for item in client.get("/api/v1/batches").json())
+        assert any(item["id"] == batch_id for item in client.get("/api/v1/batches?include_hidden=true").json())
+        assert client.post(f"/api/v1/batches/{batch_id}/activate").status_code == 409
+        assert client.patch(f"/api/v1/batches/{batch_id}/visibility", json={"hidden": False}).json()["is_hidden"] is False
+        assert client.post(f"/api/v1/batches/{batch_id}/activate").status_code == 200
+        assert client.patch(f"/api/v1/batches/{batch_id}/visibility", json={"hidden": True}).status_code == 409
+        with Session(engine) as db:
+            assert db.get(DatasetBatch, batch_id) is not None
+            assert db.scalar(select(IngestionJob.total)) == 2
     finally:
         app.dependency_overrides.clear()
 

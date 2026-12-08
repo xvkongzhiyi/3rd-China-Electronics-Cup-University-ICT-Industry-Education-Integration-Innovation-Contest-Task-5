@@ -6,7 +6,7 @@ COPY pyproject.toml ./
 COPY app ./app
 COPY alembic ./alembic
 COPY alembic.ini ./
-RUN pip install --no-cache-dir .
+RUN pip install --no-cache-dir '.[cloud-ocr]'
 RUN mkdir -p /app/data
 ENV DATABASE_URL=sqlite:////app/data/app.db UPLOAD_DIR=/app/data/uploads CACHE_DIR=/app/data/cache
 EXPOSE 8000

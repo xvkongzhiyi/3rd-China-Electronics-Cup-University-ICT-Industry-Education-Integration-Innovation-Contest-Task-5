@@ -1,0 +1,109 @@
+name: ict-entity-mining
+
+x-backend-common: &backend-common
+  image: ict-entity-api:latest
+  build:
+    context: ./backend
+    dockerfile: Dockerfile
+  restart: unless-stopped
+  environment: &backend-environment
+    APP_ENV: production
+    DATABASE_URL: sqlite:////data/app.db
+    UPLOAD_DIR: /uploads
+    ACTIVE_BATCH_REQUIRED: "true"
+    APP_AUTH_ENABLED: ${APP_AUTH_ENABLED:-true}
+    APP_AUTH_USERNAME: ${APP_AUTH_USERNAME:-reviewer}
+    APP_AUTH_PASSWORD_HASH: ${APP_AUTH_PASSWORD_HASH:-}
+    APP_SESSION_SECRET: ${APP_SESSION_SECRET:-}
+    APP_SESSION_MAX_AGE_SECONDS: ${APP_SESSION_MAX_AGE_SECONDS:-43200}
+    APP_COOKIE_SECURE: ${APP_COOKIE_SECURE:-false}
+    MODEL_FAMILY: ${MODEL_FAMILY:-deepseek}
+    MODEL_NAME: ${MODEL_NAME:-deepseek-flash}
+    MODEL_VERSION: ${MODEL_VERSION:-DeepSeek-V4.1-Flash}
+    MODEL_PARAMETER_SCALE: ${MODEL_PARAMETER_SCALE:-not-disclosed-in-api-docs}
+    MODEL_BASE_URL: ${MODEL_BASE_URL:-https://api.deepseek.com}
+    MODEL_API_KEY: ${MODEL_API_KEY:-}
+    MODEL_PROVIDER: ${MODEL_PROVIDER:-openai_compatible}
+    MODEL_REASONING_EFFORT: ${MODEL_REASONING_EFFORT:-high}
+    MODEL_RESPONSE_FORMAT: ${MODEL_RESPONSE_FORMAT:-json_object}
+    MODEL_THINKING_ENABLED: ${MODEL_THINKING_ENABLED:-true}
+    MODEL_MAX_OUTPUT_TOKENS: ${MODEL_MAX_OUTPUT_TOKENS:-32768}
+    MODEL_MAX_CONCURRENCY: ${MODEL_MAX_CONCURRENCY:-2}
+    MODEL_CANDIDATE_CHARS: ${MODEL_CANDIDATE_CHARS:-55000}
+    MODEL_TIMEOUT_SECONDS: ${MODEL_TIMEOUT_SECONDS:-240}
+    MODEL_COMPLIANCE_VERIFIED: ${MODEL_COMPLIANCE_VERIFIED:-false}
+    VISION_ENABLED: ${VISION_ENABLED:-false}
+    PARSER_WORKERS: ${PARSER_WORKERS:-4}
+    PARSER_PREFETCH_WORKERS: ${PARSER_PREFETCH_WORKERS:-0}
+    PIPELINE_PROFILE_ENABLED: ${PIPELINE_PROFILE_ENABLED:-false}
+    BATCH_TELEMETRY_ENABLED: ${BATCH_TELEMETRY_ENABLED:-false}
+    BATCH_TELEMETRY_INTERVAL_SECONDS: ${BATCH_TELEMETRY_INTERVAL_SECONDS:-15}
+    PDF_OCR_WORKERS: ${PDF_OCR_WORKERS:-1}
+    PDF_OCR_GLOBAL_WORKERS: ${PDF_OCR_GLOBAL_WORKERS:-4}
+    PDF_OCR_PARALLEL_MIN_PAGES: ${PDF_OCR_PARALLEL_MIN_PAGES:-64}
+    ICT_OCR_INTRA_THREADS: ${ICT_OCR_INTRA_THREADS:-2}
+    OCR_ENABLED: ${OCR_ENABLED:-true}
+    OCR_PROVIDER: ${OCR_PROVIDER:-local}
+    OCR_TIMEOUT_SECONDS: ${OCR_TIMEOUT_SECONDS:-30}
+    OCR_FALLBACK_LOCAL: ${OCR_FALLBACK_LOCAL:-false}
+    ALIYUN_OCR_ACCESS_KEY_ID: ${ALIYUN_OCR_ACCESS_KEY_ID:-}
+    ALIYUN_OCR_ACCESS_KEY_SECRET: ${ALIYUN_OCR_ACCESS_KEY_SECRET:-}
+    TENCENT_OCR_SECRET_ID: ${TENCENT_OCR_SECRET_ID:-}
+    TENCENT_OCR_SECRET_KEY: ${TENCENT_OCR_SECRET_KEY:-}
+    TENCENT_OCR_REGION: ${TENCENT_OCR_REGION:-ap-guangzhou}
+    CACHE_DIR: /cache
+  volumes:
+    - app_data:/data
+    - uploads:/uploads
+    - cache:/cache
+
+services:
+  api:
+    <<: *backend-common
+    command: python -m uvicorn app.main:app --host 0.0.0.0 --port 8000
+    expose:
+      - "8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health/ready', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  worker:
+    <<: *backend-common
+    command: python -m app.worker
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os; os.kill(1, 0)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  web:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: /api/v1
+        VITE_USE_MOCK: "false"
+    image: ict-entity-web:latest
+    restart: unless-stopped
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/healthz"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  app_data:
+  uploads:
+  cache:

@@ -26,6 +26,7 @@ class BatchRead(ORMModel):
     batch_type: str
     status: str
     is_active: bool
+    is_hidden: bool
 
 
 class BatchUploadResponse(BaseModel):
