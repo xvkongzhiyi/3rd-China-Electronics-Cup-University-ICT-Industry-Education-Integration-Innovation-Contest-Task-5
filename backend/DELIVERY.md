@@ -1,6 +1,6 @@
 # plans/01 全量后端交付记录
 
-仓库整理补记：下文是Luna全量验收记录，历史文件路径属于原工作环境。可直接查阅的精简证据和三表位于 [reports/](https://github.com/xvkongzhiyi/ICT-/blob/a2c6c3c86649ce55174953a6b283affbe2a1f982/reports/baseline-2026-10-16/README.md)。2026-10-16更新DeepSeek目标地址后，真实推理仍返回503“无可用渠道”，尚未产生DeepSeek全量成绩；主服务与原结果保留。
+仓库整理补记：下文是Luna全量验收记录，历史文件路径属于原工作环境。可直接查阅的精简证据和三表位于 [reports/](https://github.com/xvkongzhiyi/intelligent-entity-mining-and-relationship-modeling-system-for-industry-data/blob/a2c6c3c86649ce55174953a6b283affbe2a1f982/reports/baseline-2026-10-16/README.md)。2026-10-16更新DeepSeek目标地址后，真实推理仍返回503“无可用渠道”，尚未产生DeepSeek全量成绩；主服务与原结果保留。
 
 2026-10-16。全量处理、来源复核、五类查询和完整冷启动验收已完成；官方总分保持未评。
 

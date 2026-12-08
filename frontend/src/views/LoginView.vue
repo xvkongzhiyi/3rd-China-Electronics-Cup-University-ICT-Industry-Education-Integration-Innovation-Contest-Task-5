@@ -60,7 +60,7 @@ async function submit(): Promise<void> {
         </el-form>
         <p class="login-card__notice">本平台仅用于竞赛评审与项目演示，请勿转发访问凭据。</p>
       </div>
-      <footer>© 2026 政采智析 · 面向行业数据的智能实体挖掘与关系建模</footer>
+      <footer>© 2026 政采智析 · 面向行业数据的智能实体挖掘与关系建模系统</footer>
     </section>
   </main>
 </template>

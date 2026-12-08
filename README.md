@@ -1,8 +1,8 @@
-# 政采智析 · 政府采购公告智能实体挖掘与关系建模
+# 面向行业数据的智能实体挖掘与关系建模系统
 
 🎉 **恭喜电子科技大学参赛团队获得“中国电子杯”第三届高校 ICT 产教融合创新大赛先进计算应用赛道赛题五第一名，并获大赛一等奖！**
 
-一份采购公告里，中标金额可能写在正文，供应商和报价明细却藏在附件里。政采智析把同一公告的正文与附件放在一起解析，提取项目、采购单位、供应商、标的和金额。评审人员可以从查询结果打开来源证据，核对原文，也可以把当前批次导出为包含总表、标的表、投标人表的 Excel 工作簿。
+一份采购公告里，中标金额可能写在正文，供应商和报价明细却藏在附件里。本系统简称“政采智析”，把同一公告的正文与附件放在一起解析，提取项目、采购单位、供应商、标的和金额。评审人员可以从查询结果打开来源证据，核对原文，也可以把当前批次导出为包含总表、标的表、投标人表的 Excel 工作簿。
 
 ## 赛事与作品
 
@@ -20,8 +20,8 @@
 安装 Git 和 Node.js 22 或更高版本，然后获取源码并启动前端。
 
 ```sh
-git clone https://github.com/xvkongzhiyi/ICT-.git
-cd ICT-/frontend
+git clone https://github.com/xvkongzhiyi/intelligent-entity-mining-and-relationship-modeling-system-for-industry-data.git zhengcai-zhixi
+cd zhengcai-zhixi/frontend
 npm ci
 npm run dev
 ```

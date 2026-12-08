@@ -5,7 +5,7 @@ RUN npm ci --no-audit --no-fund
 COPY . .
 ARG VITE_API_BASE_URL=/api/v1
 ARG VITE_USE_MOCK=false
-ARG VITE_APP_TITLE=行业数据智能实体挖掘平台
+ARG VITE_APP_TITLE=面向行业数据的智能实体挖掘与关系建模系统
 ARG VITE_POLL_INTERVAL_MS=5000
 ENV VITE_API_BASE_URL=${VITE_API_BASE_URL} \
     VITE_USE_MOCK=${VITE_USE_MOCK} \

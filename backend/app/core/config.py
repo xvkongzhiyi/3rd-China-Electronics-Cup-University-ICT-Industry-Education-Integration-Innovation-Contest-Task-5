@@ -7,7 +7,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    app_name: str = "行业数据智能实体挖掘平台"
+    app_name: str = "面向行业数据的智能实体挖掘与关系建模系统"
     app_env: str = "development"
     database_url: str = "sqlite:///./data/app.db"
     upload_dir: Path = Path("./data/uploads")
